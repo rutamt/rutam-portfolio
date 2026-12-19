@@ -1,10 +1,9 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Crumb from './Crumb.astro';
 import Keywords from './Keywords.astro';
 import StatusChip from './StatusChip.astro';
 import { formatMonth } from '../lib/format';
-import { statusLabel, treeFileName } from '../lib/projects';
+import { statusLabel } from '../lib/projects';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -14,9 +13,7 @@ const { id, data } = Astro.props.project;
 ---
 
 <article class="pv" id={`pv-${id}`} data-slug={id} hidden aria-labelledby={`pv-title-${id}`}>
-  <Crumb>
-    <button type="button" data-close>readme.md</button> / projects / {treeFileName(id, data.fileName)}
-  </Crumb>
+  <button type="button" data-close>Back to overview</button>
   <h2 id={`pv-title-${id}`} tabindex="-1">{data.title}</h2>
   <p class="meta">
     <StatusChip status={data.status} label={statusLabel(data)} />
@@ -41,6 +38,7 @@ const { id, data } = Astro.props.project;
 
   button {
     font: inherit;
+    margin-bottom: 1.25rem;
     color: var(--accent);
     background: none;
     border: 0;

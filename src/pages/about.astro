@@ -1,11 +1,9 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
-import Crumb from '../components/Crumb.astro';
 import { education, profile } from '../data/profile';
 ---
 
 <WorkspaceLayout title={`About, ${profile.name}`} description={profile.about[0]}>
-  <Crumb path="about.md" />
   <h1>About</h1>
   <div class="about">
     {profile.about.map((paragraph) => <p>{paragraph}</p>)}

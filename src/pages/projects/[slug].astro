@@ -1,13 +1,12 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
-import Crumb from '../../components/Crumb.astro';
 import Keywords from '../../components/Keywords.astro';
 import StatusChip from '../../components/StatusChip.astro';
 import { profile } from '../../data/profile';
 import { getProjects } from '../../lib/content';
 import { formatMonth } from '../../lib/format';
-import { statusLabel, treeFileName } from '../../lib/projects';
+import { statusLabel } from '../../lib/projects';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -23,7 +22,6 @@ const { Content } = await render(entry);
 ---
 
 <WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} currentSlug={entry.id}>
-  <Crumb path={`projects / ${treeFileName(entry.id, data.fileName)}`} />
   <h1 class="title">{data.title}</h1>
   <p class="meta">
     <StatusChip status={data.status} label={statusLabel(data)} />
@@ -49,9 +47,10 @@ const { Content } = await render(entry);
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.75rem; color: var(--muted); }
   .links { display: flex; gap: 1.25rem; margin-top: 0.75rem; }
   .cover { display: block; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 4px; }
-  .back { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: var(--measure); }
+  .back { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
-  .prose { max-width: var(--measure); }
+  /* text keeps a readable measure; code and tables get the whole pane */
+  .prose :global(:is(p, ul, ol, h2)) { max-width: var(--measure); }
   .prose :global(h2) { font-weight: 600; margin-top: 2.5rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }

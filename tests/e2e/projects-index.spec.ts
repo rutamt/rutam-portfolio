@@ -7,7 +7,7 @@ test('lists all projects newest first', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
   await expect(page.locator(rows)).toHaveCount(6);
   await expect(page.locator(rows).first().getByRole('heading')).toHaveText('RTLMake');
-  await expect(page.getByRole('link', { name: 'projects/', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('filters by tag and records it in the URL', async ({ page }) => {

@@ -1,19 +1,35 @@
 import { expect, test } from '@playwright/test';
 
-const tree = 'nav[aria-label="Project files"]';
+const tree = 'nav[aria-label="Projects"].side-tree';
 
-test('lists projects in tree order', async ({ page }) => {
+test('lists projects by name, each with its status in words', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', // three share a date: ties go by title, A to Z
-    'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
+  // three share a date: ties go by title, A to Z
+  await expect(page.locator(`${tree} a[data-slug] .name`)).toHaveText([
+    'RTLMake', '5-Stage Pipelined RISC-V Core', 'UART Controller',
+    '8-Bit ALU', 'Basys 3 FPGA Calculator', 'Binary-to-BCD Converter',
+  ]);
+  await expect(page.locator(`${tree} a[data-slug] .status`)).toHaveText([
+    'live', 'runs on FPGA', 'verified in sim', 'verified in sim', 'runs on FPGA', 'verified in sim',
   ]);
 });
 
-test('legend explains the status colors', async ({ page }) => {
+test('the sidebar holds projects only, with no file names or legend', async ({ page }) => {
   await page.goto('/');
-  const legend = page.locator(`${tree} .legend`);
-  for (const label of ['live', 'runs on hardware', 'verified in sim']) await expect(legend).toContainText(label);
+  await expect(page.locator(`${tree} a`)).toHaveCount(6);
+  await expect(page.locator(tree)).not.toContainText(/\.(sv|tsx|md|pdf)|more/);
+});
+
+test('header tabs are plain words', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('nav[aria-label="Main"] a')).toHaveText(['Home', 'Projects', 'About', 'Resume']);
+});
+
+test('uses the width of a laptop screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 800 });
+  await page.goto('/resume');
+  expect((await page.locator('.ws').boundingBox())!.width).toBeGreaterThan(1300);
+  expect((await page.locator('.viewer').boundingBox())!.width).toBeGreaterThan(900);
 });
 
 test('tree is a closed disclosure on phones', async ({ page }) => {

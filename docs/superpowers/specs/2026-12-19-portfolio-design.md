@@ -192,5 +192,6 @@ Purdue computer-engineering student focused on digital design, RTL, and FPGA sys
 - Fonts self-hosted; no third-party requests at runtime.
 
 ## 8. Decisions log
+- 2026-12-19: Rutam asked for a wider, more intuitive site. Overrides §3.3–§3.5 and §4 where they differ: tabs read Home, Projects, About, Resume; the sidebar lists project names with status in words (no file names, `more` group or legend); crumbs and the `fileName` field are gone; container 92rem, sidebar 17rem, prose measure 44rem.
 - 2026-12-19: Stack approved. RISC-V is 5-stage pipelined. UART has configurable parity. Resume: general version to be supplied (`docs/source/resume-general.pdf`). No availability line. RTLMake closed source. GPA and graduation year removed from the site. Design D3 "Workspace" chosen over notebook/datasheet/schematic/waveform/figures explorations; header tabs and RTLMake palette from Rutam's direction.
 - Deferred: Simon-game VIP work and anti-spark PCB as project pages (see `docs/ROADMAP.md`).

@@ -28,7 +28,6 @@ npm test                          # unit tests, build, browser tests
    | `role` | yes | `Solo`, or e.g. `Team of 4, controller lead` |
    | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
-   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
    | `coverImage` + `coverAlt` | no | `/projects/<slug>/cover.png`; `coverAlt` is required whenever `coverImage` is set |

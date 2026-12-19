@@ -10,7 +10,6 @@ export interface ProjectData {
   role: string;
   status: Status;
   statusLabel?: string;
-  fileName?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
@@ -30,8 +29,6 @@ export interface TagInfo {
   count: number;
 }
 
-export const STATUS_ORDER: Status[] = ['live', 'hardware', 'simulation', 'wip'];
-
 const STATUS_LABELS: Record<Status, string> = {
   live: 'live',
   hardware: 'runs on hardware',
@@ -41,10 +38,6 @@ const STATUS_LABELS: Record<Status, string> = {
 
 export function statusLabel(d: { status: Status; statusLabel?: string }): string {
   return d.statusLabel ?? STATUS_LABELS[d.status];
-}
-
-export function treeFileName(id: string, fileName?: string): string {
-  return fileName ?? `${id.replaceAll('-', '_')}.sv`;
 }
 
 export function tagSlug(tag: string): string {
@@ -72,10 +65,6 @@ export function featured<T extends ProjectLike>(items: T[]): T[] {
 
 export function treeOrder<T extends ProjectLike>(items: T[]): T[] {
   return [...featured(items), ...sortByDateDesc(items.filter((p) => !p.data.featured))];
-}
-
-export function statusesPresent(items: ProjectLike[]): Status[] {
-  return STATUS_ORDER.filter((status) => items.some((p) => p.data.status === status));
 }
 
 export function collectTags(items: ProjectLike[]): TagInfo[] {

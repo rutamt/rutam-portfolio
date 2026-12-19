@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const treeLink = (slug: string) => `nav[aria-label="Project files"] a[data-slug="${slug}"]`;
+const treeLink = (slug: string) => `nav.side-tree a[data-slug="${slug}"]`;
 
 test('answers who, what and contact', async ({ page }) => {
   await page.goto('/');
@@ -27,7 +27,7 @@ test('tree opens a preview and the crumb returns', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', '/projects/riscv-pipelined-core');
   await expect(page.locator('h1')).toBeHidden();
   await expect(page.locator(treeLink('riscv-pipelined-core'))).toHaveAttribute('aria-current', 'true');
-  await page.getByRole('button', { name: 'readme.md' }).click();
+  await page.getByRole('button', { name: 'Back to overview' }).click();
   await expect(page.locator('h1')).toBeVisible();
   expect(await page.evaluate(() => location.hash)).toBe('');
   await expect(page.locator(treeLink('riscv-pipelined-core'))).not.toHaveAttribute('aria-current');

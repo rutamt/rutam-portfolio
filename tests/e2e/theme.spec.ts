@@ -40,5 +40,5 @@ test('first Tab focuses the skip link', async ({ page }) => {
 
 test('the home tab is current', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'top.sv' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 });

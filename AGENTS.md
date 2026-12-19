@@ -8,7 +8,7 @@
 The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering student who does RTL design (Verilog/SystemVerilog, FPGA) and builds EDA tools.
 
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
-- **Design ("Workspace"):** the site looks like a code editor. File tabs form the header (`top.sv`, `projects/`, `about.md`, `resume.pdf`); a left file tree lists every project with a status dot; the right pane shows the page. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only).
+- **Design ("Workspace"):** the site looks like a code editor. Tabs form the header (Home, Projects, About, Resume); a left sidebar lists every project by name with its status in words; the right pane shows the page. Labels are plain words: intuitive beats in-character. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only).
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Pages hosting.
 - **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
 
@@ -47,7 +47,6 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `role` | yes | `Solo`, or e.g. `Team of 4, controller lead` |
    | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
-   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
    | `coverImage` + `coverAlt` | no | `/projects/<slug>/cover.png`; `coverAlt` is required whenever `coverImage` is set |
@@ -73,7 +72,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Fonts, base text, links, focus ring, code blocks | `src/styles/global.css` (fonts are imported in `src/layouts/BaseLayout.astro`) |
 | Header tabs | `src/components/Tabs.astro`; active-tab rules in `src/lib/nav.ts` |
 | Light/dark toggle | `src/components/ThemeToggle.astro` (+ the inline script in `BaseLayout.astro`) |
-| File tree (sidebar) | `src/components/FileTree.astro`; ordering and file names in `src/lib/projects.ts` (`treeOrder`, `treeFileName`) |
+| Sidebar | `src/components/FileTree.astro`; ordering in `src/lib/projects.ts` (`treeOrder`) |
 | Status labels and colors | `src/lib/projects.ts` (`statusLabel`) + `.dot`/`.status` rules in `src/styles/global.css` |
 | Page frame (tree + pane) | `src/layouts/WorkspaceLayout.astro` |
 | `<head>`, meta tags, skip link, footer | `src/layouts/BaseLayout.astro`, `src/components/Footer.astro` |

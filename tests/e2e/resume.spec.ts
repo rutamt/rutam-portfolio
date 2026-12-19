@@ -9,8 +9,7 @@ const inlinePdf = (page: Page, supported: boolean) =>
 test('every resume link opens the viewer instead of downloading', async ({ page }) => {
   await page.goto('/about');
   const links = [
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'resume.pdf' }),
-    page.getByRole('navigation', { name: 'Project files' }).getByRole('link', { name: 'resume.pdf' }),
+    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Resume' }),
     page.getByRole('link', { name: 'View resume' }),
   ];
   for (const link of links) {
@@ -20,7 +19,6 @@ test('every resume link opens the viewer instead of downloading', async ({ page 
   await links[0].click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Resume');
   await expect(links[0]).toHaveAttribute('aria-current', 'page');
-  await expect(links[1]).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('download', '');
   await expect(page.getByRole('link', { name: 'Open in a new tab' })).toHaveAttribute('href', pdf);
 });

@@ -9,7 +9,7 @@ test('case study shows meta, links and sections', async ({ page }) => {
   for (const name of ['Problem', 'Architecture', 'Solution', 'Results']) {
     await expect(pane.getByRole('heading', { level: 2, name })).toBeVisible();
   }
-  await expect(page.locator('nav[aria-label="Project files"] a[data-slug="riscv-pipelined-core"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('nav.side-tree a[data-slug="riscv-pipelined-core"]')).toHaveAttribute('aria-current', 'page');
   await expect(pane.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects');
   await expect(page).toHaveTitle('5-Stage Pipelined RISC-V Core, Rutam Tasgaonkar');
 });

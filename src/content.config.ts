@@ -14,7 +14,6 @@ const projects = defineCollection({
       role: z.string(),
       status: z.enum(['live', 'hardware', 'simulation', 'wip']),
       statusLabel: z.string().optional(),
-      fileName: z.string().optional(),
       githubUrl: z.url().optional(),
       liveUrl: z.url().optional(),
       featured: z.boolean().default(false),
