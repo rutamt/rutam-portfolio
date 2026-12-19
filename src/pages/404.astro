@@ -1,0 +1,17 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import Crumb from '../components/Crumb.astro';
+import { profile } from '../data/profile';
+---
+
+<WorkspaceLayout title={`File not found, ${profile.name}`} description="Nothing lives at this path.">
+  <Crumb path="404" />
+  <h1>File not found</h1>
+  <p class="message">Nothing lives at this path.</p>
+  <p class="links"><a href="/">top.sv</a><a href="/projects">projects/</a></p>
+</WorkspaceLayout>
+
+<style>
+  .message { color: var(--problem); margin-top: 1rem; }
+  .links { display: flex; gap: 1.25rem; margin-top: 1.25rem; }
+</style>
