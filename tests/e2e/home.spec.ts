@@ -84,3 +84,16 @@ test('Back and Forward move between the readme and a preview', async ({ page }) 
   await page.goForward();
   await expect(page.getByRole('heading', { name: 'RTLMake' })).toBeVisible();
 });
+
+test('every project in the tree opens a preview, featured or not', async ({ page }) => {
+  await page.goto('/');
+  for (const [slug, title] of [
+    ['rtlmake', 'RTLMake'], ['riscv-pipelined-core', '5-Stage Pipelined RISC-V Core'], ['uart-controller', 'UART Controller'],
+    ['alu-8bit', '8-Bit ALU'], ['fpga-calculator', 'Basys 3 FPGA Calculator'], ['binary-to-bcd', 'Binary-to-BCD Converter'],
+  ]) {
+    await page.locator(treeLink(slug)).click();
+    await expect(page).toHaveURL(new RegExp(`/#${slug}$`));
+    await expect(page.getByRole('heading', { name: title })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', `/projects/${slug}`);
+  }
+});

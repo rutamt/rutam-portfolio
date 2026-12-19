@@ -54,3 +54,18 @@ test('without JavaScript the PDF links still work', async ({ browser }) => {
   await expect(page.getByRole('link', { name: 'Open in a new tab' })).toBeVisible();
   await context.close();
 });
+
+test('the resume sits high: new-tab link beside the title, download under the document', async ({ page }) => {
+  await inlinePdf(page, true);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/resume');
+  const box = async (locator: ReturnType<Page['locator']>) => (await locator.boundingBox())!;
+  const title = await box(page.locator('h1'));
+  const newTab = await box(page.getByRole('link', { name: 'Open in a new tab' }));
+  const viewer = await box(page.locator('.viewer'));
+  const download = await box(page.getByRole('link', { name: 'Download PDF' }));
+  expect(newTab.y).toBeLessThan(title.y + title.height);
+  expect(newTab.x).toBeGreaterThan(title.x + title.width);
+  expect(viewer.y).toBeLessThan(300);
+  expect(download.y).toBeGreaterThanOrEqual(viewer.y + viewer.height);
+});

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
   <rect width="40" height="40" rx="6" fill="#12162a"/>
-  <path d="M14 9V4m6 5V4m6 5V4M14 36v-5m6 5v-5m6 5v-5M9 14H4m5 6H4m5 6H4m32-12h-5m5 6h-5m5 6h-5" stroke="#8795ff" stroke-width="2.5"/>
-  <rect x="9" y="9" width="22" height="22" rx="2" stroke="#8795ff" stroke-width="2.5"/>
-  <path d="M13 26V14h4.5l2 2v2l-2 2H13m4 0 2.5 6M22 14h6m-3 0v12" stroke="#e4e8f1" stroke-width="2.75"/>
+  <path d="M14 7V2m6 5V2m6 5V2M14 38v-5m6 5v-5m6 5v-5M7 14H2m5 6H2m5 6H2m36-12h-5m5 6h-5m5 6h-5" stroke="#8795ff" stroke-width="2.5"/>
+  <rect x="7" y="7" width="26" height="26" rx="2" stroke="#8795ff" stroke-width="2.5"/>
+  <path d="M18.30 20.64L19.48 21.93L19.48 25.71L17.26 25.71L17.26 22.43L16.28 21.34L12.72 21.34L12.72 25.71L10.50 25.71L10.50 14.29L17.67 14.29L19.41 16.05L19.41 19.51L18.30 20.64ZM12.72 16.15L12.72 19.51L16.65 19.51L17.23 18.94L17.23 16.72L16.65 16.15L12.72 16.15ZM23.87 25.71L23.87 16.16L20.46 16.16L20.46 14.29L29.50 14.29L29.50 16.16L26.09 16.16L26.09 25.71L23.87 25.71Z" fill="#e4e8f1"/>
 </svg>

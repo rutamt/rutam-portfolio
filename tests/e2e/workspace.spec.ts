@@ -17,7 +17,7 @@ test('pages are labelled with their file path', async ({ page }) => {
     ['/projects', 'projects/'],
     ['/projects/uart-controller', 'projects / uart.sv'],
     ['/about', 'about.md'],
-    ['/resume', 'resume.pdf'],
+    ['/resume', 'about / resume.pdf'],
   ]) {
     await page.goto(path);
     await expect(page.locator('.crumb:visible')).toHaveText(crumb);

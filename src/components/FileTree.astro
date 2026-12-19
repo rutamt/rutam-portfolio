@@ -33,7 +33,7 @@ const current = activeTab(Astro.url.pathname);
           <a
             href={`/projects/${id}`}
             data-slug={id}
-            data-preview={previewable && data.featured ? '' : undefined}
+            data-preview={previewable ? '' : undefined}
             aria-current={currentSlug === id ? 'page' : undefined}
           >
             {treeFileName(id, data.fileName)}

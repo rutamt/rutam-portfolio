@@ -9,7 +9,8 @@ import { profile } from '../data/profile';
 import { getProjects } from '../lib/content';
 import { featured, statusLabel } from '../lib/projects';
 
-const projects = featured(await getProjects());
+const all = await getProjects();
+const projects = featured(all);
 ---
 
 <WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio} previewable>
@@ -33,7 +34,7 @@ const projects = featured(await getProjects());
       ))}
     </ul>
   </div>
-  {projects.map((project) => <ProjectPreview project={project} />)}
+  {all.map((project) => <ProjectPreview project={project} />)}
 
   <div class="two" slot="after">
     <section>
