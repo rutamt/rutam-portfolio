@@ -1,0 +1,28 @@
+---
+// Label and text are the theme you'd switch *to*. Hidden without JS.
+---
+
+<button type="button" data-theme-toggle hidden></button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const target = () => (root.dataset.theme === 'dark' ? 'light' : 'dark');
+  const sync = () => {
+    button.textContent = target();
+    button.setAttribute('aria-label', `Switch to ${target()} theme`);
+  };
+
+  button.addEventListener('click', () => {
+    root.dataset.theme = target();
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {
+      // storage blocked: the choice lasts for this page only
+    }
+    sync();
+  });
+
+  sync();
+  button.hidden = false;
+</script>

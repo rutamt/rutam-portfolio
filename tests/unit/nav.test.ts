@@ -1,0 +1,17 @@
+import { describe, expect, test } from 'vitest';
+import { activeTab } from '../../src/lib/nav';
+
+describe('activeTab', () => {
+  test.each([
+    ['/', 'top'],
+    ['/projects', 'projects'],
+    ['/projects/rtlmake', 'projects'],
+    ['/about', 'about'],
+    ['/about/', 'about'],
+    ['/projects.html', 'projects'],
+    ['/index.html', 'top'],
+    ['/404', null],
+  ])('%s → %s', (path, tab) => {
+    expect(activeTab(path)).toBe(tab);
+  });
+});

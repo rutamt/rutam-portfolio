@@ -1,0 +1,47 @@
+/* The only file with color values. Dark = RTLMake editor theme; light derived for AA. */
+:root,
+[data-theme='dark'] {
+  --canvas: #1a2030;
+  --surface: #262e43;
+  --surface-hover: #323b54;
+  --line: #3a445e;
+  --ink: #e4e8f1;
+  --muted: #a0a9bc;
+  --accent: #8795ff;
+  --accent-soft: #38406e;
+  --on-accent: #12162a;
+  --clock: #f06ab4;
+  --reset: #eca84e;
+  --enable: #3fc9b8;
+  --ok: #6fd39b;
+  --problem: #ff8089;
+  --caution: #f2c14e;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --canvas: #f5f6fa;
+  --surface: #ffffff;
+  --surface-hover: #eceef6;
+  --line: #d6dbe7;
+  --ink: #1c2330;
+  --muted: #566074;
+  --accent: #4a56d8;
+  --accent-soft: #e2e5ff;
+  --on-accent: #ffffff;
+  --clock: #c2388a;
+  --reset: #a8650f;
+  --enable: #11806f;
+  --ok: #1d8550;
+  --problem: #c63543;
+  --caution: #8f6c00;
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --container: 72rem;
+  --measure: 40rem;
+}
