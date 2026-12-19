@@ -1,0 +1,94 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Crumb from './Crumb.astro';
+import Keywords from './Keywords.astro';
+import StatusChip from './StatusChip.astro';
+import { formatMonth } from '../lib/format';
+import { statusLabel, treeFileName } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<article class="pv" id={`pv-${id}`} data-slug={id} hidden aria-labelledby={`pv-title-${id}`}>
+  <Crumb>
+    <button type="button" data-close>readme.md</button> / projects / {treeFileName(id, data.fileName)}
+  </Crumb>
+  <h2 id={`pv-title-${id}`} tabindex="-1">{data.title}</h2>
+  <p class="meta">
+    <StatusChip status={data.status} label={statusLabel(data)} />
+    <span class="mono date">{formatMonth(data.date)}</span>
+  </p>
+  <p class="highlight">{data.highlight}</p>
+  <p class="summary">{data.summary}</p>
+  <Keywords tags={data.tags} />
+  <p class="actions">
+    <a class="btn" href={`/projects/${id}`}>Read the case study</a>
+    {data.githubUrl && <a href={data.githubUrl} rel="noopener">Repository</a>}
+    {data.liveUrl && <a href={data.liveUrl} rel="noopener">Live site</a>}
+  </p>
+</article>
+
+<style>
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.05;
+  }
+
+  button {
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .date {
+    color: var(--muted);
+  }
+
+  .highlight {
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+
+  .summary {
+    color: var(--muted);
+    margin-top: 0.25rem;
+    max-width: 38rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+</style>
+
+<style is:global>
+  .pv:not([hidden]),
+  #readme.swapped:not([hidden]) {
+    animation: pv-in 0.15s both;
+  }
+
+  @keyframes pv-in {
+    from { opacity: 0; }
+  }
+</style>

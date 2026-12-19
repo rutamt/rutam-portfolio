@@ -1,0 +1,17 @@
+---
+import { skills } from '../data/profile';
+---
+
+<dl class="skills">
+  {skills.map((group) => (
+    <>
+      <dt class="mono">{group.label}</dt>
+      <dd>{group.items.join(', ')}</dd>
+    </>
+  ))}
+</dl>
+
+<style>
+  .skills { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.8rem 1rem; padding-top: 1rem; }
+  dt { color: var(--muted); padding-top: 0.2rem; }
+</style>

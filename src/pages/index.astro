@@ -1,10 +1,72 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
 import Crumb from '../components/Crumb.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
+import SkillsList from '../components/SkillsList.astro';
+import StatusChip from '../components/StatusChip.astro';
 import { profile } from '../data/profile';
+import { getProjects } from '../lib/content';
+import { featured, statusLabel } from '../lib/projects';
+
+const projects = featured(await getProjects());
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio}>
-  <Crumb path="readme.md" />
-  <h1>{profile.name}</h1>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio} previewable>
+  <div id="readme">
+    <Crumb path="readme.md" />
+    <h1 tabindex="-1">{profile.name}</h1>
+    <p class="role">{profile.role}</p>
+    <p class="bio">{profile.bio}</p>
+    <p class="contact">
+      <a href={profile.links.github}>GitHub</a>
+      <a href={profile.links.linkedin}>LinkedIn</a>
+      <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+    </p>
+    <ul class="feat" aria-label="Featured projects">
+      {projects.map(({ id, data }) => (
+        <li>
+          <a href={`/projects/${id}`} data-preview>{data.title}</a>
+          <StatusChip status={data.status} label={statusLabel(data)} />
+          <p>{data.highlight}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  {projects.map((project) => <ProjectPreview project={project} />)}
+
+  <div class="two" slot="after">
+    <section>
+      <h2>Experience</h2>
+      <ExperienceList />
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <SkillsList />
+    </section>
+  </div>
 </WorkspaceLayout>
+
+<script>
+  import '../scripts/preview';
+</script>
+
+<style>
+  .role { font-size: 1.25rem; font-weight: 500; margin-top: 0.8rem; }
+  .bio { color: var(--muted); margin-top: 0.75rem; max-width: 34rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
+  .contact a { overflow-wrap: anywhere; }
+  .feat { list-style: none; padding: 0; margin-top: 2.25rem; border-top: 1px solid var(--line); max-width: var(--measure); }
+  .feat li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .feat a { color: var(--ink); font-weight: 600; text-decoration: none; margin-right: 0.6rem; }
+  .feat a:hover { color: var(--accent); }
+  .feat p { color: var(--muted); font-size: 0.9375rem; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
+  section { padding: 3rem 0 1rem; }
+  section h2 { border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; }
+
+  @media (max-width: 52rem) {
+    .two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+</style>

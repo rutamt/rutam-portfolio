@@ -1,0 +1,25 @@
+---
+import { experience } from '../data/profile';
+import { formatRange } from '../lib/format';
+---
+
+<ul class="exp">
+  {experience.map((item) => (
+    <li>
+      <div class="top">
+        <span><b>{item.role}</b> <span class="org">{item.org}</span></span>
+        <span class="org mono">{formatRange(item.start, item.end)}</span>
+      </div>
+      <p>{item.summary}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .exp { list-style: none; padding: 0; }
+  li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .top { display: flex; justify-content: space-between; gap: 0.25rem 1rem; flex-wrap: wrap; }
+  b { font-weight: 600; }
+  .org { color: var(--muted); }
+  p { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+</style>
