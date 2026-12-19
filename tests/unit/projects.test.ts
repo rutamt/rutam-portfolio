@@ -1,0 +1,91 @@
+import { describe, expect, test } from 'vitest';
+import {
+  collectTags, featured, matchesTag, parseTagParam, sortByDateDesc, statusLabel,
+  statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
+} from '../../src/lib/projects';
+
+const project = (id: string, data: Partial<ProjectData> = {}): ProjectLike => ({
+  id,
+  data: {
+    title: id, date: new Date('2026-01-01'), summary: 's', highlight: 'h', tags: ['Verilog'],
+    role: 'Solo', status: 'simulation', featured: false, draft: false, ...data,
+  },
+});
+const ids = (items: ProjectLike[]) => items.map((p) => p.id);
+
+test('statusLabel uses the default, or the override', () => {
+  expect(statusLabel({ status: 'hardware' })).toBe('runs on hardware');
+  expect(statusLabel({ status: 'hardware', statusLabel: 'runs on FPGA' })).toBe('runs on FPGA');
+  expect(statusLabel({ status: 'simulation' })).toBe('verified in sim');
+  expect(statusLabel({ status: 'live' })).toBe('live');
+  expect(statusLabel({ status: 'wip' })).toBe('in progress');
+});
+
+test('treeFileName derives a .sv name unless given one', () => {
+  expect(treeFileName('alu-8bit')).toBe('alu_8bit.sv');
+  expect(treeFileName('rtlmake', 'rtlmake.tsx')).toBe('rtlmake.tsx');
+});
+
+test.each([
+  ['RISC-V', 'risc-v'],
+  ['SystemVerilog', 'systemverilog'],
+  ['EDA Tools', 'eda-tools'],
+  ['  C++ ', 'c-plus-plus'],
+  ['TypeScript/React', 'typescript-react'],
+])('tagSlug(%s) → %s', (tag, slug) => {
+  expect(tagSlug(tag)).toBe(slug);
+});
+
+test('sortByDateDesc is newest first, ties by title, without mutating', () => {
+  const input = [
+    project('a', { date: new Date('2026-01-01') }),
+    project('z', { date: new Date('2026-09-01'), title: 'Zed' }),
+    project('m', { date: new Date('2026-07-01') }),
+    project('b', { date: new Date('2026-09-01'), title: 'Alpha' }),
+  ];
+  expect(ids(sortByDateDesc(input))).toEqual(['b', 'z', 'm', 'a']);
+  expect(ids(input)).toEqual(['a', 'z', 'm', 'b']);
+});
+
+test('visible drops drafts only in production', () => {
+  const items = [project('a'), project('d', { draft: true })];
+  expect(ids(visible(items, false))).toEqual(['a', 'd']);
+  expect(ids(visible(items, true))).toEqual(['a']);
+});
+
+describe('featured and tree order', () => {
+  const items = [
+    project('A', { featured: true, date: new Date('2026-05-01') }),
+    project('B', { date: new Date('2026-09-01') }),
+    project('C', { featured: true, date: new Date('2026-09-01') }),
+  ];
+  test('featured is newest first', () => expect(ids(featured(items))).toEqual(['C', 'A']));
+  test('tree lists featured before the rest', () => expect(ids(treeOrder(items))).toEqual(['C', 'A', 'B']));
+});
+
+test('statusesPresent follows the fixed order, deduped', () => {
+  const items = (['simulation', 'live', 'simulation'] as const).map((status, i) => project(`${i}`, { status }));
+  expect(statusesPresent(items)).toEqual(['live', 'simulation']);
+});
+
+test('collectTags merges by slug and sorts', () => {
+  const items = [project('a', { tags: ['Verilog', 'FPGA'] }), project('b', { tags: ['verilog', 'Tcl'] })];
+  expect(collectTags(items)).toEqual([
+    { tag: 'FPGA', slug: 'fpga', count: 1 },
+    { tag: 'Tcl', slug: 'tcl', count: 1 },
+    { tag: 'Verilog', slug: 'verilog', count: 2 },
+  ]);
+});
+
+test('matchesTag compares slugs; null matches all', () => {
+  expect(matchesTag(['RISC-V'], 'risc-v')).toBe(true);
+  expect(matchesTag(['Verilog'], 'fpga')).toBe(false);
+  expect(matchesTag(['Verilog'], null)).toBe(true);
+});
+
+test('parseTagParam ignores unknown tags', () => {
+  expect(parseTagParam('?tag=fpga', ['fpga'])).toBe('fpga');
+  expect(parseTagParam('?tag=FPGA', ['fpga'])).toBe('fpga');
+  expect(parseTagParam('?tag=nope', ['fpga'])).toBeNull();
+  expect(parseTagParam('', ['fpga'])).toBeNull();
+});

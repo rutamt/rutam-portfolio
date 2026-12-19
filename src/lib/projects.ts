@@ -1,0 +1,101 @@
+// Pure project logic: no astro: imports, so Vitest can load it.
+export type Status = 'live' | 'hardware' | 'simulation' | 'wip';
+
+export interface ProjectData {
+  title: string;
+  date: Date;
+  summary: string;
+  highlight: string;
+  tags: string[];
+  role: string;
+  status: Status;
+  statusLabel?: string;
+  fileName?: string;
+  githubUrl?: string;
+  liveUrl?: string;
+  featured: boolean;
+  coverImage?: string;
+  coverAlt?: string;
+  draft: boolean;
+}
+
+export interface ProjectLike {
+  id: string;
+  data: ProjectData;
+}
+
+export interface TagInfo {
+  tag: string;
+  slug: string;
+  count: number;
+}
+
+export const STATUS_ORDER: Status[] = ['live', 'hardware', 'simulation', 'wip'];
+
+const STATUS_LABELS: Record<Status, string> = {
+  live: 'live',
+  hardware: 'runs on hardware',
+  simulation: 'verified in sim',
+  wip: 'in progress',
+};
+
+export function statusLabel(d: { status: Status; statusLabel?: string }): string {
+  return d.statusLabel ?? STATUS_LABELS[d.status];
+}
+
+export function treeFileName(id: string, fileName?: string): string {
+  return fileName ?? `${id.replaceAll('-', '_')}.sv`;
+}
+
+export function tagSlug(tag: string): string {
+  return tag
+    .trim()
+    .toLowerCase()
+    .replaceAll('+', '-plus-')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function sortByDateDesc<T extends ProjectLike>(items: T[]): T[] {
+  return [...items].sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title),
+  );
+}
+
+export function visible<T extends ProjectLike>(items: T[], isProd: boolean): T[] {
+  return isProd ? items.filter((p) => !p.data.draft) : items;
+}
+
+export function featured<T extends ProjectLike>(items: T[]): T[] {
+  return sortByDateDesc(items.filter((p) => p.data.featured));
+}
+
+export function treeOrder<T extends ProjectLike>(items: T[]): T[] {
+  return [...featured(items), ...sortByDateDesc(items.filter((p) => !p.data.featured))];
+}
+
+export function statusesPresent(items: ProjectLike[]): Status[] {
+  return STATUS_ORDER.filter((status) => items.some((p) => p.data.status === status));
+}
+
+export function collectTags(items: ProjectLike[]): TagInfo[] {
+  const bySlug = new Map<string, TagInfo>();
+  for (const project of items) {
+    for (const tag of project.data.tags) {
+      const slug = tagSlug(tag);
+      const info = bySlug.get(slug);
+      if (info) info.count += 1;
+      else bySlug.set(slug, { tag, slug, count: 1 });
+    }
+  }
+  return [...bySlug.values()].sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
+export function matchesTag(tags: string[], activeSlug: string | null): boolean {
+  return activeSlug === null || tags.some((t) => tagSlug(t) === activeSlug);
+}
+
+export function parseTagParam(search: string, knownSlugs: string[]): string | null {
+  const tag = new URLSearchParams(search).get('tag')?.toLowerCase();
+  return tag && knownSlugs.includes(tag) ? tag : null;
+}

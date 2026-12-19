@@ -8,3 +8,9 @@ export function activeTab(pathname: string): TabId | null {
   if (path === '/projects' || path.startsWith('/projects/')) return 'projects';
   return null;
 }
+
+/** The slug in a location hash, if it is one we know. */
+export function slugFromHash(hash: string, known: string[]): string | null {
+  const slug = hash.replace(/^#/, '');
+  return known.includes(slug) ? slug : null;
+}
