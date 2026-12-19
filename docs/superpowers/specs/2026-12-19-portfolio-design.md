@@ -16,7 +16,7 @@ Visual reference: `design/reference/workspace.html` + `design/reference/base.css
 - Above the fold on a 1280×800 screen: name, role line, bio, contact links, and the full list of projects (the file tree) with proof status.
 - Every project line leads with a concrete outcome (`highlight`), never adjectives.
 - Recruiter keywords (Verilog, SystemVerilog, Vivado, Tcl, RISC-V, FPGA…) are visible as text, not hidden in images.
-- Resume download is in the header on every page.
+- The resume is one click away in the header on every page.
 - No decoration sits between the visitor and the projects. No "looking for internships" line, no GPA, no graduation year anywhere on the site.
 
 ## 2. Tech stack (approved)
@@ -69,7 +69,7 @@ Status → color: `live`=`--enable`, `hardware`=`--ok`, `simulation`=`--accent`,
 ### 3.4 Layout
 ```
 desktop ≥ 48rem
-[top.sv][projects/][about.md][⤓ resume.pdf] ................. [light]   ← tabs (mono)
+[top.sv][projects/][about.md][resume.pdf] ................. [light]   ← tabs (mono)
 ┌───────────────┬──────────────────────────────────────────────┐
 │ projects/     │ readme.md                         ← crumb     │
 │ ● rtlmake.tsx │ Rutam Tasgaonkar                  ← h1        │
@@ -92,7 +92,7 @@ footer
 - Radii: workspace 6px, buttons 4px, code blocks 4px, nothing else rounded. No shadows except none. No card grids.
 
 ### 3.5 Components (visual contract)
-- **Tabs:** mono `.875rem`, padding `1rem 1.25rem`, separated by 1px `--line`. Active tab: `--surface` background + `inset 0 2px 0 var(--accent)` top bar, `aria-current="page"`. Active rules: `/` → `top.sv`; `/projects` and `/projects/*` → `projects/`; `/about` → `about.md`. `resume.pdf` tab carries a 13px download icon and links to the PDF. Theme toggle is the right-most tab, text = target theme (`light`/`dark`).
+- **Tabs:** mono `.875rem`, padding `1rem 1.25rem`, separated by 1px `--line`. Active tab: `--surface` background + `inset 0 2px 0 var(--accent)` top bar, `aria-current="page"`. Active rules: `/` → `top.sv`; `/projects` and `/projects/*` → `projects/`; `/about` → `about.md`; `/resume` → `resume.pdf`. No resume link downloads; all open `/resume`. Theme toggle is the right-most tab, text = target theme (`light`/`dark`).
 - **File tree:** group headings `projects/` and `more` (mono `.75rem`, `--muted`). Items: 7px status dot + file name, padding `.3rem 1rem .3rem 1.75rem`. Hover → `--surface-hover`. Current file (`aria-current="page"` or the open preview) → `--accent-soft` + `inset 2px 0 0 var(--accent)`. Projects without status show a `--line` dot. Legend at the bottom lists the status colors that appear.
 - **Status chip:** dot + mono `.75rem` label in the status color.
 - **Project row** (projects index): title (600) + status chip, `highlight` in `--ink` weight 600 followed by the summary in `--muted`, keyword list (mono), right column with date and repo/live links. Hover → `--surface` + 2px accent inset bar. Exactly as `.proj` in `base.css`.
@@ -111,7 +111,8 @@ No gradients, no card grids, no shadows, no ALL-CAPS, no `→` on links, no midd
 1. **`/`** — pane = `readme.md`: h1 name, role line, bio, contact links (GitHub, LinkedIn, email address shown in full), then the featured list (title, status chip, `highlight`). Below the workspace: Experience and Skills. **Preview enhancement:** with JS, clicking a featured file in the tree or the featured list swaps the pane to a preview (`crumb projects / <file>`, h2 title, status, date, summary, keywords, "Read the case study" button, repo/live links), moves focus to the preview heading, and sets `location.hash` to the slug; the crumb `readme.md` returns. Loading `/#<slug>` opens that preview. Without JS, the links go to `/projects/<slug>`.
 2. **`/projects`** — pane: crumb `projects/`, h1 `Projects`, one-line intro, tag filter (buttons with counts, `?tag=` URL state, live region "N projects"), all project rows newest first. Without JS: all rows, filter hidden.
 3. **`/projects/[slug]`** — pane: crumb `projects / <file>`, h1 title, meta line (status chip, date, role), links (Repository / Live site, only if present), keywords, optional cover image, then MDX body with `## Problem`, `## Architecture`, `## Solution`, `## Results`. Tree marks this file current. Footer of pane: link `All projects`.
-4. **`/about`** — pane: crumb `about.md`, h1 `About`, ≤3 short paragraphs, education (school + degree only), contact links, primary button `Download resume (PDF)`.
+4. **`/about`** — pane: crumb `about.md`, h1 `About`, ≤3 short paragraphs, education (school + degree only), contact links, primary button `View resume`.
+6. **`/resume`** — pane: crumb `resume.pdf`, h1 `Resume`, `Download PDF` and `Open in a new tab`, then the PDF in place: the browser's viewer on desktop, PDF.js elsewhere (added 2026-12-19 at Rutam's request).
 5. **`/404`** — pane: crumb `404`, h1 `File not found`, one sentence, links to `top.sv` (/) and `projects/`.
 
 ## 5. Content model — `content/projects/<slug>.mdx`

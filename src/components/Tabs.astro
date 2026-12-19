@@ -1,6 +1,5 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { profile } from '../data/profile';
 import { activeTab } from '../lib/nav';
 
 const current = activeTab(Astro.url.pathname);
@@ -8,6 +7,7 @@ const tabs = [
   { id: 'top', href: '/', label: 'top.sv' },
   { id: 'projects', href: '/projects', label: 'projects/' },
   { id: 'about', href: '/about', label: 'about.md' },
+  { id: 'resume', href: '/resume', label: 'resume.pdf' },
 ];
 ---
 
@@ -16,10 +16,6 @@ const tabs = [
     {tabs.map((t) => (
       <a href={t.href} aria-current={current === t.id ? 'page' : undefined}>{t.label}</a>
     ))}
-    <a class="dl" href={profile.resumePath} download>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 14h12" /></svg>
-      resume.pdf
-    </a>
   </nav>
   <ThemeToggle />
 </header>
@@ -71,15 +67,6 @@ const tabs = [
     color: var(--ink);
     background: var(--surface);
     box-shadow: inset 0 2px 0 var(--accent);
-  }
-
-  .tabs .dl {
-    color: var(--ink);
-  }
-
-  .tabs .dl svg {
-    width: 13px;
-    height: 13px;
   }
 
   .tabs button {

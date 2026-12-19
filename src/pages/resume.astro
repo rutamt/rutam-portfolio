@@ -1,0 +1,51 @@
+---
+import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import Crumb from '../components/Crumb.astro';
+import { profile } from '../data/profile';
+---
+
+<WorkspaceLayout title={`Resume, ${profile.name}`} description={`Resume of ${profile.name}, ${profile.role}.`}>
+  <Crumb path="resume.pdf" />
+  <h1>Resume</h1>
+  <p class="actions">
+    <a class="btn" href={profile.resumePath} download>Download PDF</a>
+    <a href={profile.resumePath} target="_blank" rel="noopener">Open in a new tab</a>
+  </p>
+  <div class="viewer" data-resume={profile.resumePath}></div>
+</WorkspaceLayout>
+
+<script>
+  import '../scripts/resume-viewer';
+</script>
+
+<style is:global>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .viewer {
+    max-width: 52rem;
+    margin-top: 1.5rem;
+  }
+
+  .viewer iframe,
+  .viewer canvas {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  /* US letter, plus a little for the viewer's own toolbar */
+  .viewer iframe {
+    aspect-ratio: 8.5 / 11.8;
+  }
+
+  .viewer canvas + canvas {
+    margin-top: 1rem;
+  }
+</style>

@@ -68,6 +68,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Education | `src/data/profile.ts` → `education` |
 | Skills | `src/data/profile.ts` → `skills` |
 | Resume PDF | replace `public/resume/Rutam_Tasgaonkar_Resume.pdf` (keep the filename) |
+| Resume viewer page | `src/pages/resume.astro` + `src/scripts/resume-viewer.ts` |
 | Colors (both themes) | `src/styles/tokens.css` |
 | Fonts, base text, links, focus ring, code blocks | `src/styles/global.css` (fonts are imported in `src/layouts/BaseLayout.astro`) |
 | Header tabs | `src/components/Tabs.astro`; active-tab rules in `src/lib/nav.ts` |

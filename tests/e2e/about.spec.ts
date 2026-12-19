@@ -6,7 +6,7 @@ test('about page offers the resume and no private details', async ({ page, reque
   await page.goto('/about');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
   await expect(page.getByRole('link', { name: 'about.md' }).first()).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('link', { name: 'Download resume (PDF)' })).toHaveAttribute('href', resume);
+  await expect(page.getByRole('link', { name: 'View resume' })).toHaveAttribute('href', '/resume');
   await expect(page.locator('.pane')).toContainText('Purdue University');
   await expect(page.locator('body')).not.toContainText(/GPA|3\.76|2029/);
   const response = await request.get(resume);
