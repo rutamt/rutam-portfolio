@@ -1,0 +1,75 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FileTree from '../components/FileTree.astro';
+import { getProjects } from '../lib/content';
+
+interface Props {
+  title: string;
+  description: string;
+  currentSlug?: string;
+  previewable?: boolean;
+}
+
+const { title, description, currentSlug, previewable } = Astro.props;
+const projects = await getProjects();
+// the one page-load moment, home only
+const intro = Astro.url.pathname === '/';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class:list={['ws', { intro }]}>
+    <FileTree projects={projects} currentSlug={currentSlug} previewable={previewable} />
+    <div class="pane" id="main" tabindex="-1">
+      <slot />
+    </div>
+  </div>
+  <slot name="after" />
+</BaseLayout>
+
+<style is:global>
+  .ws {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    /* clip, not hidden: hidden would stop the sticky tree from sticking */
+    overflow: clip;
+    min-height: 34rem;
+  }
+
+  .pane {
+    background: var(--canvas);
+    padding: 3rem clamp(1.25rem, 4vw, 3.5rem);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .pane h1 {
+    font-weight: 700;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-width: 48rem) {
+    .ws {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      min-height: 0;
+    }
+  }
+
+  .ws.intro .side-tree a {
+    animation: fade-in 0.15s both;
+    animation-delay: calc(var(--i, 0) * 30ms);
+  }
+
+  .ws.intro .pane {
+    animation: fade-in 0.2s 0.2s both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+</style>

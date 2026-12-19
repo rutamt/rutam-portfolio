@@ -1,0 +1,23 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul class="kw mono" aria-label="Keywords">
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>
+
+<style>
+  .kw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.6rem;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { profile } from '../data/profile';
+import { statusLabel, statusesPresent, treeFileName, treeOrder } from '../lib/projects';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  currentSlug?: string;
+  previewable?: boolean;
+}
+
+const { projects, currentSlug, previewable } = Astro.props;
+const ordered = treeOrder(projects);
+const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
+---
+
+<nav class="side-tree" aria-label="Project files">
+  <details class="tree" open>
+    <summary>projects/ ({ordered.length} files)</summary>
+    <p class="group" aria-hidden="true">projects/</p>
+    <ul>
+      {ordered.map((p, i) => (
+        <li style={`--i:${i}`}>
+          <a
+            href={`/projects/${p.id}`}
+            data-slug={p.id}
+            data-preview={previewable && p.data.featured ? '' : undefined}
+            aria-current={currentSlug === p.id ? 'page' : undefined}
+          >
+            <span class:list={['dot', p.data.status]} aria-hidden="true" />
+            <span class="name">{treeFileName(p.id, p.data.fileName)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="group">more</p>
+    <ul>
+      <li style={`--i:${ordered.length}`}>
+        <a href="/about" aria-current={onAbout ? 'page' : undefined}><span class="dot" aria-hidden="true" /><span class="name">about.md</span></a>
+      </li>
+      <li style={`--i:${ordered.length + 1}`}>
+        <a href={profile.resumePath} download><span class="dot" aria-hidden="true" /><span class="name">resume.pdf</span></a>
+      </li>
+    </ul>
+    <ul class="legend" aria-label="Status colors">
+      {statusesPresent(projects).map((status) => (
+        <li><span class:list={['dot', status]} aria-hidden="true" />{statusLabel({ status })}</li>
+      ))}
+    </ul>
+  </details>
+</nav>
+<script is:inline>
+  (() => {
+    const tree = document.querySelector('details.tree');
+    const narrow = matchMedia('(max-width: 48rem)');
+    const sync = () => (tree.open = !narrow.matches);
+    narrow.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+
+<style>
+  .side-tree {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    font: 0.875rem var(--font-mono);
+    min-width: 0;
+  }
+
+  .tree {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow: auto;
+    padding: 0.75rem 0;
+  }
+
+  summary {
+    display: none;
+  }
+
+  .group {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.4rem 1rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0 0 0.5rem;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 1rem 0.3rem 1.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  a:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  a[aria-current] {
+    background: var(--accent-soft);
+    color: var(--ink);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .name {
+    overflow-wrap: anywhere;
+  }
+
+  .legend {
+    border-top: 1px solid var(--line);
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem 0;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 48rem) {
+    .side-tree {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tree {
+      position: static;
+      max-height: none;
+      padding: 0;
+    }
+
+    summary {
+      display: list-item;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+    }
+
+    .group[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

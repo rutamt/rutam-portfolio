@@ -1,0 +1,12 @@
+---
+import type { Status } from '../lib/projects';
+
+interface Props {
+  status: Status;
+  label: string;
+}
+
+const { status, label } = Astro.props;
+---
+
+<span class:list={['status', status]}>{label}</span>
