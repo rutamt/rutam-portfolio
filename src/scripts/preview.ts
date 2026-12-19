@@ -38,12 +38,13 @@ document.addEventListener('click', (event) => {
   }
 });
 
-function fromHash() {
+window.addEventListener('hashchange', () => {
   const slug = slugFromHash(location.hash, slugs);
   if (slug) open(slug);
   // other hashes (#main from the skip link) must not close anything
   else if (!location.hash) show(null);
-}
+});
 
-window.addEventListener('hashchange', fromHash);
-fromHash();
+// on load, show without moving focus
+const initial = slugFromHash(location.hash, slugs);
+if (initial) show(initial);

@@ -67,3 +67,8 @@ test('publishes no GPA or graduation year, and lists experience', async ({ page 
     await expect(exp).toContainText(role);
   }
 });
+
+test('loading a preview URL does not steal focus', async ({ page }) => {
+  await page.goto('/#uart-controller');
+  await expect(page.getByRole('heading', { name: 'UART Controller' })).not.toBeFocused();
+});
