@@ -10,7 +10,7 @@ Owner key: **AI** = an agent running the plan · **R** = Rutam
 - [x] Install and audit project skills (`.claude/skills/`, provenance in `SOURCES.md`)
 - [x] Migrate content from the resume and rutam.lovable.app
 - [x] Approve the stack (Astro static, MDX content, plain CSS, Cloudflare Pages)
-- [x] Explore designs and pick **D3 Workspace** (`design/explorations/v3/d3-workspace.html`)
+- [x] Explore designs and pick **D3 Workspace** (`design/reference/workspace.html`)
 - [x] Write the spec: `docs/superpowers/specs/2026-12-19-portfolio-design.md`
 - [x] Set up the git repository, `.gitignore`, and the cross-AI guide `AGENTS.md`
 

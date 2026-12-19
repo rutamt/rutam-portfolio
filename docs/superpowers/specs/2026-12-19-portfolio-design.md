@@ -2,7 +2,7 @@
 
 Status: **APPROVED 2026-12-19** (stack, design direction "D3 Workspace", content decisions).
 Sources of truth, in order: this spec → `docs/source/resume-source.pdf` (private, git-ignored) → rutam.lovable.app (migrated 2026-12-19).
-Visual reference: `design/explorations/v3/d3-workspace.html` + `design/explorations/v3/base.css`. Match them; where they conflict with this spec, the spec wins.
+Visual reference: `design/reference/workspace.html` + `design/reference/base.css`. Match them; where they conflict with this spec, the spec wins.
 
 ---
 

@@ -10,7 +10,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
 - **Design ("Workspace"):** the site looks like a code editor. File tabs form the header (`top.sv`, `projects/`, `about.md`, `resume.pdf`); a left file tree lists every project with a status dot; the right pane shows the page. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only).
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Pages hosting.
-- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/explorations/v3/d3-workspace.html`.
+- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
 
 ## Hard rules
 
@@ -104,6 +104,6 @@ src/components/        UI pieces
 src/pages/             routes
 tests/                 unit (Vitest) and e2e (Playwright)
 docs/                  spec, plan, roadmap; docs/source is private and git-ignored
-design/explorations/   design mockups (reference only, not shipped)
+design/reference/      chosen design mockup + its CSS (reference only, not shipped)
 .claude/skills/        AI skills used to build this (see SOURCES.md)
 ```

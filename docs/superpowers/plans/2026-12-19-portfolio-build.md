@@ -8,7 +8,7 @@
 
 **Tech Stack:** Astro (latest stable) + `@astrojs/mdx` + `@astrojs/sitemap` + `@astrojs/check`, TypeScript strict, plain CSS, Fontsource (`@fontsource/ibm-plex-sans`, `@fontsource/ibm-plex-sans-condensed`, `@fontsource/ibm-plex-mono`), Vitest, Playwright + `@axe-core/playwright`, Node 22.
 
-**Spec:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. Read it fully before Task 1. `§` references below point into it. **Visual reference:** open `design/explorations/v3/d3-workspace.html` in a browser and read `design/explorations/v3/base.css`; the built site must look like that page. Where the reference and the spec disagree, the spec wins.
+**Spec:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. Read it fully before Task 1. `§` references below point into it. **Visual reference:** open `design/reference/workspace.html` in a browser and read `design/reference/base.css`; the built site must look like that page. Where the reference and the spec disagree, the spec wins.
 
 ## Global Constraints
 
@@ -186,7 +186,7 @@ export function parseTagParam(search: string, knownSlugs: string[]): string | nu
 
 ### Task 5: Workspace layout and file tree
 
-Implements §3.4 and §3.5 (tree, status chip). Port styles from `d3-workspace.html` (`.ws`, `.side-tree`, `.dot`, `.legend`, `.pane`, `.crumb`).
+Implements §3.4 and §3.5 (tree, status chip). Port styles from `workspace.html` (`.ws`, `.side-tree`, `.dot`, `.legend`, `.pane`, `.crumb`).
 
 **Files:** Create `src/layouts/WorkspaceLayout.astro`, `src/components/FileTree.astro`, `src/components/StatusChip.astro`, `src/components/Crumb.astro`, `src/components/Keywords.astro`. Modify `src/pages/index.astro` (temporary pane content). Test: `tests/e2e/workspace.spec.ts`.
 
@@ -298,7 +298,7 @@ Implements §3.4 and §3.5 (tree, status chip). Port styles from `d3-workspace.h
 
 - [ ] **Step 1: e2e.** For `/`, `/#riscv-pipelined-core`, `/projects`, `/projects/riscv-pipelined-core`, `/projects/rtlmake`, `/about`, and `/does-not-exist`, in both themes, run `AxeBuilder` with tags `wcag2a, wcag2aa, wcag21aa, wcag22aa` and require zero `serious`/`critical` violations. At 320×800, `scrollWidth ≤ 320`. Each page has exactly one visible `h1`. With `reducedMotion:'reduce'` on `/`, tree links have computed `animation-name: none`.
 - [ ] **Step 2:** Run and fix failures.
-- [ ] **Step 3: Visual review.** Screenshot every page at 375 and 1280, in both themes, to the scratchpad. Compare against `design/explorations/v3/d3-workspace.html` and §3.7. Fix what differs.
+- [ ] **Step 3: Visual review.** Screenshot every page at 375 and 1280, in both themes, to the scratchpad. Compare against `design/reference/workspace.html` and §3.7. Fix what differs.
 - [ ] **Step 4: Impeccable.** Run the **impeccable** skill with `audit`, then `polish` on `src/`. Apply only the fixes that keep §3 intact; the spec wins over the skill.
 - [ ] **Step 5:** `npm test` all green. Run Lighthouse on `/` and `/projects/riscv-pipelined-core` against preview (`npx lighthouse <url> --preset=desktop --only-categories=performance,accessibility,best-practices,seo --quiet --chrome-flags=--headless`). Every category must be ≥ 95.
 - [ ] **Step 6:** Commit `fix: accessibility, responsive, polish`.
