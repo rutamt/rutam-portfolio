@@ -1,16 +1,24 @@
 ---
-// Label and text are the theme you'd switch *to*. Hidden without JS.
+// The icon and label are the theme you'd switch *to*. Hidden without JS.
+// Drawn like the logo: square caps and straight edges only.
 ---
 
-<button type="button" data-theme-toggle hidden></button>
+<button type="button" class="theme-toggle" data-theme-toggle hidden>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 9H15V15H9ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M19 5L17.5 6.5M6.5 17.5L5 19" />
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 3L4 8V16L8 20H16L21 15H13L9 11Z" />
+  </svg>
+</button>
 
 <script>
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const target = () => (root.dataset.theme === 'dark' ? 'light' : 'dark');
   const sync = () => {
-    button.textContent = target();
     button.setAttribute('aria-label', `Switch to ${target()} theme`);
+    button.title = `Switch to ${target()} theme`;
   };
 
   button.addEventListener('click', () => {
@@ -26,3 +34,21 @@
   sync();
   button.hidden = false;
 </script>
+
+<style is:global>
+  .theme-toggle svg {
+    display: block;
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  [data-theme='dark'] .theme-toggle .moon,
+  [data-theme='light'] .theme-toggle .sun {
+    display: none;
+  }
+</style>
