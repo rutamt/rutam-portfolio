@@ -1,7 +1,7 @@
 # AGENTS.md: guide for AI assistants working on this repo
 
 > If you are an AI assistant (Claude, ChatGPT, Gemini, Cursor, Copilot…), read this file before changing anything.
-> Build status: the site is built by following `docs/superpowers/plans/2026-12-19-portfolio-build.md`. If `src/` doesn't exist yet, the site hasn't been built; follow `docs/ROADMAP.md`.
+> Build status: the site is built (plan: `docs/superpowers/plans/2026-12-19-portfolio-build.md`). What's left before launch is in `docs/ROADMAP.md`.
 
 ## What this site is
 
@@ -17,7 +17,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 1. **Never invent facts.** No made-up metrics, dates, project details, or code presented as Rutam's. If information is missing, leave `{/* TODO(rutam): … */}` and ask.
 2. **Never publish:** a phone number, GPA, graduation year, or an "open to work / looking for internships" line. Never publish `docs/source/` (it's private and git-ignored).
 3. **No hardcoded projects in components.** Projects exist only as files in `content/projects/`.
-4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`.
+4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-comment color override in `astro.config.mjs`.
 5. **Keep it accessible:** WCAG AA contrast, visible focus, one `h1` per page, `prefers-reduced-motion` respected.
 6. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for tabs, tree, dates, tags, status, and code.
 7. **Run `npm test` before you say you're done.**
@@ -84,6 +84,8 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Site URL (canonical links, sitemap) | `SITE_URL` env var on Cloudflare; default in `astro.config.mjs` |
 | Security/cache headers | `public/_headers` |
 | Favicon | `public/favicon.svg` |
+| robots.txt | `src/pages/robots.txt.ts` (generated, so the sitemap line follows `SITE_URL`) |
+| Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild |
 
 After any edit, run `npm test`. If you change behavior, update or add a test in `tests/unit/` (pure logic) or `tests/e2e/` (pages).
 
