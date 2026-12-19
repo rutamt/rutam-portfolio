@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1 Schematic | Rutam Tasgaonkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.sheet { margin-top:1.5rem; border:1px solid var(--line); border-radius:6px; background-color:var(--canvas);
+  background-image:radial-gradient(var(--line) 1px, transparent 1px); background-size:20px 20px; }
+.sheet-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:2rem 3rem; padding:3.5rem 3rem 1.5rem; align-items:center; }
+.sheet-inner > * { min-width:0; }
+@media (max-width:60rem){ .sheet-inner{ grid-template-columns:1fr; padding:2rem 1.25rem 1.25rem; } }
+h1 { font-weight:700; font-size:clamp(2.75rem,6vw,4.5rem); line-height:.95; letter-spacing:-.015em; }
+.role { font-size:1.25rem; font-weight:500; margin-top:.8rem; }
+.bio { color:var(--muted); margin-top:.75rem; max-width:32rem; }
+.cta { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin-top:1.5rem; } .cta a { overflow-wrap:anywhere; }
+.sch { width:100%; height:auto; display:block; }
+.sch text { font-family:'IBM Plex Mono', monospace; fill:var(--ink); }
+.sch .pn { font-size:10px; fill:var(--muted); } .sch .ref { font-size:11px; fill:var(--muted); }
+.sch .nl { font-size:10px; fill:var(--accent); }
+.sch .val { font-family:'IBM Plex Sans', sans-serif; font-size:14px; font-weight:600; } .sch .sub { font-size:10px; fill:var(--muted); }
+.sch .part { fill:var(--surface); stroke:var(--muted); stroke-width:1.25; transition:stroke .15s, fill .15s; }
+.sch .top { fill:var(--surface); stroke:var(--ink); stroke-width:1.5; }
+.sch .net { fill:none; stroke:var(--accent); stroke-width:2; transition:stroke .15s, stroke-width .15s; }
+.sch .clk { fill:none; stroke:var(--clock); stroke-width:2; } .sch .rst { fill:none; stroke:var(--reset); stroke-width:2; }
+.sch .led.live { fill:var(--enable); } .sch .led.hw { fill:var(--ok); } .sch .led.sim { fill:var(--accent); }
+.sch a.on .part, .sch a:focus .part { stroke:var(--enable); fill:var(--surface-hover); }
+.sch a.on .net, .sch a:focus .net { stroke:var(--enable); stroke-width:3; }
+.sch a.on .nl { fill:var(--enable); }
+.titleblock { grid-column:1 / -1; justify-self:end; display:grid; grid-template-columns:repeat(3,auto); border:1px solid var(--line); background:var(--surface); border-radius:4px; }
+.titleblock div { padding:.45rem .9rem; border-right:1px solid var(--line); } .titleblock div:last-child{ border-right:0; }
+.titleblock dt { color:var(--muted); font-size:.6875rem; } .titleblock dd { font-size:.8125rem; }
+@media (max-width:40rem){ .titleblock{ grid-template-columns:1fr; justify-self:stretch; } .titleblock div{ border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="tabs wrap">
+  <nav aria-label="Main"><a href="#" aria-current="page">top.sv</a><a href="#projects">projects/</a><a href="#">about.md</a><a class="dl" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>resume.pdf</a></nav>
+  <button id="theme" type="button" aria-label="Switch to light theme">light</button>
+</header>
+<main class="wrap">
+<div class="sheet"><div class="sheet-inner">
+    <div>
+      <h1>Rutam Tasgaonkar</h1>
+      <p class="role">RTL design &amp; EDA tooling</p>
+      <p class="bio">Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.</p>
+      <p class="cta"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">tasgaonkar.rutam@gmail.com</a></p>
+    </div>
+    <svg class="sch" viewBox="0 0 520 300" role="group" aria-label="Schematic: featured projects as parts U1 to U3">
+      <text class="ref" x="30" y="22">U0</text>
+      <rect class="top" x="30" y="30" width="140" height="250" rx="2"/>
+      <text class="val" x="100" y="152" text-anchor="middle">rutam</text>
+      <text class="sub" x="100" y="168" text-anchor="middle">top</text>
+      <path class="clk" d="M0 68 L30 68"/><text class="pn" x="36" y="72">clk</text>
+      <path class="rst" d="M0 248 L30 248"/><text class="pn" x="36" y="252">rst_n</text>
+      <text class="pn" x="164" y="72" text-anchor="end">tools</text><text class="pn" x="164" y="162" text-anchor="end">core</text><text class="pn" x="164" y="252" text-anchor="end">io</text>
+      <path class="net" d="M170 68 L186 68"/><path class="net" d="M170 158 L186 158"/><path class="net" d="M170 248 L186 248"/>
+      <a href="#p1" data-ref="1" aria-label="U1 RTLMake">
+          <path class="net" d="M186 68 L320 68"/><text class="nl" x="200" y="62">eda_tools</text>
+          <text class="ref" x="320" y="32">U1</text>
+          <rect class="part" x="320" y="40" width="190" height="56" rx="2"/>
+          <circle class="led live" cx="496" cy="54" r="3.5"/>
+          <text class="val" x="334" y="64">RTLMake</text><text class="sub" x="334" y="82">1,000+ visitors</text>
+        </a><a href="#p2" data-ref="2" aria-label="U2 5-Stage Pipelined RISC-V Core">
+          <path class="net" d="M186 158 L320 158"/><text class="nl" x="200" y="152">rv32i_pipe</text>
+          <text class="ref" x="320" y="122">U2</text>
+          <rect class="part" x="320" y="130" width="190" height="56" rx="2"/>
+          <circle class="led hw" cx="496" cy="144" r="3.5"/>
+          <text class="val" x="334" y="154">RISC-V core</text><text class="sub" x="334" y="172">5-stage, on Basys 3</text>
+        </a><a href="#p3" data-ref="3" aria-label="U3 UART Controller">
+          <path class="net" d="M186 248 L320 248"/><text class="nl" x="200" y="242">uart_txrx</text>
+          <text class="ref" x="320" y="212">U3</text>
+          <rect class="part" x="320" y="220" width="190" height="56" rx="2"/>
+          <circle class="led sim" cx="496" cy="234" r="3.5"/>
+          <text class="val" x="334" y="244">UART controller</text><text class="sub" x="334" y="262">16x oversampled rx</text>
+        </a>
+    </svg>
+    <dl class="titleblock mono">
+      <div><dt>school</dt><dd>Purdue, Computer Engineering</dd></div>
+      <div><dt>focus</dt><dd>RTL, verification, FPGA</dd></div>
+      <div><dt>based in</dt><dd>West Lafayette, IN</dd></div>
+    </dl>
+  </div></div>
+  <section id="projects">
+    <div class="sec-head"><h2>Featured projects</h2><a class="mono" href="#">All 6 projects</a></div>
+    <ul class="proj">
+    <li id="p1" data-ref="1">
+      <div>
+        <h3><a href="#">RTLMake</a><span class="status live">live</span></h3>
+        <p>Browser-based designer for RTL, block, state-machine and waveform diagrams with cycle-by-cycle simulation. <b>1,000+ visitors</b>; SystemVerilog export, A* wire routing, Tarjan loop detection.</p>
+        <ul class="kw mono" aria-label="Keywords"><li>TypeScript</li><li>React</li><li>SystemVerilog export</li><li>GitHub Actions CI</li></ul>
+      </div>
+      <div class="side mono"><span class="d">2026.09</span><a href="#">Live site</a></div>
+    </li>
+    <li id="p2" data-ref="2">
+      <div>
+        <h3><a href="#">5-Stage Pipelined RISC-V Core</a><span class="status hw">runs on FPGA</span></h3>
+        <p>Synthesizable RV32I core with <b>data forwarding and hazard stalling</b>, verified with self-checking cycle-accurate testbenches and <b>running on a Basys 3 FPGA</b>.</p>
+        <ul class="kw mono" aria-label="Keywords"><li>Verilog</li><li>RV32I</li><li>Vivado</li><li>Tcl</li><li>Artix-7</li></ul>
+      </div>
+      <div class="side mono"><span class="d">2026.07</span><a href="#">Repository</a></div>
+    </li>
+    <li id="p3" data-ref="3">
+      <div>
+        <h3><a href="#">UART Controller</a><span class="status sim">verified in sim</span></h3>
+        <p>8-bit transceiver with FSM framing, a <b>16x oversampled receiver</b> and configurable parity; random-byte loopback testbench with no dropped frames.</p>
+        <ul class="kw mono" aria-label="Keywords"><li>Verilog</li><li>FSM</li><li>Icarus Verilog</li><li>EPWave</li></ul>
+      </div>
+      <div class="side mono"><span class="d">2026.05</span><a href="#">Repository</a></div>
+    </li>
+    </ul>
+  </section>
+  <div class="two">
+    <section>
+      <div class="sec-head"><h2>Experience</h2></div>
+      <ul class="exp">
+        <li><div class="top"><span><b>SoC Design Engineer</b> <span class="org">VIP SoC Extension Technologies</span></span><span class="d mono">2026.08 – now</span></div>
+          <p>Architected the top-level control FSM for a 4-person FPGA Simon game.</p></li>
+        <li><div class="top"><span><b>Electrical Subteam Lead</b> <span class="org">Autonomous Motorsports Purdue</span></span><span class="d mono">2026.01 – now</span></div>
+          <p>Leads 15 engineers; designed an anti-spark PCB that cut inrush current by 90%.</p></li>
+        <li><div class="top"><span><b>Programmer</b> <span class="org">Google Developer Group</span></span><span class="d mono">2025.08 – now</span></div>
+          <p>Python RAG pipelines and real-time sync for a Gemini app.</p></li>
+      </ul>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <dt class="mono">rtl &amp; eda</dt><dd>Verilog, SystemVerilog, Vivado, Icarus Verilog, EPWave</dd>
+        <dt class="mono">scripting</dt><dd>Python, Tcl, Bash, Perl, C</dd>
+        <dt class="mono">hardware</dt><dd>Basys 3 / Artix-7, KiCad, LTspice</dd>
+        <dt class="mono">software</dt><dd>TypeScript, React, Git, GitHub Actions</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<div class="wrap"><footer class="mono"><span>© 2026 Rutam Tasgaonkar</span><span><a href="#">GitHub</a>&nbsp;&nbsp; <a href="#">LinkedIn</a>&nbsp;&nbsp; <a href="#">Email</a></span></footer></div>
+<script>
+const h = document.documentElement;
+const t = document.getElementById('theme');
+const hashTheme = location.hash.match(/(light|dark)/); if (hashTheme) h.dataset.theme = hashTheme[1];
+const sync = () => { const n = h.dataset.theme === 'dark' ? 'light' : 'dark'; t.textContent = n; t.setAttribute('aria-label', 'Switch to ' + n + ' theme'); };
+sync(); t.onclick = () => { h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; sync(); };
+function mark(ref, on){ document.querySelectorAll(`[data-ref="${ref}"]`).forEach(el => el.classList.toggle('on', on)); }
+document.querySelectorAll('[data-ref]').forEach(el => {
+  ['mouseenter','focusin'].forEach(e => el.addEventListener(e, () => mark(el.dataset.ref, true)));
+  ['mouseleave','focusout'].forEach(e => el.addEventListener(e, () => mark(el.dataset.ref, false)));
+});
+</script>
+
+</body>
+</html>

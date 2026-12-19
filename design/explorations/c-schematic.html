@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C: Schematic | Rutam Tasgaonkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"] {
+  --canvas:#13201F; --panel:#182826; --ink:#E8EEEA; --muted:#8FA39D; --rule:#29403D; --wire:#E8B04B; --net:#59C3E0; --dot:#22332F;
+}
+[data-theme="light"] {
+  --canvas:#EEF1EC; --panel:#F7F9F6; --ink:#18221F; --muted:#55635E; --rule:#C9D2CC; --wire:#9A6510; --net:#0C6E8A; --dot:#D9E0DA;
+}
+* { box-sizing:border-box; margin:0; }
+html { color-scheme: dark light; }
+body { background:var(--canvas); color:var(--ink); font:400 1.0625rem/1.6 'Familjen Grotesk', system-ui, sans-serif; }
+a { color:var(--net); text-underline-offset:.18em; }
+.mono { font-family:'Martian Mono', ui-monospace, monospace; font-size:.75rem; font-variation-settings:'wdth' 87.5; }
+.wrap { max-width:70rem; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); }
+
+.tabs { display:flex; justify-content:space-between; align-items:stretch; border-bottom:1px solid var(--rule); }
+.tabs nav { display:flex; }
+.tabs a { color:var(--muted); text-decoration:none; padding:.9rem 1rem; border-right:1px solid var(--rule); }
+.tabs a[aria-current] { color:var(--ink); background:var(--panel); box-shadow:inset 0 2px 0 var(--wire); }
+.tabs a:hover { color:var(--ink); }
+button.theme { background:none; border:0; border-left:1px solid var(--rule); color:var(--muted); padding:0 1rem; cursor:pointer; }
+
+.stage { position:relative; margin-top:1.5rem; border:1px solid var(--rule); background-color:var(--canvas);
+  background-image:radial-gradient(var(--dot) 1.2px, transparent 1.2px); background-size:20px 20px; }
+.stage .corner { position:absolute; top:.6rem; left:.8rem; color:var(--muted); }
+.sch { display:block; width:100%; height:auto; }
+.sch rect.mod { fill:var(--panel); stroke:var(--ink); stroke-width:1.5; }
+.sch rect.inst { fill:var(--panel); stroke:var(--muted); stroke-width:1.25; transition:stroke .15s; }
+.sch text { font-family:'Martian Mono', monospace; font-size:11px; fill:var(--ink); }
+.sch .pin { fill:var(--muted); font-size:10px; }
+.sch .title { font-size:13px; font-weight:500; }
+.sch .wire { stroke:var(--wire); stroke-width:1.5; fill:none; transition:stroke .15s; stroke-dasharray:1; stroke-dashoffset:1; animation:route .8s ease-out forwards; }
+.sch .w2{animation-delay:.12s} .sch .w3{animation-delay:.24s}
+.sch circle.j { fill:var(--wire); opacity:0; animation:show .2s .9s forwards; }
+@keyframes route { to { stroke-dashoffset:0; } }
+@keyframes show { to { opacity:1; } }
+.sch a:hover rect.inst, .sch a:focus rect.inst { stroke:var(--net); }
+.sch a:hover text.iname, .sch a:focus text.iname { fill:var(--net); }
+
+.intro { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:2.5rem; padding:2.5rem 0 1rem; }
+@media (max-width:52rem){ .intro{grid-template-columns:1fr;} }
+h1 { font-size:clamp(2.5rem,5.5vw,4rem); font-weight:700; line-height:1; letter-spacing:-.025em; }
+.focus { color:var(--wire); margin-top:.6rem; }
+.bio { color:var(--muted); align-self:end; }
+.links { display:flex; gap:1.25rem; margin-top:1rem; }
+
+section { padding:2rem 0; }
+h2 { font-size:1.25rem; font-weight:600; margin-bottom:1rem; display:flex; gap:.75rem; align-items:baseline; }
+h2 .file { color:var(--muted); font-weight:400; }
+.insts { display:grid; gap:0; border:1px solid var(--rule); }
+.insts a { display:grid; grid-template-columns:12rem 1fr 6rem; gap:1rem; padding:1rem 1.1rem; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule); background:var(--panel); transition:background .15s, box-shadow .15s; }
+.insts a:last-child { border-bottom:0; }
+.insts a:hover { box-shadow:inset 3px 0 0 var(--net); }
+.insts a:hover b { color:var(--net); }
+.insts .id { color:var(--wire); }
+.insts b { font-weight:600; display:block; }
+.insts span.s { color:var(--muted); font-size:.95rem; }
+.insts .d { color:var(--muted); text-align:right; }
+@media (max-width:44rem){ .insts a{grid-template-columns:1fr;} .insts .d{text-align:left;} }
+
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+@media (max-width:52rem){ .cols{grid-template-columns:1fr;} }
+pre.tree { font-family:'Martian Mono', monospace; font-size:.75rem; line-height:2; color:var(--muted); white-space:pre-wrap; background:var(--panel); border:1px solid var(--rule); padding:1rem 1.1rem; }
+pre.tree b { color:var(--ink); font-weight:500; }
+pre.tree i { color:var(--wire); font-style:normal; }
+footer { border-top:1px solid var(--rule); padding:1rem 0 3rem; color:var(--muted); display:flex; justify-content:space-between; }
+:focus-visible { outline:2px solid var(--net); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important; } .sch .wire{stroke-dashoffset:0;} .sch circle.j{opacity:1;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs mono">
+    <nav><a href="#" aria-current="page">top.sv</a><a href="#">projects/</a><a href="#">about.md</a><a href="#">resume.pdf</a></nav>
+    <button class="theme mono" onclick="toggle()">light</button>
+  </div>
+
+  <div class="stage">
+    <span class="corner mono">schematic: top</span>
+    <svg class="sch" viewBox="0 0 900 300" role="img" aria-label="Schematic: module rutam_tasgaonkar drives three featured project instances: RTLMake, RISC-V core, UART controller">
+      <!-- inputs -->
+      <text class="pin" x="40" y="104" text-anchor="end">clk</text><line x1="44" y1="100" x2="120" y2="100" class="wire" pathLength="1"/>
+      <text class="pin" x="40" y="154" text-anchor="end">spec</text><line x1="44" y1="150" x2="120" y2="150" class="wire w2" pathLength="1"/>
+      <text class="pin" x="40" y="204" text-anchor="end">purdue</text><line x1="44" y1="200" x2="120" y2="200" class="wire w3" pathLength="1"/>
+      <!-- top module -->
+      <rect class="mod" x="120" y="70" width="220" height="160"/>
+      <text class="title" x="230" y="62" text-anchor="middle">rutam_tasgaonkar</text>
+      <text class="pin" x="130" y="104">clk</text><text class="pin" x="130" y="154">spec</text><text class="pin" x="130" y="204">edu</text>
+      <text class="pin" x="330" y="94" text-anchor="end">tools</text><text class="pin" x="330" y="154" text-anchor="end">rtl[31:0]</text><text class="pin" x="330" y="214" text-anchor="end">serial</text>
+      <!-- nets -->
+      <path class="wire" pathLength="1" d="M340 90 L500 90 L500 60 L560 60"/>
+      <path class="wire w2" pathLength="1" d="M340 150 L560 150"/>
+      <path class="wire w3" pathLength="1" d="M340 210 L500 210 L500 240 L560 240"/>
+      <!-- instances -->
+      <a href="#" aria-label="RTLMake"><rect class="inst" x="560" y="30" width="300" height="60"/><text class="iname title" x="574" y="54">u_rtlmake</text><text class="pin" x="574" y="74">browser RTL diagram designer</text></a>
+      <a href="#" aria-label="5-Stage Pipelined RISC-V Core"><rect class="inst" x="560" y="120" width="300" height="60"/><text class="iname title" x="574" y="144">u_riscv_core</text><text class="pin" x="574" y="164">rv32i, 5-stage pipeline</text></a>
+      <a href="#" aria-label="UART Controller"><rect class="inst" x="560" y="210" width="300" height="60"/><text class="iname title" x="574" y="234">u_uart</text><text class="pin" x="574" y="254">8-bit transceiver, 16x rx</text></a>
+    </svg>
+  </div>
+
+  <div class="intro">
+    <div>
+      <h1>Rutam Tasgaonkar</h1>
+      <p class="focus mono">RTL design &amp; EDA tooling</p>
+      <p class="links mono"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></p>
+    </div>
+    <p class="bio">Computer engineering student at Purdue. I design digital hardware in Verilog and build the tools to draw and simulate it.</p>
+  </div>
+
+  <section>
+    <h2>Featured projects <span class="file mono">projects/</span></h2>
+    <div class="insts">
+      <a href="#"><span class="id mono">u_rtlmake</span><span><b>RTLMake</b><span class="s">A free browser-based designer for RTL, block, state-machine and waveform diagrams, with cycle-by-cycle simulation.</span></span><span class="d mono">2026.09</span></a>
+      <a href="#"><span class="id mono">u_riscv_core</span><span><b>5-Stage Pipelined RISC-V Core</b><span class="s">A synthesizable RV32I core with forwarding and hazard stalls, brought up on a Basys 3.</span></span><span class="d mono">2026.07</span></a>
+      <a href="#"><span class="id mono">u_uart</span><span><b>UART Controller</b><span class="s">An 8-bit transceiver with 16x oversampling, configurable parity and a self-checking testbench.</span></span><span class="d mono">2026.05</span></a>
+    </div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2>Experience <span class="file mono">hierarchy</span></h2>
+<pre class="tree"><b>experience</b>
+├─ <i>vip_soc_extension</i>      2026.08 – now
+│    SoC Design Engineer
+├─ <i>autonomous_motorsports</i> 2026.01 – now
+│    Electrical Subteam Lead
+└─ <i>google_dev_group</i>       2025.08 – now
+     Programmer</pre>
+    </div>
+    <div>
+      <h2>Toolchain <span class="file mono">deps</span></h2>
+<pre class="tree"><b>rtl &amp; eda</b>   Verilog, SystemVerilog, Vivado,
+            Icarus Verilog, EPWave
+<b>scripting</b>   Python, Tcl, Bash, Perl, C
+<b>hardware</b>    Basys 3 / Artix-7, KiCad, LTspice</pre>
+    </div>
+  </section>
+
+  <footer class="mono"><span>© 2026 Rutam Tasgaonkar</span><span>0 errors, 0 warnings</span></footer>
+</div>
+<script>
+function toggle(){const h=document.documentElement;const d=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=d;document.querySelector('.theme').textContent=d==='dark'?'light':'dark';}
+</script>
+</body>
+</html>

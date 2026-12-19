@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="pcb" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C2: Schematic | Rutam Tasgaonkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- palettes: each has light + dark ---------- */
+/* PCB: blue solder mask, gold/copper traces, white silkscreen */
+[data-palette="pcb"][data-theme="dark"]  { --bg:#0B1A2C; --sheet:#10233A; --ink:#EEF2F6; --muted:#9FB0C3; --rule:#1E3550; --grid:#132A44; --wire:#D6A23E; --part:#EEF2F6; --fill:#0D1E33; --hi:#F5C866; --link:#F0C062; }
+[data-palette="pcb"][data-theme="light"] { --bg:#EEF1F4; --sheet:#FFFFFF; --ink:#0F2238; --muted:#4F6178; --rule:#D3DAE2; --grid:#F0F3F6; --wire:#9A6512; --part:#0F2238; --fill:#F6F8FA; --hi:#C98A1E; --link:#8A5A0F; }
+/* Sheet: printed schematic (navy wires, maroon parts, pale-yellow bodies) */
+[data-palette="sheet"][data-theme="light"] { --bg:#EFEFEA; --sheet:#FBFBF8; --ink:#1A1D23; --muted:#5C626C; --rule:#D9D9D2; --grid:#EFEFE9; --wire:#1E3A8A; --part:#8A1F2D; --fill:#FBF3D9; --hi:#2F5BD3; --link:#1E3A8A; }
+[data-palette="sheet"][data-theme="dark"]  { --bg:#17181B; --sheet:#1D1F23; --ink:#E8E8E6; --muted:#9A9EA6; --rule:#30333A; --grid:#232529; --wire:#7FA2FF; --part:#F08A93; --fill:#2A2526; --hi:#B5C8FF; --link:#9DB8FF; }
+/* Graphite: neutral, tool-like, one blue + one orange signal */
+[data-palette="graphite"][data-theme="dark"]  { --bg:#141619; --sheet:#1A1D21; --ink:#E6E8EB; --muted:#959CA6; --rule:#2A2E34; --grid:#1F2226; --wire:#8AB4F8; --part:#C9CDD3; --fill:#202328; --hi:#FFB86B; --link:#8AB4F8; }
+[data-palette="graphite"][data-theme="light"] { --bg:#F2F3F5; --sheet:#FFFFFF; --ink:#15181C; --muted:#5B616B; --rule:#DADDE2; --grid:#F1F2F4; --wire:#1A56DB; --part:#3A3F47; --fill:#F7F8FA; --hi:#D9480F; --link:#1A56DB; }
+
+* { box-sizing:border-box; margin:0; }
+html { color-scheme: light dark; }
+body { background:var(--bg); color:var(--ink); font:400 1.0625rem/1.6 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; transition:background .2s, color .2s; }
+a { color:var(--link); text-underline-offset:.2em; }
+.mono { font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:.8125rem; }
+.wrap { max-width:72rem; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); }
+:focus-visible { outline:2px solid var(--hi); outline-offset:3px; }
+
+/* ---------- header ---------- */
+header { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 0; }
+.wordmark { font-family:'IBM Plex Mono', monospace; font-weight:500; color:var(--ink); text-decoration:none; }
+header nav { display:flex; align-items:center; gap:1.5rem; }
+header nav a { color:var(--muted); text-decoration:none; }
+header nav a:hover { color:var(--ink); }
+.btn { display:inline-flex; align-items:center; gap:.5rem; background:var(--wire); color:var(--bg) !important; font-weight:600; text-decoration:none; padding:.5rem .9rem; border-radius:3px; }
+.btn:hover { background:var(--hi); }
+.btn svg { width:14px; height:14px; }
+
+/* ---------- the sheet (hero) ---------- */
+.sheet { position:relative; background:var(--sheet); border:1px solid var(--rule); margin-top:.5rem;
+  background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px; background-position:-1px -1px; }
+.zones { position:absolute; inset:0; pointer-events:none; color:var(--muted); font:500 10px 'IBM Plex Mono', monospace; }
+.zones span { position:absolute; }
+.sheet-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:2rem; padding:3rem 3rem 2rem; align-items:center; }
+@media (max-width:60rem){ .sheet-inner{ grid-template-columns:1fr; padding:2rem 1.25rem 1.25rem; } }
+
+h1 { font-family:'IBM Plex Sans Condensed', sans-serif; font-weight:700; font-size:clamp(2.75rem,6vw,4.25rem); line-height:.95; letter-spacing:-.015em; }
+.role { font-size:1.25rem; font-weight:500; margin-top:.75rem; }
+.bio { color:var(--muted); margin-top:.75rem; max-width:32rem; }
+.cta a { overflow-wrap:anywhere; }
+.sheet-inner > * { min-width:0; }
+@media (max-width:30rem){ header nav{ gap:1rem; } .zones{ display:none; } .proto{ left:1rem; right:1rem; flex-wrap:wrap; } }
+.cta { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:1.5rem; }
+
+.sch { width:100%; height:auto; display:block; overflow:visible; }
+.sch text { font-family:'IBM Plex Mono', monospace; fill:var(--ink); }
+.sch .pn { font-size:10px; fill:var(--muted); }
+.sch .net { font-size:10px; fill:var(--wire); }
+.sch .ref { font-size:11px; font-weight:500; fill:var(--muted); }
+.sch .val { font-family:'IBM Plex Sans', sans-serif; font-size:14px; font-weight:600; }
+.sch .sub { font-size:10px; fill:var(--muted); }
+.sch .body { fill:var(--fill); stroke:var(--part); stroke-width:1.5; transition:stroke .15s; }
+.sch .stub { stroke:var(--part); stroke-width:1.5; }
+.sch .w { fill:none; stroke:var(--wire); stroke-width:2; stroke-dasharray:1; stroke-dashoffset:1; animation:route .7s ease-out forwards; transition:stroke .15s, stroke-width .15s; }
+.sch .w.d1{animation-delay:.1s} .sch .w.d2{animation-delay:.2s}
+@keyframes route { to { stroke-dashoffset:0; } }
+.sch a { cursor:pointer; }
+.sch a:hover .body, .sch a:focus .body, .sch .on .body { stroke:var(--hi); stroke-width:2.25; }
+.sch .on-net { stroke:var(--hi); stroke-width:3; }
+
+.titleblock { justify-self:end; grid-column:1 / -1; display:grid; grid-template-columns:auto auto auto; border:1px solid var(--part); background:var(--sheet); font-size:.8125rem; }
+.titleblock div { padding:.4rem .75rem; border-right:1px solid var(--rule); }
+.titleblock div:last-child { border-right:0; }
+.titleblock dt { color:var(--muted); font-size:.6875rem; }
+.titleblock dd { font-weight:500; }
+@media (max-width:40rem){ .titleblock{ grid-template-columns:1fr; justify-self:stretch; } .titleblock div{border-right:0;border-bottom:1px solid var(--rule);} }
+
+/* ---------- sections ---------- */
+section { padding:3rem 0 1rem; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--rule); padding-bottom:.6rem; margin-bottom:.25rem; }
+h2 { font-family:'IBM Plex Sans Condensed', sans-serif; font-size:1.5rem; font-weight:600; }
+.sec-head a { font-size:.875rem; }
+
+.proj { list-style:none; padding:0; }
+.proj > li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; gap:1.25rem; padding:1.25rem .75rem; border-bottom:1px solid var(--rule); transition:background .15s, box-shadow .15s; }
+.proj > li:hover, .proj > li.on { background:var(--sheet); box-shadow:inset 3px 0 0 var(--hi); }
+.proj .ref { color:var(--muted); padding-top:.3rem; }
+.proj h3 { font-size:1.1875rem; font-weight:600; line-height:1.3; }
+.proj h3 a { color:var(--ink); text-decoration:none; }
+.proj h3 a:hover { text-decoration:underline; }
+.proj p { color:var(--muted); margin-top:.2rem; max-width:44rem; }
+.proj p b { color:var(--ink); font-weight:600; }
+.kw { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin-top:.5rem; color:var(--wire); list-style:none; padding:0; }
+.proj .side { text-align:right; display:flex; flex-direction:column; gap:.3rem; padding-top:.3rem; }
+.proj .side .d { color:var(--muted); }
+@media (max-width:40rem){ .proj > li{ grid-template-columns:1fr; gap:.25rem; } .proj .side{ text-align:left; flex-direction:row; gap:1rem; } .proj .ref{padding:0;} }
+
+.two { display:grid; grid-template-columns:1.25fr 1fr; gap:3rem; }
+@media (max-width:52rem){ .two{ grid-template-columns:1fr; gap:0; } }
+.exp { list-style:none; padding:0; }
+.exp li { position:relative; padding:1rem 0 1rem 1.5rem; border-bottom:1px solid var(--rule); }
+.exp li::before { content:''; position:absolute; left:.35rem; top:0; bottom:0; border-left:1.5px solid var(--wire); }
+.exp li::after { content:''; position:absolute; left:.35rem; top:1.7rem; width:.75rem; border-top:1.5px solid var(--wire); }
+.exp li:last-child::before { bottom:auto; height:1.7rem; }
+.exp .top { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.exp b { font-weight:600; }
+.exp .org { color:var(--muted); }
+.exp .d { color:var(--muted); }
+.exp p { color:var(--muted); font-size:.95rem; margin-top:.15rem; }
+.skills { display:grid; grid-template-columns:7.5rem 1fr; gap:.75rem 1rem; padding-top:1rem; }
+.skills dt { color:var(--muted); padding-top:.15rem; }
+
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--rule); margin-top:3rem; padding:1.25rem 0 5rem; color:var(--muted); }
+footer a { color:var(--muted); }
+
+/* ---------- prototype-only palette control ---------- */
+.proto { position:fixed; right:1rem; bottom:1rem; background:var(--sheet); border:1px solid var(--rule); padding:.6rem .75rem; display:flex; gap:.5rem; align-items:center; font:500 12px 'IBM Plex Mono', monospace; color:var(--muted); box-shadow:0 6px 24px rgba(0,0,0,.25); z-index:5; }
+.proto button { font:inherit; background:none; border:1px solid var(--rule); color:var(--ink); padding:.25rem .55rem; cursor:pointer; }
+.proto button[aria-pressed="true"] { border-color:var(--hi); color:var(--hi); }
+
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } .sch .w{ stroke-dashoffset:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="#">rutam.t</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#">About</a>
+      <a class="btn" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>Resume</a>
+    </nav>
+  </header>
+
+  <!-- HERO: who / what / proof / contact, all above the fold -->
+  <div class="sheet">
+    <div class="zones" aria-hidden="true">
+      <span style="left:25%;top:4px">1</span><span style="left:50%;top:4px">2</span><span style="left:75%;top:4px">3</span>
+      <span style="left:6px;top:30%">A</span><span style="left:6px;top:65%">B</span>
+    </div>
+    <div class="sheet-inner">
+      <div>
+        <h1>Rutam Tasgaonkar</h1>
+        <p class="role">RTL design &amp; EDA tooling</p>
+        <p class="bio">Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.</p>
+        <div class="cta">
+          <a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">tasgaonkar.rutam@gmail.com</a>
+        </div>
+      </div>
+
+      <svg class="sch" viewBox="0 0 520 300" role="group" aria-label="Schematic of featured projects">
+        <text class="ref" x="30" y="22">U0</text>
+        <rect class="body" x="30" y="30" width="140" height="250"/>
+        <text class="val" x="100" y="152" text-anchor="middle">rutam</text>
+        <text class="sub" x="100" y="168" text-anchor="middle">purdue compe '29</text>
+        <line class="stub" x1="170" y1="68" x2="186" y2="68"/><text class="pn" x="164" y="64" text-anchor="end">tools</text>
+        <line class="stub" x1="170" y1="158" x2="186" y2="158"/><text class="pn" x="164" y="154" text-anchor="end">core</text>
+        <line class="stub" x1="170" y1="248" x2="186" y2="248"/><text class="pn" x="164" y="244" text-anchor="end">io</text>
+        <line class="stub" x1="14" y1="68" x2="30" y2="68"/><text class="pn" x="36" y="72">clk</text>
+        <line class="stub" x1="14" y1="248" x2="30" y2="248"/><text class="pn" x="36" y="252">rst_n</text>
+        <path id="n1" class="w" pathLength="1" d="M186 68 L304 68"/><text class="net" x="200" y="62">eda_tools</text>
+        <path id="n2" class="w d1" pathLength="1" d="M186 158 L304 158"/><text class="net" x="200" y="152">rv32i_pipe</text>
+        <path id="n3" class="w d2" pathLength="1" d="M186 248 L304 248"/><text class="net" x="200" y="242">uart_txrx</text>
+        <a href="#p1" data-ref="1" aria-label="U1 RTLMake">
+          <text class="ref" x="320" y="32">U1</text>
+          <line class="stub" x1="304" y1="68" x2="320" y2="68"/>
+          <rect class="body" x="320" y="40" width="190" height="56"/>
+          <text class="val" x="334" y="64">RTLMake</text><text class="sub" x="334" y="82">1,000+ visitors</text>
+        </a>
+        <a href="#p2" data-ref="2" aria-label="U2 5-stage pipelined RISC-V core">
+          <text class="ref" x="320" y="122">U2</text>
+          <line class="stub" x1="304" y1="158" x2="320" y2="158"/>
+          <rect class="body" x="320" y="130" width="190" height="56"/>
+          <text class="val" x="334" y="154">RISC-V core</text><text class="sub" x="334" y="172">5-stage, on Basys 3</text>
+        </a>
+        <a href="#p3" data-ref="3" aria-label="U3 UART controller">
+          <text class="ref" x="320" y="212">U3</text>
+          <line class="stub" x1="304" y1="248" x2="320" y2="248"/>
+          <rect class="body" x="320" y="220" width="190" height="56"/>
+          <text class="val" x="334" y="244">UART controller</text><text class="sub" x="334" y="262">16x oversampled rx</text>
+        </a>
+      </svg>
+
+      <dl class="titleblock mono">
+        <div><dt>school</dt><dd>Purdue, B.S. CompE</dd></div>
+        <div><dt>class / gpa</dt><dd>2029 / 3.76</dd></div>
+        <div><dt>core skills</dt><dd>Verilog, SystemVerilog, Vivado, Tcl</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- PROJECTS: outcome first, keywords visible, links inline -->
+  <section id="projects">
+    <div class="sec-head"><h2>Featured projects</h2><a class="mono" href="#">All 6 projects</a></div>
+    <ul class="proj">
+      <li id="p1" data-ref="1">
+        <span class="ref mono">U1</span>
+        <div>
+          <h3><a href="#">RTLMake</a></h3>
+          <p>Browser-based designer for RTL, block, state-machine and waveform diagrams with cycle-by-cycle simulation. <b>1,000+ visitors</b>; SystemVerilog export, A* wire routing, Tarjan loop detection.</p>
+          <ul class="kw mono"><li>TypeScript</li><li>React</li><li>SystemVerilog export</li><li>GitHub Actions CI</li></ul>
+        </div>
+        <div class="side mono"><span class="d">2026.09</span><a href="#">Live site</a></div>
+      </li>
+      <li id="p2" data-ref="2">
+        <span class="ref mono">U2</span>
+        <div>
+          <h3><a href="#">5-Stage Pipelined RISC-V Core</a></h3>
+          <p>Synthesizable RV32I core with <b>data forwarding and hazard stalling</b>, verified with self-checking cycle-accurate testbenches and <b>running on a Basys 3 FPGA</b>.</p>
+          <ul class="kw mono"><li>Verilog</li><li>RV32I</li><li>Vivado</li><li>Tcl</li><li>Artix-7</li></ul>
+        </div>
+        <div class="side mono"><span class="d">2026.07</span><a href="#">Repository</a></div>
+      </li>
+      <li id="p3" data-ref="3">
+        <span class="ref mono">U3</span>
+        <div>
+          <h3><a href="#">UART Controller</a></h3>
+          <p>8-bit transceiver with FSM framing, <b>16x oversampled receiver</b> and configurable parity; random-byte loopback testbench with no dropped frames.</p>
+          <ul class="kw mono"><li>Verilog</li><li>FSM</li><li>Icarus Verilog</li><li>EPWave</li></ul>
+        </div>
+        <div class="side mono"><span class="d">2026.05</span><a href="#">Repository</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <section>
+      <div class="sec-head"><h2>Experience</h2></div>
+      <ul class="exp">
+        <li><div class="top"><span><b>SoC Design Engineer</b> <span class="org">VIP SoC Extension Technologies</span></span><span class="d mono">2026.08 – now</span></div>
+          <p>Architected the top-level control FSM for a 4-person FPGA Simon game.</p></li>
+        <li><div class="top"><span><b>Electrical Subteam Lead</b> <span class="org">Autonomous Motorsports Purdue</span></span><span class="d mono">2026.01 – now</span></div>
+          <p>Leads 15 engineers; anti-spark PCB cut inrush current by 90%.</p></li>
+        <li><div class="top"><span><b>Programmer</b> <span class="org">Google Developer Group</span></span><span class="d mono">2025.08 – now</span></div>
+          <p>Python RAG pipelines and real-time sync for a Gemini app.</p></li>
+      </ul>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <dt class="mono">rtl &amp; eda</dt><dd>Verilog, SystemVerilog, Vivado, Icarus Verilog, EPWave</dd>
+        <dt class="mono">scripting</dt><dd>Python, Tcl, Bash, Perl, C</dd>
+        <dt class="mono">hardware</dt><dd>Basys 3 / Artix-7, KiCad, LTspice</dd>
+        <dt class="mono">software</dt><dd>TypeScript, React, Git, GitHub Actions</dd>
+      </dl>
+    </section>
+  </div>
+
+  <footer class="mono"><span>© 2026 Rutam Tasgaonkar</span><span><a href="#">GitHub</a>&nbsp;&nbsp;<a href="#">LinkedIn</a>&nbsp;&nbsp;<a href="#">Email</a></span></footer>
+</div>
+
+<div class="proto" role="group" aria-label="Prototype controls">
+  palette
+  <button data-p="pcb" aria-pressed="true">pcb</button>
+  <button data-p="sheet" aria-pressed="false">sheet</button>
+  <button data-p="graphite" aria-pressed="false">graphite</button>
+  <span style="width:1px;height:18px;background:var(--rule)"></span>
+  <button id="theme" aria-pressed="false">light</button>
+</div>
+
+<script>
+const h = document.documentElement;
+// prototype: allow #palette-theme in the URL, e.g. #sheet-light
+const [hp, ht] = location.hash.slice(1).split('-');
+if (hp) { h.dataset.palette = hp; document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === hp)); }
+if (ht) { h.dataset.theme = ht; document.getElementById('theme') && (document.getElementById('theme').textContent = ht === 'dark' ? 'light' : 'dark'); }
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+  h.dataset.palette = b.dataset.p;
+  document.querySelectorAll('[data-p]').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+document.getElementById('theme').onclick = e => {
+  h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+  e.target.textContent = h.dataset.theme === 'dark' ? 'light' : 'dark';
+};
+// link schematic instances and project rows: hovering either highlights both
+function mark(ref, on){
+  document.querySelectorAll(`[data-ref="${ref}"]`).forEach(el => el.classList.toggle('on', on));
+  document.getElementById('n' + ref)?.classList.toggle('on-net', on);
+}
+document.querySelectorAll('[data-ref]').forEach(el => {
+  el.addEventListener('mouseenter', () => mark(el.dataset.ref, true));
+  el.addEventListener('mouseleave', () => mark(el.dataset.ref, false));
+  el.addEventListener('focusin', () => mark(el.dataset.ref, true));
+  el.addEventListener('focusout', () => mark(el.dataset.ref, false));
+});
+</script>
+</body>
+</html>

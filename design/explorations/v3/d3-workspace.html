@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3 Workspace | Rutam Tasgaonkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.ws { display:grid; grid-template-columns:15rem minmax(0,1fr); margin-top:1.5rem; border:1px solid var(--line); border-radius:6px; overflow:hidden; min-height:34rem; }
+@media (max-width:48rem){ .ws{ grid-template-columns:1fr; } .side-tree{ border-right:0; border-bottom:1px solid var(--line); } }
+.side-tree { background:var(--surface); border-right:1px solid var(--line); padding:.75rem 0; font:.8125rem 'IBM Plex Mono', monospace; }
+.side-tree h3 { font:500 .75rem 'IBM Plex Mono', monospace; color:var(--muted); padding:.4rem 1rem; }
+.side-tree ul { list-style:none; padding:0 0 .5rem; }
+.side-tree a { display:flex; align-items:center; gap:.55rem; padding:.3rem 1rem .3rem 1.75rem; color:var(--muted); text-decoration:none; }
+.side-tree a:hover, .side-tree a.on { background:var(--surface-hover); color:var(--ink); }
+.side-tree a[aria-current="true"] { background:var(--accent-soft); color:var(--ink); box-shadow:inset 2px 0 0 var(--accent); }
+.dot { width:7px; height:7px; border-radius:50%; background:var(--line); flex:none; }
+.dot.live { background:var(--enable); } .dot.hw { background:var(--ok); } .dot.sim { background:var(--accent); }
+.legend { padding:.75rem 1rem 0; border-top:1px solid var(--line); margin-top:.5rem; color:var(--muted); display:grid; gap:.3rem; font-size:.75rem; }
+.legend span { display:flex; align-items:center; gap:.5rem; }
+.pane { padding:3rem clamp(1.25rem,4vw,3.5rem); background:var(--canvas); }
+.crumb { color:var(--muted); margin-bottom:1.25rem; }
+.pane h1 { font-weight:700; font-size:clamp(2.75rem,6vw,4.5rem); line-height:.95; letter-spacing:-.015em; }
+.pane .role { font-size:1.25rem; font-weight:500; margin-top:.8rem; }
+.pane .bio { color:var(--muted); margin-top:.75rem; max-width:34rem; }
+.cta { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin-top:1.25rem; } .cta a { overflow-wrap:anywhere; }
+.feat { list-style:none; padding:0; margin-top:2.25rem; border-top:1px solid var(--line); max-width:40rem; }
+.feat li { padding:.8rem 0; border-bottom:1px solid var(--line); }
+.feat a { color:var(--ink); font-weight:600; text-decoration:none; margin-right:.6rem; }
+.feat a:hover, .feat a.on { color:var(--accent); }
+.feat .m { color:var(--muted); font-size:.9375rem; }
+.pv h2 { font-size:clamp(2rem,4vw,2.75rem); font-weight:700; line-height:1.05; }
+.pv .st { display:flex; gap:1rem; align-items:center; margin-top:.75rem; } .pv .d { color:var(--muted); }
+.pv .lead { margin-top:1rem; max-width:38rem; color:var(--muted); } .pv .lead b { color:var(--ink); }
+.acts { display:flex; gap:1.25rem; align-items:center; margin-top:1.75rem; }
+.btn { background:var(--accent); color:var(--on-accent); text-decoration:none; font-weight:600; padding:.55rem 1rem; border-radius:4px; }
+.btn:hover { filter:brightness(1.08); }
+</style>
+</head>
+<body>
+<header class="tabs wrap">
+  <nav aria-label="Main"><a href="#" aria-current="page">top.sv</a><a href="#projects">projects/</a><a href="#">about.md</a><a class="dl" href="#"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"/></svg>resume.pdf</a></nav>
+  <button id="theme" type="button" aria-label="Switch to light theme">light</button>
+</header>
+<main class="wrap">
+<div class="ws">
+    <aside class="side-tree" aria-label="Files">
+      <h3>projects/</h3><ul><li><a href="#p1" data-ref="1" data-open="1"><span class="dot live"></span>rtlmake.md</a></li><li><a href="#p2" data-ref="2" data-open="2"><span class="dot hw"></span>riscv_core.sv</a></li><li><a href="#p3" data-ref="3" data-open="3"><span class="dot sim"></span>uart.sv</a></li><li><a href="#"><span class="dot"></span>alu_8bit.sv</a></li><li><a href="#"><span class="dot"></span>binary_to_bcd.sv</a></li><li><a href="#"><span class="dot"></span>fpga_calculator.sv</a></li></ul>
+      <h3>more</h3><ul><li><a href="#"><span class="dot"></span>about.md</a></li><li><a href="#"><span class="dot"></span>resume.pdf</a></li></ul>
+      <div class="legend"><span><i class="dot live"></i>live</span><span><i class="dot hw"></i>runs on FPGA</span><span><i class="dot sim"></i>verified in sim</span></div>
+    </aside>
+    <div class="pane">
+      <article class="pv" id="pv0">
+        <p class="crumb mono">readme.md</p>
+        <h1>Rutam Tasgaonkar</h1>
+        <p class="role">RTL design &amp; EDA tooling</p>
+        <p class="bio">Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.</p>
+        <p class="cta"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">tasgaonkar.rutam@gmail.com</a></p>
+        <ul class="feat"><li><a href="#p1" data-ref="1" data-open="1">RTLMake</a> <span class="status live">live</span><br><span class="m">1,000+ visitors</span></li><li><a href="#p2" data-ref="2" data-open="2">5-Stage Pipelined RISC-V Core</a> <span class="status hw">runs on FPGA</span><br><span class="m">5-stage, on Basys 3</span></li><li><a href="#p3" data-ref="3" data-open="3">UART Controller</a> <span class="status sim">verified in sim</span><br><span class="m">16x oversampled rx</span></li></ul>
+      </article>
+      <article class="pv" id="pv1" hidden>
+        <p class="crumb mono">projects / rtlmake.md</p>
+        <h2>RTLMake</h2>
+        <p class="st"><span class="status live">live</span> <span class="mono d">2026.09</span></p>
+        <p class="lead">Browser-based designer for RTL, block, state-machine and waveform diagrams with cycle-by-cycle simulation. <b>1,000+ visitors</b>; SystemVerilog export, A* wire routing, Tarjan loop detection.</p>
+        <ul class="kw mono"><li>TypeScript</li><li>React</li><li>SystemVerilog export</li><li>GitHub Actions CI</li></ul>
+        <p class="acts"><a class="btn" href="#">Read the case study</a><a href="#">Live site</a></p>
+      </article><article class="pv" id="pv2" hidden>
+        <p class="crumb mono">projects / riscv_core.sv</p>
+        <h2>5-Stage Pipelined RISC-V Core</h2>
+        <p class="st"><span class="status hw">runs on FPGA</span> <span class="mono d">2026.07</span></p>
+        <p class="lead">Synthesizable RV32I core with <b>data forwarding and hazard stalling</b>, verified with self-checking cycle-accurate testbenches and <b>running on a Basys 3 FPGA</b>.</p>
+        <ul class="kw mono"><li>Verilog</li><li>RV32I</li><li>Vivado</li><li>Tcl</li><li>Artix-7</li></ul>
+        <p class="acts"><a class="btn" href="#">Read the case study</a><a href="#">Repository</a></p>
+      </article><article class="pv" id="pv3" hidden>
+        <p class="crumb mono">projects / uart.sv</p>
+        <h2>UART Controller</h2>
+        <p class="st"><span class="status sim">verified in sim</span> <span class="mono d">2026.05</span></p>
+        <p class="lead">8-bit transceiver with FSM framing, a <b>16x oversampled receiver</b> and configurable parity; random-byte loopback testbench with no dropped frames.</p>
+        <ul class="kw mono"><li>Verilog</li><li>FSM</li><li>Icarus Verilog</li><li>EPWave</li></ul>
+        <p class="acts"><a class="btn" href="#">Read the case study</a><a href="#">Repository</a></p>
+      </article>
+    </div>
+  </div>
+  <div class="two">
+    <section>
+      <div class="sec-head"><h2>Experience</h2></div>
+      <ul class="exp">
+        <li><div class="top"><span><b>SoC Design Engineer</b> <span class="org">VIP SoC Extension Technologies</span></span><span class="d mono">2026.08 – now</span></div>
+          <p>Architected the top-level control FSM for a 4-person FPGA Simon game.</p></li>
+        <li><div class="top"><span><b>Electrical Subteam Lead</b> <span class="org">Autonomous Motorsports Purdue</span></span><span class="d mono">2026.01 – now</span></div>
+          <p>Leads 15 engineers; designed an anti-spark PCB that cut inrush current by 90%.</p></li>
+        <li><div class="top"><span><b>Programmer</b> <span class="org">Google Developer Group</span></span><span class="d mono">2025.08 – now</span></div>
+          <p>Python RAG pipelines and real-time sync for a Gemini app.</p></li>
+      </ul>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <dt class="mono">rtl &amp; eda</dt><dd>Verilog, SystemVerilog, Vivado, Icarus Verilog, EPWave</dd>
+        <dt class="mono">scripting</dt><dd>Python, Tcl, Bash, Perl, C</dd>
+        <dt class="mono">hardware</dt><dd>Basys 3 / Artix-7, KiCad, LTspice</dd>
+        <dt class="mono">software</dt><dd>TypeScript, React, Git, GitHub Actions</dd>
+      </dl>
+    </section>
+  </div>
+</main>
+<div class="wrap"><footer class="mono"><span>© 2026 Rutam Tasgaonkar</span><span><a href="#">GitHub</a>&nbsp;&nbsp; <a href="#">LinkedIn</a>&nbsp;&nbsp; <a href="#">Email</a></span></footer></div>
+<script>
+const h = document.documentElement;
+const t = document.getElementById('theme');
+const hashTheme = location.hash.match(/(light|dark)/); if (hashTheme) h.dataset.theme = hashTheme[1];
+const sync = () => { const n = h.dataset.theme === 'dark' ? 'light' : 'dark'; t.textContent = n; t.setAttribute('aria-label', 'Switch to ' + n + ' theme'); };
+sync(); t.onclick = () => { h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark'; sync(); };
+function mark(ref, on){ document.querySelectorAll(`[data-ref="${ref}"]`).forEach(el => el.classList.toggle('on', on)); }
+document.querySelectorAll('[data-ref]').forEach(el => {
+  ['mouseenter','focusin'].forEach(e => el.addEventListener(e, () => mark(el.dataset.ref, true)));
+  ['mouseleave','focusout'].forEach(e => el.addEventListener(e, () => mark(el.dataset.ref, false)));
+});
+</script>
+<script>
+const pvs = document.querySelectorAll('.pv');
+function open(ref){ pvs.forEach(p => p.hidden = p.id !== 'pv' + ref);
+  document.querySelectorAll('.side-tree a').forEach(a => a.setAttribute('aria-current', a.dataset.open === ref)); }
+document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a.dataset.open); }));
+const m = location.hash.match(/open(\d)/); if (m) open(m[1]);
+</script>
+</body>
+</html>

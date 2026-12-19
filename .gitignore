@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
+
+# private source material (Meta-tailored resume with phone number, etc.)
+docs/source/
+
+# AI tool local state
+.claude/settings.local.json
+.claude/worktrees/
+.superpowers/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

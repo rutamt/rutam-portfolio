@@ -1,0 +1,80 @@
+/* Shared by all v3 variations: RTLMake palette, IBM Plex, tab header, project rows. */
+
+/* ---------- tokens: dark = RTLMake editor dark theme (verbatim) ---------- */
+:root, [data-theme="dark"] {
+  --canvas:#1a2030; --surface:#262e43; --surface-hover:#323b54; --line:#3a445e;
+  --ink:#e4e8f1; --muted:#a0a9bc;
+  --accent:#8795ff; --accent-soft:#38406e; --on-accent:#12162a;
+  --clock:#f06ab4; --reset:#eca84e; --enable:#3fc9b8;
+  --ok:#6fd39b; --problem:#ff8089; --caution:#f2c14e;
+}
+/* light: derived for AA contrast on white; logo ink #1c2330 from RTLMake */
+[data-theme="light"] {
+  --canvas:#f5f6fa; --surface:#ffffff; --surface-hover:#eceef6; --line:#d6dbe7;
+  --ink:#1c2330; --muted:#566074;
+  --accent:#4a56d8; --accent-soft:#e2e5ff; --on-accent:#ffffff;
+  --clock:#c2388a; --reset:#a8650f; --enable:#11806f;
+  --ok:#1d8550; --problem:#c63543; --caution:#8f6c00;
+}
+
+* { box-sizing:border-box; margin:0; }
+html { color-scheme:dark light; }
+body { background:var(--canvas); color:var(--ink); font:400 1.0625rem/1.6 'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:var(--accent); text-underline-offset:.2em; }
+.mono { font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:.8125rem; }
+.wrap { max-width:72rem; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+h1, h2 { font-family:'IBM Plex Sans Condensed', sans-serif; }
+
+/* ---------- header: editor file tabs ---------- */
+.tabs { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); }
+.tabs nav { display:flex; overflow-x:auto; scrollbar-width:none; }
+.tabs a, .tabs button { font:500 .875rem 'IBM Plex Mono', monospace; color:var(--muted); text-decoration:none; padding:1rem 1.25rem; border-right:1px solid var(--line); white-space:nowrap; display:flex; align-items:center; gap:.5rem; background:none; border-top:0; border-bottom:0; border-left:0; cursor:pointer; }
+.tabs a:hover, .tabs button:hover { color:var(--ink); background:var(--surface); }
+.tabs a[aria-current="page"] { color:var(--ink); background:var(--surface); box-shadow:inset 0 2px 0 var(--accent); }
+.tabs .dl { color:var(--ink); }
+.tabs .dl svg { width:13px; height:13px; }
+.tabs button { border-left:1px solid var(--line); border-right:0; }
+
+/* ---------- section scaffolding ---------- */
+section { padding:3rem 0 1rem; }
+.sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding-bottom:.6rem; }
+h2 { font-size:1.5rem; font-weight:600; }
+
+/* ---------- status: proof level of each project ---------- */
+.status { display:inline-flex; align-items:center; gap:.4rem; font:500 .75rem 'IBM Plex Mono', monospace; color:var(--muted); }
+.status::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.status.live { color:var(--enable); }
+.status.hw { color:var(--ok); }
+.status.sim { color:var(--accent); }
+
+/* ---------- project rows ---------- */
+.proj { list-style:none; padding:0; }
+.proj > li { display:grid; grid-template-columns:minmax(0,1fr) 9rem; gap:1.5rem; padding:1.4rem 1rem; border-bottom:1px solid var(--line); transition:background .15s, box-shadow .15s; }
+.proj > li:hover, .proj > li.on { background:var(--surface); box-shadow:inset 2px 0 0 var(--accent); }
+.proj h3 { font-size:1.1875rem; font-weight:600; line-height:1.3; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .9rem; }
+.proj h3 a { color:var(--ink); text-decoration:none; }
+.proj h3 a:hover { text-decoration:underline; text-decoration-color:var(--accent); }
+.proj p { color:var(--muted); margin-top:.3rem; max-width:44rem; }
+.proj p b { color:var(--ink); font-weight:600; }
+.kw { display:flex; flex-wrap:wrap; gap:.25rem 1rem; margin-top:.6rem; padding:0; list-style:none; color:var(--ink); opacity:.85; }
+.proj .side { text-align:right; display:flex; flex-direction:column; gap:.35rem; padding-top:.2rem; }
+.proj .side .d { color:var(--muted); }
+@media (max-width:40rem){ .proj > li{ grid-template-columns:1fr; gap:.4rem; padding:1.2rem .25rem; } .proj .side{ text-align:left; flex-direction:row; gap:1.25rem; } }
+
+/* ---------- experience + skills ---------- */
+.two { display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; }
+@media (max-width:52rem){ .two{ grid-template-columns:1fr; gap:0; } }
+.exp { list-style:none; padding:0; }
+.exp li { padding:1rem 0; border-bottom:1px solid var(--line); }
+.exp .top { display:flex; justify-content:space-between; gap:.25rem 1rem; flex-wrap:wrap; }
+.exp b { font-weight:600; }
+.exp .org, .exp .d { color:var(--muted); }
+.exp p { color:var(--muted); font-size:.95rem; margin-top:.15rem; }
+.skills { display:grid; grid-template-columns:7rem 1fr; gap:.8rem 1rem; padding-top:1rem; }
+.skills dt { color:var(--muted); padding-top:.2rem; }
+
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); margin-top:3rem; padding:1.25rem 0 3rem; color:var(--muted); }
+footer a { color:var(--muted); }
+
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation:none!important; transition:none!important; } }

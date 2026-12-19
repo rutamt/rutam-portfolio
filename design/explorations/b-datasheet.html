@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B: Datasheet | Rutam Tasgaonkar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,700;62..125,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="light"] {
+  --paper:#FFFFFF; --ink:#16202E; --muted:#5A6577; --rule:#CDD3DC; --blue:#1546B8; --red:#C2331C; --fill:#F1F4F8;
+}
+[data-theme="dark"] {
+  --paper:#0E1624; --ink:#E6EAF0; --muted:#8F9AAB; --rule:#253247; --blue:#7AA2FF; --red:#FF7A5C; --fill:#152036;
+}
+* { box-sizing:border-box; margin:0; }
+html { color-scheme: light dark; }
+body { background:var(--paper); color:var(--ink); font:400 1rem/1.55 'Archivo', system-ui, sans-serif; font-variation-settings:'wdth' 100; }
+a { color:var(--blue); text-underline-offset:.18em; }
+.mono { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:.8125rem; }
+.wrap { max-width:68rem; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); }
+
+.docbar { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--ink); padding:1rem 0 .6rem; }
+.docbar nav { display:flex; gap:1.25rem; align-items:center; }
+.docbar a { color:var(--ink); text-decoration:none; }
+.docbar a:hover { color:var(--blue); }
+button.theme { background:var(--fill); border:1px solid var(--rule); color:var(--ink); padding:.2rem .6rem; cursor:pointer; }
+
+.title { display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:end; padding:2.5rem 0 1.25rem; border-bottom:1px solid var(--rule); }
+.title h1 { font-size:clamp(2.5rem,7vw,5.25rem); font-weight:800; font-variation-settings:'wdth' 72; line-height:.92; letter-spacing:-.01em; }
+.title .sub { font-size:1.25rem; font-weight:500; font-variation-settings:'wdth' 88; margin-top:.6rem; }
+.title .meta { text-align:right; color:var(--muted); line-height:1.7; }
+@media (max-width:40rem){ .title{grid-template-columns:1fr;} .title .meta{text-align:left;} }
+
+.front { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; padding:2rem 0; }
+@media (max-width:52rem){ .front{grid-template-columns:1fr;} }
+h2 { font-size:1.0625rem; font-weight:700; font-variation-settings:'wdth' 88; display:flex; gap:.6rem; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:.3rem; margin-bottom:.9rem; }
+h2 .n { color:var(--red); font-family:'JetBrains Mono', monospace; font-weight:500; font-size:.875rem; }
+ul.feat { padding-left:1.1rem; }
+ul.feat li { margin:.35rem 0; }
+ul.feat li::marker { color:var(--blue); }
+.desc p + p { margin-top:.75rem; }
+.links { display:flex; gap:1.25rem; margin-top:1rem; }
+
+figure { margin:1rem 0 0; border:1px solid var(--rule); background:var(--fill); padding:1rem; }
+figcaption { margin-top:.6rem; color:var(--muted); }
+figcaption b { color:var(--ink); font-weight:500; }
+.bd { color:var(--ink); }
+.bd rect { fill:var(--paper); stroke:var(--ink); stroke-width:1.25; }
+.bd .hl { stroke:var(--blue); stroke-width:2; }
+.bd text { font-family:'JetBrains Mono', monospace; font-size:12px; fill:var(--ink); }
+.bd .sm { font-size:10px; fill:var(--muted); }
+.bd path { stroke:var(--ink); stroke-width:1.25; fill:none; marker-end:url(#arr); }
+.bd .wire { stroke-dasharray:4 3; animation:flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset:-14; } }
+
+section.block { padding:1.5rem 0; }
+table { width:100%; border-collapse:collapse; font-size:.95rem; }
+caption { text-align:left; color:var(--muted); padding-bottom:.6rem; }
+caption b { color:var(--ink); font-weight:500; }
+th, td { text-align:left; padding:.7rem .75rem .7rem 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th { font-weight:700; font-variation-settings:'wdth' 88; border-bottom:2px solid var(--ink); font-size:.875rem; }
+tbody tr { transition:background .15s; }
+tbody tr:hover { background:var(--fill); }
+td.name a { color:var(--ink); font-weight:600; text-decoration:none; }
+tbody tr:hover td.name a { color:var(--blue); text-decoration:underline; }
+td.name p { color:var(--muted); font-size:.9rem; margin-top:.15rem; max-width:36rem; }
+@media (max-width:40rem){ thead{display:none;} tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--rule);} td{display:block;border:0;padding:.15rem 0;} }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+@media (max-width:52rem){ .two{grid-template-columns:1fr;} }
+dl { display:grid; grid-template-columns:8.5rem 1fr; gap:.45rem 1rem; }
+dt { color:var(--muted); }
+footer { display:flex; justify-content:space-between; border-top:3px solid var(--ink); margin-top:2rem; padding:.7rem 0 3rem; color:var(--muted); }
+:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="docbar mono">
+    <a href="#">RT-2029</a>
+    <nav><a href="#">projects</a><a href="#">about</a><a href="#">resume.pdf</a><button class="theme mono" onclick="toggle()">dark</button></nav>
+  </div>
+
+  <div class="title">
+    <div>
+      <h1>Rutam Tasgaonkar</h1>
+      <p class="sub">RTL design engineer and EDA tool builder</p>
+    </div>
+    <div class="meta mono">Purdue University, CompE<br>Class of 2029<br>Rev. December 2026</div>
+  </div>
+
+  <div class="front">
+    <div>
+      <h2><span class="n">1</span>Features</h2>
+      <ul class="feat">
+        <li>Synthesizable RTL in Verilog and SystemVerilog, from FSMs to a 5-stage pipelined RV32I core</li>
+        <li>Self-checking, cycle-accurate testbenches</li>
+        <li>FPGA bring-up on Artix-7 with Tcl-scripted Vivado flows</li>
+        <li>Builds EDA tooling: wire routing, loop detection, simulation</li>
+        <li>Leads a 15-engineer electrical team on an autonomous race car</li>
+      </ul>
+      <h2 style="margin-top:1.5rem"><span class="n">2</span>Description</h2>
+      <div class="desc">
+        <p>Computer engineering student at Purdue. I design digital hardware in Verilog and build the tools to draw and simulate it.</p>
+      </div>
+      <p class="links mono"><a href="#">github</a><a href="#">linkedin</a><a href="#">email</a></p>
+    </div>
+    <div>
+      <h2><span class="n">3</span>Functional block diagram</h2>
+      <figure>
+        <svg class="bd" viewBox="0 0 440 210" width="100%" role="img" aria-label="Block diagram: specification feeds RTL design, verified by testbenches, implemented on FPGA, with EDA tooling across all stages">
+          <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:currentColor;stroke:none" /></marker></defs>
+          <rect x="10" y="40" width="90" height="46"/><text x="55" y="61" text-anchor="middle">spec</text><text class="sm" x="55" y="76" text-anchor="middle">ISA, protocol</text>
+          <rect class="hl" x="130" y="40" width="90" height="46"/><text x="175" y="61" text-anchor="middle">RTL</text><text class="sm" x="175" y="76" text-anchor="middle">verilog / sv</text>
+          <rect x="250" y="40" width="90" height="46"/><text x="295" y="61" text-anchor="middle">verify</text><text class="sm" x="295" y="76" text-anchor="middle">testbenches</text>
+          <rect x="235" y="120" width="120" height="46"/><text x="295" y="141" text-anchor="middle">FPGA</text><text class="sm" x="295" y="156" text-anchor="middle">vivado, basys 3</text>
+          <rect class="hl" x="10" y="150" width="210" height="46"/><text x="115" y="171" text-anchor="middle">EDA tooling</text><text class="sm" x="115" y="186" text-anchor="middle">rtlmake: draw, route, simulate</text>
+          <path class="wire" d="M100 63 L128 63"/><path class="wire" d="M220 63 L248 63"/><path class="wire" d="M295 86 L295 118"/>
+          <path class="wire" d="M175 150 L175 88"/>
+        </svg>
+        <figcaption class="mono"><b>Figure 1.</b> How I work, from spec to working hardware.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2><span class="n">4</span>Selected projects</h2>
+    <table>
+      <caption class="mono"><b>Table 1.</b> Featured work. Full list on the projects page.</caption>
+      <thead><tr><th>Project</th><th class="mono">Date</th><th>Stack</th></tr></thead>
+      <tbody>
+        <tr><td class="name"><a href="#">RTLMake</a><p>A free browser-based designer for RTL, block, state-machine and waveform diagrams, with cycle-by-cycle simulation.</p></td><td class="mono">2026.09</td><td class="mono">TypeScript, React</td></tr>
+        <tr><td class="name"><a href="#">5-Stage Pipelined RISC-V Core</a><p>A synthesizable RV32I core with forwarding and hazard stalls, brought up on a Basys 3.</p></td><td class="mono">2026.07</td><td class="mono">Verilog, Tcl, Vivado</td></tr>
+        <tr><td class="name"><a href="#">UART Controller</a><p>An 8-bit transceiver with 16x oversampling, configurable parity and a self-checking testbench.</p></td><td class="mono">2026.05</td><td class="mono">Verilog, Icarus</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2><span class="n">5</span>Experience</h2>
+      <dl>
+        <dt class="mono">2026.08 – now</dt><dd><b>SoC Design Engineer</b>, VIP SoC Extension Technologies</dd>
+        <dt class="mono">2026.01 – now</dt><dd><b>Electrical Subteam Lead</b>, Autonomous Motorsports Purdue</dd>
+        <dt class="mono">2025.08 – now</dt><dd><b>Programmer</b>, Google Developer Group</dd>
+      </dl>
+    </div>
+    <div>
+      <h2><span class="n">6</span>Toolchain</h2>
+      <dl>
+        <dt class="mono">rtl &amp; eda</dt><dd>Verilog, SystemVerilog, Vivado, Icarus Verilog, EPWave</dd>
+        <dt class="mono">scripting</dt><dd>Python, Tcl, Bash, Perl, C</dd>
+        <dt class="mono">hardware</dt><dd>Basys 3 / Artix-7, KiCad, LTspice</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer class="mono"><span>RT-2029 Rutam Tasgaonkar</span><span>Rev. December 2026</span></footer>
+</div>
+<script>
+function toggle(){const h=document.documentElement;const d=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=d;document.querySelector('.theme').textContent=d==='dark'?'light':'dark';}
+</script>
+</body>
+</html>
