@@ -8,7 +8,7 @@
 The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering student who does RTL design (Verilog/SystemVerilog, FPGA) and builds EDA tools.
 
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
-- **Design ("Workspace"):** the site looks like a code editor. File tabs form the header (`top.sv`, `projects/`, `about.md`, `resume.pdf`); a left file tree lists every project with a status dot; the right pane shows the page. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only).
+- **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Pages hosting.
 - **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
 
@@ -19,8 +19,9 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 3. **No hardcoded projects in components.** Projects exist only as files in `content/projects/`.
 4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-comment color override in `astro.config.mjs`.
 5. **Keep it accessible:** WCAG AA contrast, visible focus, one `h1` per page, `prefers-reduced-motion` respected.
-6. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for tabs, tree, dates, tags, status, and code.
-7. **Run `npm test` before you say you're done.**
+6. **Links that leave the site** get `target="_blank" rel="noopener"` (links in case-study text get it from `ContentLink.astro`).
+7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for tabs, tree, dates, tags, status, and code.
+8. **Run `npm test` before you say you're done.**
 
 ## Commands
 
@@ -68,9 +69,10 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Education | `src/data/profile.ts` → `education` |
 | Skills | `src/data/profile.ts` → `skills` |
 | Resume PDF | replace `public/resume/Rutam_Tasgaonkar_Resume.pdf` (keep the filename) |
+| Resume viewer page | `src/pages/resume.astro` + `src/scripts/resume-viewer.ts` |
 | Colors (both themes) | `src/styles/tokens.css` |
 | Fonts, base text, links, focus ring, code blocks | `src/styles/global.css` (fonts are imported in `src/layouts/BaseLayout.astro`) |
-| Header tabs | `src/components/Tabs.astro`; active-tab rules in `src/lib/nav.ts` |
+| Header and RT logo | `src/components/Header.astro` (the mark is repeated in `public/favicon.svg`); active-link rules in `src/lib/nav.ts` |
 | Light/dark toggle | `src/components/ThemeToggle.astro` (+ the inline script in `BaseLayout.astro`) |
 | File tree (sidebar) | `src/components/FileTree.astro`; ordering and file names in `src/lib/projects.ts` (`treeOrder`, `treeFileName`) |
 | Status labels and colors | `src/lib/projects.ts` (`statusLabel`) + `.dot`/`.status` rules in `src/styles/global.css` |

@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { profile } from '../data/profile';
-import { statusLabel, statusesPresent, treeFileName, treeOrder } from '../lib/projects';
+import { activeTab } from '../lib/nav';
+import { treeFileName, treeOrder } from '../lib/projects';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -11,40 +11,34 @@ interface Props {
 
 const { projects, currentSlug, previewable } = Astro.props;
 const ordered = treeOrder(projects);
-const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
+const current = activeTab(Astro.url.pathname);
 ---
 
-<nav class="side-tree" aria-label="Project files">
+<nav class="side-tree" aria-label="Files">
   <details class="tree" open>
-    <summary>projects/ ({ordered.length} files)</summary>
-    <p class="group" aria-hidden="true">projects/</p>
+    <summary>files ({ordered.length + 2})</summary>
+    <p class="group">about/</p>
     <ul>
-      {ordered.map((p, i) => (
-        <li style={`--i:${i}`}>
+      <li style="--i:0">
+        <a href="/" data-close={previewable ? '' : undefined} aria-current={current === 'top' ? 'page' : undefined}>readme.md</a>
+      </li>
+      <li style="--i:1">
+        <a href="/resume" aria-current={current === 'resume' ? 'page' : undefined}>resume.pdf</a>
+      </li>
+    </ul>
+    <p class="group">projects/</p>
+    <ul>
+      {ordered.map(({ id, data }, i) => (
+        <li style={`--i:${i + 2}`}>
           <a
-            href={`/projects/${p.id}`}
-            data-slug={p.id}
-            data-preview={previewable && p.data.featured ? '' : undefined}
-            aria-current={currentSlug === p.id ? 'page' : undefined}
+            href={`/projects/${id}`}
+            data-slug={id}
+            data-preview={previewable ? '' : undefined}
+            aria-current={currentSlug === id ? 'page' : undefined}
           >
-            <span class:list={['dot', p.data.status]} aria-hidden="true" />
-            <span class="name">{treeFileName(p.id, p.data.fileName)}</span>
+            {treeFileName(id, data.fileName)}
           </a>
         </li>
-      ))}
-    </ul>
-    <p class="group">more</p>
-    <ul>
-      <li style={`--i:${ordered.length}`}>
-        <a href="/about" aria-current={onAbout ? 'page' : undefined}><span class="dot" aria-hidden="true" /><span class="name">about.md</span></a>
-      </li>
-      <li style={`--i:${ordered.length + 1}`}>
-        <a href={profile.resumePath} download><span class="dot" aria-hidden="true" /><span class="name">resume.pdf</span></a>
-      </li>
-    </ul>
-    <ul class="legend" aria-label="Status colors">
-      {statusesPresent(projects).map((status) => (
-        <li><span class:list={['dot', status]} aria-hidden="true" />{statusLabel({ status })}</li>
       ))}
     </ul>
   </details>
@@ -68,10 +62,6 @@ const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
   }
 
   .tree {
-    position: sticky;
-    top: 0;
-    max-height: 100vh;
-    overflow: auto;
     padding: 0.75rem 0;
   }
 
@@ -88,16 +78,15 @@ const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
 
   ul {
     list-style: none;
-    padding: 0 0 0.5rem;
+    padding: 0;
   }
 
   a {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.3rem 1rem 0.3rem 1.75rem;
+    display: block;
+    padding: 0.35rem 1rem 0.35rem 1.75rem;
     color: var(--muted);
     text-decoration: none;
+    overflow-wrap: anywhere;
     transition: background-color 0.15s, color 0.15s;
   }
 
@@ -116,26 +105,6 @@ const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
     box-shadow: inset 2px 0 0 var(--accent);
   }
 
-  .name {
-    overflow-wrap: anywhere;
-  }
-
-  .legend {
-    border-top: 1px solid var(--line);
-    margin-top: 0.5rem;
-    padding: 0.75rem 1rem 0;
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
   @media (max-width: 48rem) {
     .side-tree {
       border-right: 0;
@@ -143,8 +112,6 @@ const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
     }
 
     .tree {
-      position: static;
-      max-height: none;
       padding: 0;
     }
 
@@ -152,10 +119,6 @@ const onAbout = Astro.url.pathname.replace(/\.html$/, '') === '/about';
       display: list-item;
       padding: 0.75rem 1rem;
       cursor: pointer;
-    }
-
-    .group[aria-hidden] {
-      display: none;
     }
   }
 </style>

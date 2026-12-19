@@ -40,5 +40,23 @@ test('first Tab focuses the skip link', async ({ page }) => {
 
 test('the home tab is current', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'top.sv' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'page');
+});
+
+test('the theme button is an icon for the theme you would switch to', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const button = page.getByRole('button', { name: 'Switch to light theme' });
+  await expect(button).toHaveText('');
+  await expect(button.locator('.sun')).toBeVisible();
+  await expect(button.locator('.moon')).toBeHidden();
+  await button.click();
+  const back = page.getByRole('button', { name: 'Switch to dark theme' });
+  await expect(back.locator('.moon')).toBeVisible();
+  await expect(back.locator('.sun')).toBeHidden();
+});
+
+test('the name in the header is set in Space Grotesk', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.brand span')).toHaveCSS('font-family', /Space Grotesk/);
 });

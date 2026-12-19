@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import FileTree from '../components/FileTree.astro';
 import { getProjects } from '../lib/content';
+import { activeTab } from '../lib/nav';
 
 interface Props {
   title: string;
@@ -13,7 +14,7 @@ interface Props {
 const { title, description, currentSlug, previewable } = Astro.props;
 const projects = await getProjects();
 // the one page-load moment, home only
-const intro = Astro.url.pathname === '/';
+const intro = activeTab(Astro.url.pathname) === 'top';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -33,7 +34,6 @@ const intro = Astro.url.pathname === '/';
     margin-top: 1.5rem;
     border: 1px solid var(--line);
     border-radius: 6px;
-    /* clip, not hidden: hidden would stop the sticky tree from sticking */
     overflow: clip;
     min-height: 34rem;
   }

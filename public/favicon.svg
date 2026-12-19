@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#8795ff"/>
-  <path d="M6 23h9V9h11" fill="none" stroke="#12162a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M11.5 18l3.500-4 3.500 4" fill="none" stroke="#12162a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect width="32" height="32" rx="7" fill="#12162a"/>
+  <!-- a clock edge standing in for the "r", then a straight-edged "t" -->
+  <path d="M4 24H9.5V10H15.5" fill="none" stroke="#8795ff" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M21.5 5.5V24H27.5M18.5 10H27.5" fill="none" stroke="#e4e8f1" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>

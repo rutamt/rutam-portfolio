@@ -27,8 +27,8 @@ const { id, data } = Astro.props.project;
   <Keywords tags={data.tags} />
   <p class="actions">
     <a class="btn" href={`/projects/${id}`}>Read the case study</a>
-    {data.githubUrl && <a href={data.githubUrl} rel="noopener">Repository</a>}
-    {data.liveUrl && <a href={data.liveUrl} rel="noopener">Live site</a>}
+    {data.githubUrl && <a href={data.githubUrl} target="_blank" rel="noopener">Repository</a>}
+    {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noopener">Live site</a>}
   </p>
 </article>
 

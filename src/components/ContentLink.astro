@@ -1,0 +1,7 @@
+---
+// Links written in case studies: ones that leave the site open in a new tab.
+const { href, ...rest } = Astro.props;
+const external = /^(https?:|mailto:)/.test(href ?? '');
+---
+
+<a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} {...rest}><slot /></a>

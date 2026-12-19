@@ -39,9 +39,14 @@
 }
 
 :root {
+  /* the logo tile is the same in both themes, like the browser-tab icon */
+  --logo-tile: #12162a;
+  --logo-edge: #8795ff;
+  --logo-ink: #e4e8f1;
+  --font-brand: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --container: 72rem;
-  --measure: 40rem;
+  --container: 92rem;
+  --measure: 44rem;
 }

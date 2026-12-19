@@ -10,6 +10,7 @@ describe('activeTab', () => {
     ['/about/', 'about'],
     ['/projects.html', 'projects'],
     ['/index.html', 'top'],
+    ['/resume', 'resume'],
     ['/404', null],
   ])('%s → %s', (path, tab) => {
     expect(activeTab(path)).toBe(tab);

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paths = ['/', '/#riscv-pipelined-core', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/about', '/does-not-exist'];
+const paths = ['/', '/resume', '/#riscv-pipelined-core', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/about', '/does-not-exist'];
 const allSlugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller'];
 
 for (const theme of ['dark', 'light'] as const) {
@@ -41,7 +41,7 @@ test('reduced motion removes the load animation', async ({ page }) => {
 test('the resume tab is fully on screen on a 375px phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'resume.pdf' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Resume' })).toBeInViewport({ ratio: 1 });
 });
 
 test('experience dates share one right edge on desktop', async ({ page }) => {

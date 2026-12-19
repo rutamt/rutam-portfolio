@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
 import Crumb from '../../components/Crumb.astro';
+import ContentLink from '../../components/ContentLink.astro';
 import Keywords from '../../components/Keywords.astro';
 import StatusChip from '../../components/StatusChip.astro';
 import { profile } from '../../data/profile';
@@ -32,14 +33,14 @@ const { Content } = await render(entry);
   </p>
   {(data.githubUrl || data.liveUrl) && (
     <p class="links">
-      {data.githubUrl && <a href={data.githubUrl} rel="noopener">Repository</a>}
-      {data.liveUrl && <a href={data.liveUrl} rel="noopener">Live site</a>}
+      {data.githubUrl && <a href={data.githubUrl} target="_blank" rel="noopener">Repository</a>}
+      {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noopener">Live site</a>}
     </p>
   )}
   <Keywords tags={data.tags} />
   {data.coverImage && <img class="cover" src={data.coverImage} alt={data.coverAlt} width="1200" height="675" loading="eager" />}
   <div class="prose">
-    <Content />
+    <Content components={{ a: ContentLink }} />
   </div>
   <p class="back"><a href="/projects">All projects</a></p>
 </WorkspaceLayout>
@@ -49,9 +50,10 @@ const { Content } = await render(entry);
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.75rem; color: var(--muted); }
   .links { display: flex; gap: 1.25rem; margin-top: 0.75rem; }
   .cover { display: block; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 4px; }
-  .back { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: var(--measure); }
+  .back { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
-  .prose { max-width: var(--measure); }
+  /* text keeps a readable measure; code and tables get the whole pane */
+  .prose :global(:is(p, ul, ol, h2)) { max-width: var(--measure); }
   .prose :global(h2) { font-weight: 600; margin-top: 2.5rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }
