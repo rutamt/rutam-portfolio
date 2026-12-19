@@ -28,7 +28,8 @@ h2 {
   font-weight: 600;
 }
 
-img {
+img,
+video {
   max-width: 100%;
   height: auto;
 }

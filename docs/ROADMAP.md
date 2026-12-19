@@ -1,5 +1,7 @@
 # Roadmap
 
+Visuals to capture for each project are listed in [VISUALS.md](VISUALS.md).
+
 Goal: replace rutam.lovable.app with a fast, recruiter-first portfolio on Cloudflare Pages that Rutam can extend by adding one file per project.
 
 Owner key: **AI** = an agent running the plan · **R** = Rutam

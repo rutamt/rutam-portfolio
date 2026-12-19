@@ -1,14 +1,15 @@
 ---
 // The icon and label are the theme you'd switch *to*. Hidden without JS.
-// Drawn like the logo: square caps and straight edges only.
+// Icons are the standard sun and moon from Lucide (ISC license).
 ---
 
 <button type="button" class="theme-toggle" data-theme-toggle hidden>
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M9 9H15V15H9ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M19 5L17.5 6.5M6.5 17.5L5 19" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
   </svg>
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M9 3L4 8V16L8 20H16L21 15H13L9 11Z" />
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
   </svg>
 </button>
 
@@ -38,13 +39,13 @@
 <style is:global>
   .theme-toggle svg {
     display: block;
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 1.25rem;
+    height: 1.25rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
-    stroke-linecap: square;
-    stroke-linejoin: miter;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   [data-theme='dark'] .theme-toggle .moon,
