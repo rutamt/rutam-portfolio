@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#8795ff"/>
-  <!-- "RT" outlined from Space Grotesk Bold (SIL OFL); no chip pins, so it reads at 16px -->
-  <path d="M5.69 24.45L2.50 24.45L2.50 7.55L9.84 7.55Q11.44 7.55 12.62 8.10Q13.80 8.66 14.45 9.67Q15.11 10.69 15.11 12.06L15.11 12.06L15.11 12.35Q15.11 13.87 14.38 14.82Q13.66 15.76 12.59 16.19L12.59 16.19L12.59 16.63Q13.56 16.68 14.09 17.29Q14.62 17.91 14.62 18.92L14.62 18.92L14.62 24.45L11.44 24.45L11.44 19.38Q11.44 18.80 11.13 18.44Q10.83 18.08 10.13 18.08L10.13 18.08L5.69 18.08L5.69 24.45ZM5.69 10.45L5.69 15.18L9.50 15.18Q10.64 15.18 11.28 14.56Q11.92 13.95 11.92 12.93L11.92 12.93L11.92 12.69Q11.92 11.68 11.29 11.06Q10.66 10.45 9.50 10.45L9.50 10.45L5.69 10.45ZM24.57 24.45L21.39 24.45L21.39 10.45L16.46 10.45L16.46 7.55L29.50 7.55L29.50 10.45L24.57 10.45L24.57 24.45Z" fill="#12162a"/>
+  <rect width="32" height="32" rx="7" fill="#12162a"/>
+  <!-- a clock edge standing in for the "r", then a straight-edged "t" -->
+  <path d="M4 24H9.5V10H15.5" fill="none" stroke="#8795ff" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M21.5 5.5V24H27.5M18.5 10H27.5" fill="none" stroke="#e4e8f1" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
