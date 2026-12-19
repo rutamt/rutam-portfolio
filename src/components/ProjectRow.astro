@@ -23,8 +23,8 @@ const { id, data } = Astro.props.project;
   </div>
   <div class="side mono">
     <span class="date">{formatMonth(data.date)}</span>
-    {data.githubUrl && <a href={data.githubUrl} rel="noopener" aria-label={`Repository for ${data.title}`}>Repository</a>}
-    {data.liveUrl && <a href={data.liveUrl} rel="noopener" aria-label={`Live site for ${data.title}`}>Live site</a>}
+    {data.githubUrl && <a href={data.githubUrl} target="_blank" rel="noopener" aria-label={`Repository for ${data.title}`}>Repository</a>}
+    {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noopener" aria-label={`Live site for ${data.title}`}>Live site</a>}
   </div>
 </li>
 

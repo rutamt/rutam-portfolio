@@ -8,7 +8,7 @@ test('lists projects as files, in tree order', async ({ page }) => {
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
     'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
   ]);
-  await expect(page.locator(`${tree} a`)).toHaveCount(7);
+  await expect(page.locator(`${tree} a`)).toHaveCount(8);
 });
 
 test('pages are labelled with their file path', async ({ page }) => {
@@ -117,4 +117,30 @@ test('the home page fades in; other pages do not', async ({ page }) => {
   expect(await animation()).toBe('fade-in');
   await page.goto('/about');
   expect(await animation()).toBe('none');
+});
+
+test('about/ holds the resume, which opens the viewer', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator(`${tree} ul`).first().getByRole('link')).toHaveText(['readme.md', 'resume.pdf']);
+  const resume = page.locator(tree).getByRole('link', { name: 'resume.pdf' });
+  await resume.click();
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(resume).toHaveAttribute('aria-current', 'page');
+});
+
+test('links that leave the site open a new tab; links within it do not', async ({ page }) => {
+  const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller'];
+  for (const path of ['/', '/projects', '/about', '/resume', ...slugs.map((s) => `/projects/${s}`)]) {
+    await page.goto(path);
+    const wrong = await page.locator('a[href]').evaluateAll((links) =>
+      links
+        .filter((a) => {
+          const href = a.getAttribute('href')!;
+          const leaves = /^(https?:|mailto:)/.test(href) || (href.endsWith('.pdf') && !a.hasAttribute('download'));
+          return leaves !== (a.getAttribute('target') === '_blank');
+        })
+        .map((a) => a.getAttribute('href')),
+    );
+    expect(wrong, path).toEqual([]);
+  }
 });

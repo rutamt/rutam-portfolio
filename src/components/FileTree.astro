@@ -11,22 +11,25 @@ interface Props {
 
 const { projects, currentSlug, previewable } = Astro.props;
 const ordered = treeOrder(projects);
-const home = activeTab(Astro.url.pathname) === 'top';
+const current = activeTab(Astro.url.pathname);
 ---
 
 <nav class="side-tree" aria-label="Files">
   <details class="tree" open>
-    <summary>files ({ordered.length + 1})</summary>
+    <summary>files ({ordered.length + 2})</summary>
     <p class="group">about/</p>
     <ul>
       <li style="--i:0">
-        <a href="/" data-close={previewable ? '' : undefined} aria-current={home ? 'page' : undefined}>readme.md</a>
+        <a href="/" data-close={previewable ? '' : undefined} aria-current={current === 'top' ? 'page' : undefined}>readme.md</a>
+      </li>
+      <li style="--i:1">
+        <a href="/resume" aria-current={current === 'resume' ? 'page' : undefined}>resume.pdf</a>
       </li>
     </ul>
     <p class="group">projects/</p>
     <ul>
       {ordered.map(({ id, data }, i) => (
-        <li style={`--i:${i + 1}`}>
+        <li style={`--i:${i + 2}`}>
           <a
             href={`/projects/${id}`}
             data-slug={id}
