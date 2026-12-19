@@ -1,0 +1,57 @@
+---
+import type { TagInfo } from '../lib/projects';
+
+interface Props {
+  tags: TagInfo[];
+  total: number;
+}
+
+const { tags, total } = Astro.props;
+---
+
+<div role="group" aria-label="Filter by tag" hidden data-filter>
+  <div class="buttons mono">
+    <button type="button" aria-pressed="true" data-slug="">All ({total})</button>
+    {tags.map((t) => (
+      <button type="button" aria-pressed="false" data-slug={t.slug}>{t.tag} ({t.count})</button>
+    ))}
+  </div>
+  <p class="mono count" aria-live="polite" data-count>{total} projects</p>
+</div>
+
+<style>
+  [data-filter] {
+    margin-top: 1.5rem;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  button {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.3rem 0;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  button:hover {
+    color: var(--ink);
+  }
+
+  button[aria-pressed='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .count {
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
+import Crumb from '../../components/Crumb.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import TagFilter from '../../components/TagFilter.astro';
+import { profile } from '../../data/profile';
+import { getProjects } from '../../lib/content';
+import { collectTags } from '../../lib/projects';
+
+const projects = await getProjects();
+const intro = 'Hardware designs and the tools I build around them.';
+---
+
+<WorkspaceLayout title={`Projects, ${profile.name}`} description={intro}>
+  <Crumb path="projects/" />
+  <h1>Projects</h1>
+  <p class="intro">{intro}</p>
+  <TagFilter tags={collectTags(projects)} total={projects.length} />
+  <ul class="proj">
+    {projects.map((project) => <ProjectRow project={project} />)}
+  </ul>
+</WorkspaceLayout>
+
+<script>
+  import '../../scripts/project-filter';
+</script>
+
+<style>
+  .intro { color: var(--muted); margin-top: 0.8rem; }
+  .proj { list-style: none; padding: 0; margin-top: 1.25rem; border-top: 1px solid var(--line); }
+</style>

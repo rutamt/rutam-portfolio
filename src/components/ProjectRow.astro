@@ -1,0 +1,108 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Keywords from './Keywords.astro';
+import StatusChip from './StatusChip.astro';
+import { formatMonth } from '../lib/format';
+import { statusLabel, tagSlug } from '../lib/projects';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<li data-tags={data.tags.map(tagSlug).join(' ')}>
+  <div>
+    <div class="title">
+      <h2><a href={`/projects/${id}`}>{data.title}</a></h2>
+      <StatusChip status={data.status} label={statusLabel(data)} />
+    </div>
+    <p><b>{data.highlight}.</b>{' '}{data.summary}</p>
+    <Keywords tags={data.tags} />
+  </div>
+  <div class="side mono">
+    <span class="date">{formatMonth(data.date)}</span>
+    {data.githubUrl && <a href={data.githubUrl} rel="noopener" aria-label={`Repository for ${data.title}`}>Repository</a>}
+    {data.liveUrl && <a href={data.liveUrl} rel="noopener" aria-label={`Live site for ${data.title}`}>Live site</a>}
+  </div>
+</li>
+
+<style>
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem;
+    gap: 1.5rem;
+    padding: 1.4rem 1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.15s, box-shadow 0.15s;
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  li:hover {
+    background: var(--surface);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  h2 {
+    font: 600 1.1875rem/1.3 var(--font-sans);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+  }
+
+  h2 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+
+  p {
+    color: var(--muted);
+    margin-top: 0.3rem;
+    max-width: 44rem;
+  }
+
+  b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: right;
+    padding-top: 0.2rem;
+  }
+
+  .date {
+    color: var(--muted);
+  }
+
+  @media (max-width: 64rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+      padding: 1.2rem 0.25rem;
+    }
+
+    .side {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      text-align: left;
+    }
+  }
+</style>
