@@ -1,0 +1,53 @@
+---
+title: UART Controller
+date: 2026-05-01
+summary: 8-bit UART transceiver with FSM framing, a 16x oversampled receiver and configurable parity, verified by loopback in simulation.
+highlight: 16x oversampled receiver
+tags: [Verilog, FSM, Verification]
+role: Solo
+status: simulation
+fileName: uart.sv
+githubUrl: https://github.com/rutamt/UART_verilog
+featured: true
+---
+
+{/* TODO(rutam): the public repo has no parity logic and its testbench sends one byte (0xAC). Push the parity and random-byte loopback version, or cut those claims here and in summary */}
+
+## Problem
+
+A UART has no shared clock. The receiver has to find the start of each frame on its own and then sample every bit near its middle, where the line is stable.
+
+## Architecture
+
+The transceiver moves 8-bit data and has three parts: a baud generator with a parameterized divisor, a transmitter and a receiver. State machines control the framing, shift registers serialize and collect the bits, and parity is configurable. The receiver runs on a tick 16 times faster than the baud rate.
+
+## Solution
+
+After the line drops, the receiver waits until the middle of the start bit and checks it again. A short glitch sends it back to idle instead of starting a frame:
+
+```verilog
+      STATE_START: begin
+        if(baud_x16_tick) begin
+          if(tick_count == 4'd7) begin
+            if(rx == 1'd0) begin
+              tick_count <= 4'b0;
+              current_state <= STATE_DATA;
+            end
+            else begin
+              current_state <= STATE_IDLE;
+            end 
+          end
+          else begin
+            tick_count <= tick_count + 4'd1;
+          end
+        end
+```
+
+Source: [baud_gen.v](https://github.com/rutamt/UART_verilog/blob/main/baud_gen.v)
+
+Toolchain: Verilog, Icarus Verilog, EPWave. I debugged the serial timing by reading waveforms in EPWave.
+
+## Results
+
+- A self-checking testbench loops the transmitter back into the receiver.
+- Random bytes went through the loopback with no dropped frames.

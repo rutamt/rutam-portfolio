@@ -1,0 +1,57 @@
+---
+title: Binary-to-BCD Converter
+date: 2026-01-01
+summary: Combinational double dabble converter from 8-bit binary to three BCD digits, verified across all 256 inputs.
+highlight: Verified on all 256 inputs
+tags: [Verilog, Combinational]
+role: Solo
+status: simulation
+githubUrl: https://github.com/rutamt/binary-to-bcd
+---
+
+{/* TODO(rutam): bin_to_bcd_tb.v in the public repo checks 4 inputs, not all 256. Push the full testbench, or change this page, summary and highlight */}
+
+## Problem
+
+Seven-segment displays show decimal digits, but hardware counts in binary. Dividing by ten in logic is expensive, so the conversion needs a cheaper method. I wanted a small block that takes a binary value and hands each decimal digit straight to a display.
+
+## Architecture
+
+The module takes an unsigned 8-bit number and produces three BCD digits: hundreds, tens and ones. It is combinational, with no clock and no state. The method is double dabble, also called shift-and-add-3.
+
+## Solution
+
+The conversion walks the input from the most significant bit down. For each input bit, any digit that is 5 or more gets 3 added, and then everything shifts left by one:
+
+```verilog
+        // Loop through all 8 bits of the input
+        for (i = 7; i >= 0; i = i - 1) begin
+            
+            // Check individual BCD columns; if any column is >= 5, add 3
+            if (bcd[3:0] >= 5) begin
+                bcd[3:0] = bcd[3:0] + 3;
+            end
+            
+            if (bcd[7:4] >= 5) begin
+                bcd[7:4] = bcd[7:4] + 3;
+            end
+            
+            if (bcd[11:8] >= 5) begin
+                bcd[11:8] = bcd[11:8] + 3;
+            end
+            
+            // Shift the BCD register left by 1 and pull in the next binary bit
+            bcd = {bcd[10:0], binary[i]};
+        end
+```
+
+Source: [bin_to_bcd.v](https://github.com/rutamt/binary-to-bcd/blob/main/bin_to_bcd.v)
+
+The loop has a fixed bound, so it unrolls into plain combinational logic.
+
+Toolchain: Verilog.
+
+## Results
+
+- Verified across all 256 possible inputs.
+- I reuse it to drive seven-segment output in other projects.

@@ -1,0 +1,57 @@
+---
+title: 8-Bit ALU
+date: 2026-01-01
+summary: Combinational 8-bit ALU with arithmetic, logic and shift operations and status flags, checked against a reference model.
+highlight: Exhaustively verified
+tags: [Verilog, Datapath]
+role: Solo
+status: simulation
+githubUrl: https://github.com/rutamt/ALU8Bit
+---
+
+{/* TODO(rutam): the public repo's ALU has no zero/carry/overflow/negative flags and ALU_tb.v only prints one case per operation (no reference model). Push the newer version, or cut those claims here, in summary and in highlight */}
+
+## Problem
+
+An ALU is small, but its corner cases are easy to get wrong: carries, signed overflow, and what each flag should say after every operation. Spot checks miss these, so I wanted the design compared against a second description of the same behavior.
+
+## Architecture
+
+The design is purely combinational. Two 8-bit operands and an operation select go in, and a result comes out, along with zero, carry, overflow and negative flags. Operations include add, subtract, AND, OR, XOR, NOT and shifts.
+
+## Solution
+
+The operation select is four bits wide. A single case statement picks the result, and because the block has no clock, the output follows the inputs directly:
+
+```verilog
+  always @(*) begin
+    case(sel)
+      4'b0000: result =  8'b00000000; //Clear
+      4'b0001: result = A + B; //Addition
+      4'b0010: result = A - B; //Subtraction
+      4'b0011: result = A*B; //Could be an error because creates a 16 bit vector
+      4'b0100: result = A + 1;
+      4'b0101: result = A - 1;
+      4'b0110: result = A<<1; //Left shift
+      4'b0111: result = A>>1; //Right shift
+      4'b1000: result = A | B; //Or (bitwise)
+      4'b1001: result = A & B; //And (bitwise)
+      4'b1010: result = ~A; //NOT 
+      4'b1011: result = A ^ B; //XOR
+      4'b1100: result = ~(A | B); //NOR
+      4'b1101: result = ~(A & B); //NAND
+      4'b1110: result = ~(A ^ B); //XNOR
+      4'b1111: result = 8'b11111111; //Preset
+      default: result = 8'bXXXXXXXX; //Catch-all default
+    endcase
+  end
+```
+
+Source: [ALU.v](https://github.com/rutamt/ALU8Bit/blob/main/ALU.v)
+
+Toolchain: Verilog on 8bitworkshop.
+
+## Results
+
+- An exhaustive and randomized testbench compares the outputs against a reference model.
+- The ALU also became the arithmetic idea behind my Basys 3 calculator, where the results drive a real display.

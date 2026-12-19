@@ -1,0 +1,59 @@
+---
+title: 5-Stage Pipelined RISC-V Core
+date: 2026-07-01
+summary: Synthesizable RV32I core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
+highlight: 5-stage pipeline on a Basys 3
+tags: [Verilog, RISC-V, FPGA, Tcl, Vivado]
+role: Solo
+status: hardware
+statusLabel: runs on FPGA
+fileName: riscv_core.sv
+githubUrl: https://github.com/rutamt/basic-riscv-processor
+featured: true
+---
+
+{/* TODO(rutam): the repo README says "RV32I subset"; confirm whether this page should say subset too */}
+
+## Problem
+
+Pipelining a processor raises throughput, but instructions that are in flight at the same time depend on each other. The core has to notice when a result is needed before it has reached the register file, and either forward it or stall.
+
+## Architecture
+
+The core is a 32-bit RV32I design in Verilog with five stages: instruction fetch, decode, execute, memory and writeback (IF, ID, EX, MEM, WB). Pipeline registers separate the stages. A forwarding unit sends newer results back to the ALU inputs, and a hazard unit stalls the pipeline when forwarding alone is not enough.
+
+## Solution
+
+The forwarding unit gives the most recent value priority, and never forwards register x0:
+
+```verilog
+    always @(*) begin
+        // --- Forwarding for ALU Input A (rs1) ---
+        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
+            forward_a = 2'b10; // EX hazard
+        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
+            forward_a = 2'b01; // MEM hazard
+        end else begin
+            forward_a = 2'b00; // No hazard
+        end
+
+        // --- Forwarding for ALU Input B (rs2) ---
+        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
+            forward_b = 2'b10; // EX hazard
+        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
+            forward_b = 2'b01; // MEM hazard
+        end else begin
+            forward_b = 2'b00; // No hazard
+        end
+    end
+```
+
+Source: [forwarding_unit.v](https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v)
+
+Toolchain: Verilog, Vivado, Tcl. Synthesis and implementation are scripted with Tcl, so the build does not depend on clicking through the GUI.
+
+## Results
+
+- Verified with directed RISC-V assembly programs in self-checking, cycle-accurate testbenches.
+- Synthesized and implemented in Vivado.
+- Brought up on a Basys 3 board (Artix-7).

@@ -1,0 +1,42 @@
+---
+title: RTLMake
+date: 2026-09-01
+summary: Free browser RTL diagram designer with basic simulation and SystemVerilog export, used by 1,000+ visitors.
+highlight: 1,000+ visitors
+tags: [TypeScript, React, EDA, Simulation]
+role: Solo
+status: live
+fileName: rtlmake.tsx
+liveUrl: https://rtlmake.com
+featured: true
+---
+
+{/* TODO(rutam): add public/projects/rtlmake/cover.png and set coverImage + coverAlt */}
+
+## Problem
+
+A digital design usually gets drawn several ways: an RTL schematic, a block diagram, a state machine and a waveform. I wanted one free tool in the browser that handles all four, and that can simulate what I draw instead of leaving it as a picture.
+
+## Architecture
+
+RTLMake is built around a diagram editor with a library of more than 30 components and four diagram types: RTL, block, state machine and waveform. On top of the editor are three engines:
+
+- **Wire routing** uses A* search to lay out orthogonal wires between pins.
+- **Loop detection** uses Tarjan's algorithm to find combinational loops in the netlist.
+- **Simulation** steps the design cycle by cycle and keeps a 10,000-cycle waveform history.
+
+## Solution
+
+I built the editor, the routing and the simulator myself. A schematic can be exported as SystemVerilog, and diagrams export to five formats, including PDF and LaTeX.
+
+Every pull request runs a GitHub Actions pipeline with lint, build and about 180 test files: 110 unit tests and 70 browser tests.
+
+Toolchain: TypeScript, React, GitHub Actions.
+
+The source is closed, so there is no code excerpt here. The tool itself is live.
+
+## Results
+
+- More than 1,000 visitors.
+- One editor for four diagram types, with basic cycle-by-cycle simulation.
+- SystemVerilog export straight from schematics.

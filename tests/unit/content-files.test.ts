@@ -1,0 +1,33 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import { parse } from 'yaml';
+
+const dir = new URL('../../content/projects/', import.meta.url);
+const files = readdirSync(dir).filter((f) => f.endsWith('.mdx') && !f.startsWith('_'));
+const projects = files.map((file) => {
+  const source = readFileSync(new URL(file, dir), 'utf8');
+  const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
+  return { slug: file.replace('.mdx', ''), data: parse(frontmatter), body, source };
+});
+
+test('has exactly the six projects', () => {
+  expect(projects.map((p) => p.slug).sort()).toEqual([
+    'alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller',
+  ]);
+});
+
+test('features three of them', () => {
+  expect(projects.filter((p) => p.data.featured).map((p) => p.slug).sort()).toEqual([
+    'riscv-pipelined-core', 'rtlmake', 'uart-controller',
+  ]);
+});
+
+test.each(projects)('$slug is complete and publishable', ({ data, body, source }) => {
+  expect(data.highlight.length).toBeLessThanOrEqual(40);
+  expect(data.summary.length).toBeLessThanOrEqual(200);
+  for (const heading of ['## Problem', '## Architecture', '## Solution', '## Results']) {
+    expect(body).toContain(heading);
+  }
+  expect(source).not.toMatch(/\(\d{3}\)\s?\d{3}-\d{4}/);
+  expect(source).not.toMatch(/GPA|3\.76|Class of|2029/);
+});
