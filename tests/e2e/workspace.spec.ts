@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const tree = 'nav[aria-label="Projects"].side-tree';
+const tree = 'nav.side-tree';
 
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
@@ -8,12 +8,12 @@ test('lists projects as files, in tree order', async ({ page }) => {
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
     'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
   ]);
-  await expect(page.locator(`${tree} a`)).toHaveCount(6);
+  await expect(page.locator(`${tree} a`)).toHaveCount(7);
 });
 
 test('pages are labelled with their file path', async ({ page }) => {
   for (const [path, crumb] of [
-    ['/', 'readme.md'],
+    ['/', 'about / readme.md'],
     ['/projects', 'projects/'],
     ['/projects/uart-controller', 'projects / uart.sv'],
     ['/about', 'about.md'],
@@ -49,6 +49,37 @@ test('status words are never colored', async ({ page }) => {
   }
 });
 
+test('about/readme.md sits above projects/ and is the home pane', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator(`${tree} .group:visible`)).toHaveText(['about/', 'projects/']);
+  const readme = page.locator(tree).getByRole('link', { name: 'readme.md' });
+  await expect(page.locator(`${tree} a`).first()).toHaveText('readme.md');
+  await expect(readme).toHaveAttribute('aria-current', 'page');
+
+  await page.locator(`${tree} a[data-slug="rtlmake"]`).click();
+  await expect(readme).not.toHaveAttribute('aria-current');
+  await readme.click();
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(readme).toHaveAttribute('aria-current', 'page');
+  expect(await page.evaluate(() => location.hash)).toBe('');
+});
+
+test('readme.md leads home from other pages', async ({ page }) => {
+  await page.goto('/projects/uart-controller');
+  await page.locator(tree).getByRole('link', { name: 'readme.md' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the sidebar scrolls away with the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/projects/riscv-pipelined-core');
+  const link = page.locator(`${tree} a[data-slug="rtlmake"]`);
+  const before = (await link.boundingBox())!.y;
+  await page.mouse.wheel(0, 500);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(400);
+  expect((await link.boundingBox())!.y).toBeLessThan(before - 400);
+});
+
 test('uses the width of a laptop screen', async ({ page }) => {
   await page.setViewportSize({ width: 1470, height: 800 });
   await page.goto('/resume');
@@ -78,4 +109,12 @@ test('projects are above the fold on desktop', async ({ page }) => {
   await page.goto('/');
   const box = await page.locator(`${tree} a[data-slug="rtlmake"]`).boundingBox();
   expect(box!.y + box!.height).toBeLessThan(800);
+});
+
+test('the home page fades in; other pages do not', async ({ page }) => {
+  const animation = () => page.locator('.side-tree a').first().evaluate((a) => getComputedStyle(a).animationName);
+  await page.goto('/');
+  expect(await animation()).toBe('fade-in');
+  await page.goto('/about');
+  expect(await animation()).toBe('none');
 });

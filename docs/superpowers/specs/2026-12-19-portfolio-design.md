@@ -192,6 +192,7 @@ Purdue computer-engineering student focused on digital design, RTL, and FPGA sys
 - Fonts self-hosted; no third-party requests at runtime.
 
 ## 8. Decisions log
+- 2026-12-19: The RT mark is a chip package; the tree gains `about/readme.md` (home) above `projects/`, and is no longer sticky (overrides §3.4).
 - 2026-12-19: Rutam's direction, overriding §3–§4 where they differ: a traditional header (RT monogram, Home, Projects, About, Resume) replaces the file tabs; the file tree keeps file names, without status dots, `more` group or legend; status words are neutral with a colored dot; container 92rem, prose measure 44rem.
 - 2026-12-19: Stack approved. RISC-V is 5-stage pipelined. UART has configurable parity. Resume: general version to be supplied (`docs/source/resume-general.pdf`). No availability line. RTLMake closed source. GPA and graduation year removed from the site. Design D3 "Workspace" chosen over notebook/datasheet/schematic/waveform/figures explorations; header tabs and RTLMake palette from Rutam's direction.
 - Deferred: Simon-game VIP work and anti-spark PCB as project pages (see `docs/ROADMAP.md`).

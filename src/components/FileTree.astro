@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { activeTab } from '../lib/nav';
 import { treeFileName, treeOrder } from '../lib/projects';
 
 interface Props {
@@ -10,15 +11,22 @@ interface Props {
 
 const { projects, currentSlug, previewable } = Astro.props;
 const ordered = treeOrder(projects);
+const home = activeTab(Astro.url.pathname) === 'top';
 ---
 
-<nav class="side-tree" aria-label="Projects">
+<nav class="side-tree" aria-label="Files">
   <details class="tree" open>
-    <summary>projects/ ({ordered.length} files)</summary>
-    <p class="group" aria-hidden="true">projects/</p>
+    <summary>files ({ordered.length + 1})</summary>
+    <p class="group">about/</p>
+    <ul>
+      <li style="--i:0">
+        <a href="/" data-close={previewable ? '' : undefined} aria-current={home ? 'page' : undefined}>readme.md</a>
+      </li>
+    </ul>
+    <p class="group">projects/</p>
     <ul>
       {ordered.map(({ id, data }, i) => (
-        <li style={`--i:${i}`}>
+        <li style={`--i:${i + 1}`}>
           <a
             href={`/projects/${id}`}
             data-slug={id}
@@ -51,10 +59,6 @@ const ordered = treeOrder(projects);
   }
 
   .tree {
-    position: sticky;
-    top: 0;
-    max-height: 100vh;
-    overflow: auto;
     padding: 0.75rem 0;
   }
 
@@ -105,8 +109,6 @@ const ordered = treeOrder(projects);
     }
 
     .tree {
-      position: static;
-      max-height: none;
       padding: 0;
     }
 
@@ -114,10 +116,6 @@ const ordered = treeOrder(projects);
       display: list-item;
       padding: 0.75rem 1rem;
       cursor: pointer;
-    }
-
-    .group {
-      display: none;
     }
   }
 </style>

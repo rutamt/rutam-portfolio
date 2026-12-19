@@ -5,10 +5,13 @@ const readme = document.querySelector<HTMLElement>('#readme')!;
 const previews = [...document.querySelectorAll<HTMLElement>('.pv')];
 const slugs = previews.map((p) => p.dataset.slug!);
 const treeLinks = document.querySelectorAll<HTMLAnchorElement>('.side-tree a[data-slug]');
+const readmeLink = document.querySelector('.side-tree a[data-close]')!;
 
 function show(slug: string | null) {
   readme.hidden = slug !== null;
   for (const preview of previews) preview.hidden = preview.dataset.slug !== slug;
+  if (slug) readmeLink.removeAttribute('aria-current');
+  else readmeLink.setAttribute('aria-current', 'page');
   for (const link of treeLinks) {
     if (link.dataset.slug === slug) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
@@ -32,7 +35,9 @@ document.addEventListener('click', (event) => {
     if (location.hash !== `#${slug}`) history.pushState(null, '', `#${slug}`);
     open(slug);
   } else if (target.closest('[data-close]')) {
-    history.pushState(null, '', location.pathname + location.search);
+    // the tree's readme.md is a link to "/"; we are already there
+    event.preventDefault();
+    if (location.hash) history.pushState(null, '', location.pathname + location.search);
     readme.classList.add('swapped');
     show(null);
     readme.querySelector<HTMLElement>('h1')!.focus();

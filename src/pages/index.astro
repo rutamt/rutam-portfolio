@@ -14,7 +14,7 @@ const projects = featured(await getProjects());
 
 <WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio} previewable>
   <div id="readme">
-    <Crumb path="readme.md" />
+    <Crumb path="about / readme.md" />
     <h1 tabindex="-1">{profile.name}</h1>
     <p class="role">{profile.role}</p>
     <p class="bio">{profile.bio}</p>

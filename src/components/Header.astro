@@ -15,9 +15,10 @@ const links = [
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label={`${profile.name}, home`}>
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="6" />
-        <path d="M7 23V9h4.5a4 4 0 0 1 0 8H7m5 0 4 6M17.5 9h9M22 9v14" />
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path class="pins" d="M14 9V4m6 5V4m6 5V4M14 36v-5m6 5v-5m6 5v-5M9 14H4m5 6H4m5 6H4m32-12h-5m5 6h-5m5 6h-5" />
+        <rect x="9" y="9" width="22" height="22" rx="2" />
+        <path class="letters" d="M13 26V14h4.5l2 2v2l-2 2H13m4 0 2.5 6M22 14h6m-3 0v12" />
       </svg>
       <span>{profile.name}</span>
     </a>
@@ -55,21 +56,21 @@ const links = [
   }
 
   .brand svg {
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
     flex: none;
-  }
-
-  .brand rect {
-    fill: var(--accent);
-  }
-
-  .brand path {
     fill: none;
-    stroke: var(--on-accent);
-    stroke-width: 2.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  }
+
+  .brand rect,
+  .brand .pins {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .brand .letters {
+    stroke: var(--ink);
+    stroke-width: 2.25;
   }
 
   .site-header nav {
