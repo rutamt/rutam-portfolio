@@ -9,7 +9,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
 - **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
-- **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Pages hosting.
+- **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Workers hosting (static assets only).
 - **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
 
 ## Hard rules
@@ -55,7 +55,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `draft` | no | `true` hides it from the production build |
 3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines with a source link.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`.
-5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare Pages redeploys `main` automatically.
+5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
 
 To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` folder. To hide one temporarily, set `draft: true`.
 
@@ -83,7 +83,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Case-study page layout | `src/pages/projects/[slug].astro` |
 | About page / 404 page | `src/pages/about.astro` / `src/pages/404.astro` |
 | Allowed frontmatter fields | `src/content.config.ts` (also update `_template.mdx`, this file, and `src/lib/projects.ts`) |
-| Site URL (canonical links, sitemap) | `SITE_URL` env var on Cloudflare; default in `astro.config.mjs` |
+| Site URL (canonical links, sitemap) | `SITE_URL` build variable on Cloudflare; default in `astro.config.mjs` |
 | Security/cache headers | `public/_headers` |
 | Favicon | `public/favicon.svg` |
 | robots.txt | `src/pages/robots.txt.ts` (generated, so the sitemap line follows `SITE_URL`) |
@@ -91,9 +91,9 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 
 After any edit, run `npm test`. If you change behavior, update or add a test in `tests/unit/` (pure logic) or `tests/e2e/` (pages).
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Build command `npm run build` · output directory `dist` · env `NODE_VERSION=22`, `SITE_URL=https://<domain>` · production branch `main`. No adapter and no `wrangler.toml` are needed.
+Workers Builds: build command `npm run build` · deploy command `npx wrangler deploy` · build variable `SITE_URL=https://rutam.app` · production branch `main`. Node comes from `.node-version`. `wrangler.jsonc` serves `dist/` as static assets (no adapter, no Worker script).
 
 ## Where things are
 
