@@ -1,0 +1,16 @@
+---
+interface Props {
+  path?: string;
+}
+
+const { path } = Astro.props;
+---
+
+<p class="crumb mono"><slot>{path}</slot></p>
+
+<style is:global>
+  .crumb {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+</style>

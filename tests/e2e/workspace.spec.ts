@@ -2,27 +2,51 @@ import { expect, test } from '@playwright/test';
 
 const tree = 'nav[aria-label="Projects"].side-tree';
 
-test('lists projects by name, each with its status in words', async ({ page }) => {
+test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   // three share a date: ties go by title, A to Z
-  await expect(page.locator(`${tree} a[data-slug] .name`)).toHaveText([
-    'RTLMake', '5-Stage Pipelined RISC-V Core', 'UART Controller',
-    '8-Bit ALU', 'Basys 3 FPGA Calculator', 'Binary-to-BCD Converter',
+  await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
+    'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
   ]);
-  await expect(page.locator(`${tree} a[data-slug] .status`)).toHaveText([
-    'live', 'runs on FPGA', 'verified in sim', 'verified in sim', 'runs on FPGA', 'verified in sim',
-  ]);
-});
-
-test('the sidebar holds projects only, with no file names or legend', async ({ page }) => {
-  await page.goto('/');
   await expect(page.locator(`${tree} a`)).toHaveCount(6);
-  await expect(page.locator(tree)).not.toContainText(/\.(sv|tsx|md|pdf)|more/);
 });
 
-test('header tabs are plain words', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('nav[aria-label="Main"] a')).toHaveText(['Home', 'Projects', 'About', 'Resume']);
+test('pages are labelled with their file path', async ({ page }) => {
+  for (const [path, crumb] of [
+    ['/', 'readme.md'],
+    ['/projects', 'projects/'],
+    ['/projects/uart-controller', 'projects / uart.sv'],
+    ['/about', 'about.md'],
+    ['/resume', 'resume.pdf'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator('.crumb:visible')).toHaveText(crumb);
+  }
+});
+
+test('the header is a logo and plain links', async ({ page }) => {
+  await page.goto('/about');
+  const header = page.locator('header');
+  await expect(header.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Home', 'Projects', 'About', 'Resume']);
+  const logo = header.getByRole('link', { name: 'Rutam Tasgaonkar, home' });
+  await expect(logo.locator('svg')).toBeVisible();
+  await logo.click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('status words are never colored', async ({ page }) => {
+  for (const path of ['/', '/projects', '/projects/rtlmake']) {
+    await page.goto(path);
+    const colors = await page.locator('.status').evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+    const muted = await page.locator('.status').first().evaluate((el) => {
+      const probe = el.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--muted)';
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    });
+    expect(new Set(colors)).toEqual(new Set([muted]));
+  }
 });
 
 test('uses the width of a laptop screen', async ({ page }) => {

@@ -1,5 +1,6 @@
 ---
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
+import Crumb from '../../components/Crumb.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import TagFilter from '../../components/TagFilter.astro';
 import { profile } from '../../data/profile';
@@ -11,6 +12,7 @@ const intro = 'Hardware designs and the tools I build around them.';
 ---
 
 <WorkspaceLayout title={`Projects, ${profile.name}`} description={intro}>
+  <Crumb path="projects/" />
   <h1>Projects</h1>
   <p class="intro">{intro}</p>
   <TagFilter tags={collectTags(projects)} total={projects.length} />

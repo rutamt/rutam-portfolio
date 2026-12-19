@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import StatusChip from './StatusChip.astro';
-import { statusLabel, treeOrder } from '../lib/projects';
+import { treeFileName, treeOrder } from '../lib/projects';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -15,8 +14,8 @@ const ordered = treeOrder(projects);
 
 <nav class="side-tree" aria-label="Projects">
   <details class="tree" open>
-    <summary>All projects ({ordered.length})</summary>
-    <p class="group" aria-hidden="true">Projects</p>
+    <summary>projects/ ({ordered.length} files)</summary>
+    <p class="group" aria-hidden="true">projects/</p>
     <ul>
       {ordered.map(({ id, data }, i) => (
         <li style={`--i:${i}`}>
@@ -26,8 +25,7 @@ const ordered = treeOrder(projects);
             data-preview={previewable && data.featured ? '' : undefined}
             aria-current={currentSlug === id ? 'page' : undefined}
           >
-            <span class="name">{data.title}</span>
-            <StatusChip status={data.status} label={statusLabel(data)} />
+            {treeFileName(id, data.fileName)}
           </a>
         </li>
       ))}
@@ -48,7 +46,7 @@ const ordered = treeOrder(projects);
   .side-tree {
     background: var(--surface);
     border-right: 1px solid var(--line);
-    font-family: var(--font-sans);
+    font: 0.875rem var(--font-mono);
     min-width: 0;
   }
 
@@ -65,8 +63,10 @@ const ordered = treeOrder(projects);
   }
 
   .group {
-    font: 600 1.0625rem var(--font-sans);
-    padding: 0.4rem 1rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.4rem 1rem;
   }
 
   ul {
@@ -75,14 +75,12 @@ const ordered = treeOrder(projects);
   }
 
   a {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.1rem;
-    padding: 0.55rem 1rem;
+    display: block;
+    padding: 0.35rem 1rem 0.35rem 1.75rem;
+    color: var(--muted);
     text-decoration: none;
-    color: var(--ink);
-    transition: background-color 0.15s;
+    overflow-wrap: anywhere;
+    transition: background-color 0.15s, color 0.15s;
   }
 
   a:focus-visible {
@@ -91,20 +89,13 @@ const ordered = treeOrder(projects);
 
   a:hover {
     background: var(--surface-hover);
+    color: var(--ink);
   }
 
   a[aria-current] {
     background: var(--accent-soft);
-    box-shadow: inset 2px 0 0 var(--accent);
-  }
-
-  a[aria-current] :global(.status),
-  a:hover :global(.status) {
     color: var(--ink);
-  }
-
-  .name {
-    font: 500 0.9375rem/1.35 var(--font-sans);
+    box-shadow: inset 2px 0 0 var(--accent);
   }
 
   @media (max-width: 48rem) {

@@ -1,9 +1,11 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import Crumb from '../components/Crumb.astro';
 import { profile } from '../data/profile';
 ---
 
 <WorkspaceLayout title={`Resume, ${profile.name}`} description={`Resume of ${profile.name}, ${profile.role}.`}>
+  <Crumb path="resume.pdf" />
   <h1>Resume</h1>
   <p class="actions">
     <a class="btn" href={profile.resumePath} download>Download PDF</a>

@@ -1,0 +1,121 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { profile } from '../data/profile';
+import { activeTab } from '../lib/nav';
+
+const current = activeTab(Astro.url.pathname);
+const links = [
+  { id: 'top', href: '/', label: 'Home' },
+  { id: 'projects', href: '/projects', label: 'Projects' },
+  { id: 'about', href: '/about', label: 'About' },
+  { id: 'resume', href: '/resume', label: 'Resume' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" />
+        <path d="M7 23V9h4.5a4 4 0 0 1 0 8H7m5 0 4 6M17.5 9h9M22 9v14" />
+      </svg>
+      <span>{profile.name}</span>
+    </a>
+    <nav aria-label="Main">
+      {links.map((link) => (
+        <a href={link.href} aria-current={current === link.id ? 'page' : undefined}>{link.label}</a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style is:global>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+    min-height: 4rem;
+    padding-block: 0.5rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-right: auto;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .brand svg {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+
+  .brand rect {
+    fill: var(--accent);
+  }
+
+  .brand path {
+    fill: none;
+    stroke: var(--on-accent);
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .site-header nav a,
+  .site-header button {
+    font: 500 0.9375rem var(--font-sans);
+    color: var(--muted);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .site-header nav a:hover,
+  .site-header button:hover {
+    color: var(--ink);
+  }
+
+  .site-header nav a[aria-current='page'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .site-header button[hidden] {
+    display: none;
+  }
+
+  /* phones: the mark alone, so the links stay on one line */
+  @media (max-width: 40rem) {
+    .brand span {
+      display: none;
+    }
+
+    .site-header .bar {
+      gap: 0.5rem 0.875rem;
+    }
+
+    .site-header nav {
+      gap: 0.875rem;
+    }
+  }
+</style>

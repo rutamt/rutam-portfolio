@@ -94,6 +94,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   font: 500 0.75rem var(--font-mono);
+  color: var(--muted);
 }
 
 .status::before {
@@ -101,17 +102,17 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--line);
 }
 
 .dot.live { background: var(--enable); }
 .dot.hardware { background: var(--ok); }
 .dot.simulation { background: var(--accent); }
 .dot.wip { background: var(--caution); }
-.status.live { color: var(--enable); }
-.status.hardware { color: var(--ok); }
-.status.simulation { color: var(--accent); }
-.status.wip { color: var(--caution); }
+.status.live::before { background: var(--enable); }
+.status.hardware::before { background: var(--ok); }
+.status.simulation::before { background: var(--accent); }
+.status.wip::before { background: var(--caution); }
 
 /* Code blocks (Shiki dual theme) */
 .astro-code {

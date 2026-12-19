@@ -1,5 +1,6 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
+import Crumb from '../components/Crumb.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
 import SkillsList from '../components/SkillsList.astro';
@@ -13,6 +14,7 @@ const projects = featured(await getProjects());
 
 <WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio} previewable>
   <div id="readme">
+    <Crumb path="readme.md" />
     <h1 tabindex="-1">{profile.name}</h1>
     <p class="role">{profile.role}</p>
     <p class="bio">{profile.bio}</p>

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   collectTags, featured, matchesTag, parseTagParam, sortByDateDesc, statusLabel,
-  tagSlug, treeOrder, visible, type ProjectData, type ProjectLike,
+  statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
 } from '../../src/lib/projects';
 
 const project = (id: string, data: Partial<ProjectData> = {}): ProjectLike => ({
@@ -19,6 +19,11 @@ test('statusLabel uses the default, or the override', () => {
   expect(statusLabel({ status: 'simulation' })).toBe('verified in sim');
   expect(statusLabel({ status: 'live' })).toBe('live');
   expect(statusLabel({ status: 'wip' })).toBe('in progress');
+});
+
+test('treeFileName derives a .sv name unless given one', () => {
+  expect(treeFileName('alu-8bit')).toBe('alu_8bit.sv');
+  expect(treeFileName('rtlmake', 'rtlmake.tsx')).toBe('rtlmake.tsx');
 });
 
 test.each([
@@ -56,6 +61,11 @@ describe('featured and tree order', () => {
   ];
   test('featured is newest first', () => expect(ids(featured(items))).toEqual(['C', 'A']));
   test('tree lists featured before the rest', () => expect(ids(treeOrder(items))).toEqual(['C', 'A', 'B']));
+});
+
+test('statusesPresent follows the fixed order, deduped', () => {
+  const items = (['simulation', 'live', 'simulation'] as const).map((status, i) => project(`${i}`, { status }));
+  expect(statusesPresent(items)).toEqual(['live', 'simulation']);
 });
 
 test('collectTags merges by slug and sorts', () => {
