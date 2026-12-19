@@ -15,7 +15,7 @@ featured: true
 
 ## Problem
 
-A digital design usually gets drawn several ways: an RTL schematic, a block diagram, a state machine and a waveform. I wanted one free tool in the browser that handles all four, and that can simulate what I draw instead of leaving it as a picture.
+A digital design usually gets drawn several ways: an RTL schematic, a block diagram, a state machine and a waveform. RTLMake is one free tool in the browser that handles all four, and it can simulate a design instead of leaving it as a picture.
 
 ## Architecture
 
@@ -27,7 +27,7 @@ RTLMake is built around a diagram editor with a library of more than 30 componen
 
 ## Solution
 
-I built the editor, the routing and the simulator myself. A schematic can be exported as SystemVerilog, and diagrams export to five formats, including PDF and LaTeX.
+A schematic can be exported as SystemVerilog, and diagrams export to five formats, including PDF and LaTeX.
 
 Every pull request runs a GitHub Actions pipeline with lint, build and about 180 test files: 110 unit tests and 70 browser tests.
 

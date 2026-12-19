@@ -72,3 +72,15 @@ test('loading a preview URL does not steal focus', async ({ page }) => {
   await page.goto('/#uart-controller');
   await expect(page.getByRole('heading', { name: 'UART Controller' })).not.toBeFocused();
 });
+
+test('Back and Forward move between the readme and a preview', async ({ page }) => {
+  await page.goto('/about');
+  await page.goto('/');
+  await page.locator(treeLink('rtlmake')).click();
+  await expect(page.getByRole('heading', { name: 'RTLMake' })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('h1')).toBeVisible();
+  await page.goForward();
+  await expect(page.getByRole('heading', { name: 'RTLMake' })).toBeVisible();
+});

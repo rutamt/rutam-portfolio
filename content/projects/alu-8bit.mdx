@@ -13,7 +13,7 @@ githubUrl: https://github.com/rutamt/ALU8Bit
 
 ## Problem
 
-An ALU is small, but its corner cases are easy to get wrong: carries, signed overflow, and what each flag should say after every operation. Spot checks miss these, so I wanted the design compared against a second description of the same behavior.
+An ALU is small, but its corner cases are easy to get wrong: carries, signed overflow, and what each flag should say after every operation. Spot checks miss these, which is why the outputs are compared against a second description of the same behavior.
 
 ## Architecture
 
@@ -54,4 +54,3 @@ Toolchain: Verilog on 8bitworkshop.
 ## Results
 
 - An exhaustive and randomized testbench compares the outputs against a reference model.
-- The ALU also became the arithmetic idea behind my Basys 3 calculator, where the results drive a real display.

@@ -31,3 +31,10 @@ test.each(projects)('$slug is complete and publishable', ({ data, body, source }
   expect(source).not.toMatch(/\(\d{3}\)\s?\d{3}-\d{4}/);
   expect(source).not.toMatch(/GPA|3\.76|Class of|2029/);
 });
+
+// claims that are in neither the spec §6 facts nor the public code
+test('case studies make no unbacked authorship or reuse claims', () => {
+  const body = (slug: string) => projects.find((p) => p.slug === slug)!.body;
+  expect(body('rtlmake')).not.toMatch(/myself/);
+  expect(body('alu-8bit')).not.toMatch(/calculator/);
+});

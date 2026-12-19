@@ -28,10 +28,11 @@ document.addEventListener('click', (event) => {
   if (link) {
     const slug = link.pathname.split('/').pop()!;
     event.preventDefault();
-    history.replaceState(null, '', `#${slug}`);
+    // a history entry, so Back returns to the readme instead of leaving the site
+    if (location.hash !== `#${slug}`) history.pushState(null, '', `#${slug}`);
     open(slug);
   } else if (target.closest('[data-close]')) {
-    history.replaceState(null, '', location.pathname + location.search);
+    history.pushState(null, '', location.pathname + location.search);
     readme.classList.add('swapped');
     show(null);
     readme.querySelector<HTMLElement>('h1')!.focus();
