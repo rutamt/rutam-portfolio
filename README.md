@@ -35,24 +35,26 @@ npm test                          # unit tests, build, browser tests
    | `draft` | no | `true` hides it from the production build |
 3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines with a source link.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`.
-5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare Pages redeploys `main` automatically.
+5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
 
 To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` folder. To hide one temporarily, set `draft: true`.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-Workers & Pages → Create → Pages → Connect to Git, then:
+Workers & Pages → Create → import the Git repository, then:
 
 | Setting | Value |
 |---|---|
-| Framework preset | Astro |
+| Project name | `rutam-portfolio` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |
-| Environment variables | `NODE_VERSION=22`, `SITE_URL=https://<domain>` |
+| Build variable | `SITE_URL=https://rutam.app` |
 | Production branch | `main` |
 
-No adapter or `wrangler.toml` is needed, and `public/_headers` is applied automatically.
+After the first deploy, add `rutam.app` under the Worker's Settings → Domains & Routes.
+
+`wrangler.jsonc` serves `dist/` as static assets, so no adapter or Worker script is needed. Node comes from `.node-version`, and `public/_headers` is applied automatically.
 
 ## Update the resume
 
