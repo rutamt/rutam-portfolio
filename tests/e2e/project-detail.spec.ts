@@ -1,0 +1,34 @@
+import { expect, test } from '@playwright/test';
+
+test('case study shows meta, links and sections', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  const pane = page.locator('.pane');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('5-Stage Pipelined RISC-V Core');
+  for (const text of ['runs on FPGA', '2026.07', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
+  await expect(pane.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor');
+  for (const name of ['Problem', 'Architecture', 'Solution', 'Results']) {
+    await expect(pane.getByRole('heading', { level: 2, name })).toBeVisible();
+  }
+  await expect(page.locator('nav[aria-label="Project files"] a[data-slug="riscv-pipelined-core"]')).toHaveAttribute('aria-current', 'page');
+  await expect(pane.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects');
+  await expect(page).toHaveTitle('5-Stage Pipelined RISC-V Core, Rutam Tasgaonkar');
+});
+
+test('missing optional fields leave no empty slots', async ({ page }) => {
+  await page.goto('/projects/rtlmake');
+  const pane = page.locator('.pane');
+  await expect(pane.getByRole('link', { name: 'Live site' })).toHaveAttribute('href', 'https://rtlmake.com');
+  await expect(pane.getByRole('link', { name: 'Repository' })).toHaveCount(0);
+  await expect(pane.locator('img')).toHaveCount(0);
+  await expect(pane.locator('a[href=""]')).toHaveCount(0);
+});
+
+test('code colors follow the theme', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  const token = page.locator('pre.astro-code span span').first();
+  const color = async (theme: string) => {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    return token.evaluate((el) => getComputedStyle(el).color);
+  };
+  expect(await color('light')).not.toBe(await color('dark'));
+});
