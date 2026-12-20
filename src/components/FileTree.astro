@@ -6,10 +6,9 @@ import { treeFileName, treeOrder } from '../lib/projects';
 interface Props {
   projects: CollectionEntry<'projects'>[];
   currentSlug?: string;
-  previewable?: boolean;
 }
 
-const { projects, currentSlug, previewable } = Astro.props;
+const { projects, currentSlug } = Astro.props;
 const ordered = treeOrder(projects);
 const current = activeTab(Astro.url.pathname);
 ---
@@ -20,7 +19,7 @@ const current = activeTab(Astro.url.pathname);
     <p class="group">about/</p>
     <ul>
       <li style="--i:0">
-        <a href="/" data-close={previewable ? '' : undefined} aria-current={current === 'top' ? 'page' : undefined}>readme.md</a>
+        <a href="/" aria-current={current === 'top' ? 'page' : undefined}>readme.md</a>
       </li>
       <li style="--i:1">
         <a href="/resume" aria-current={current === 'resume' ? 'page' : undefined}>resume.pdf</a>
@@ -33,7 +32,6 @@ const current = activeTab(Astro.url.pathname);
           <a
             href={`/projects/${id}`}
             data-slug={id}
-            data-preview={previewable ? '' : undefined}
             aria-current={currentSlug === id ? 'page' : undefined}
           >
             {treeFileName(id, data.fileName)}

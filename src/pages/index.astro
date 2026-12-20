@@ -2,7 +2,6 @@
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
 import Crumb from '../components/Crumb.astro';
 import ExperienceList from '../components/ExperienceList.astro';
-import ProjectPreview from '../components/ProjectPreview.astro';
 import SkillsList from '../components/SkillsList.astro';
 import StatusChip from '../components/StatusChip.astro';
 import { profile } from '../data/profile';
@@ -13,7 +12,7 @@ const all = await getProjects();
 const projects = featured(all);
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio} previewable>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio}>
   <div id="readme">
     <Crumb path="about / readme.md" />
     <h1 tabindex="-1">{profile.name}</h1>
@@ -27,14 +26,13 @@ const projects = featured(all);
     <ul class="feat" aria-label="Featured projects">
       {projects.map(({ id, data }) => (
         <li>
-          <a href={`/projects/${id}`} data-preview>{data.title}</a>
+          <a href={`/projects/${id}`}>{data.title}</a>
           <StatusChip status={data.status} label={statusLabel(data)} />
           <p>{data.highlight}</p>
         </li>
       ))}
     </ul>
   </div>
-  {all.map((project) => <ProjectPreview project={project} />)}
 
   <div class="two" slot="after">
     <section>
@@ -48,19 +46,18 @@ const projects = featured(all);
   </div>
 </WorkspaceLayout>
 
-<script>
-  import '../scripts/preview';
-</script>
-
 <style>
   .role { font-size: 1.25rem; font-weight: 500; margin-top: 0.8rem; }
   .bio { color: var(--muted); margin-top: 0.75rem; max-width: 34rem; }
   .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
   .contact a { overflow-wrap: anywhere; }
-  .feat { list-style: none; padding: 0; margin-top: 2.25rem; border-top: 1px solid var(--line); }
-  .feat li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .feat { list-style: none; padding: 0; margin: 2.25rem -0.75rem 0; border-top: 1px solid var(--line); }
+  .feat li { position: relative; padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--line); transition: background-color 0.15s, box-shadow 0.15s; }
+  .feat li:hover { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
+  /* the title link covers its row, so a click anywhere opens the project */
+  .feat a::after { content: ''; position: absolute; inset: 0; }
   .feat a { color: var(--ink); font-weight: 600; text-decoration: none; margin-right: 0.6rem; }
-  .feat a:hover { color: var(--accent); }
+  .feat li:hover a { color: var(--accent); }
   .feat p { color: var(--muted); font-size: 0.9375rem; }
   @media (min-width: 64rem) {
     .feat li { display: flex; align-items: baseline; }

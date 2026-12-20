@@ -18,13 +18,7 @@ const projects = defineCollection({
       githubUrl: z.url().optional(),
       liveUrl: z.url().optional(),
       featured: z.boolean().default(false),
-      coverImage: z.string().optional(),
-      coverAlt: z.string().optional(),
       draft: z.boolean().default(false),
-    })
-    .refine((d) => !d.coverImage || !!d.coverAlt, {
-      message: 'coverAlt is required when coverImage is set',
-      path: ['coverAlt'],
     }),
 });
 

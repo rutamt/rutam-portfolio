@@ -51,10 +51,9 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
-   | `coverImage` + `coverAlt` | no | `/projects/<slug>/cover.png`; `coverAlt` is required whenever `coverImage` is set |
    | `draft` | no | `true` hides it from the production build |
 3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines with a source link.
-4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`.
+4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`. Start the body with `## Problem`, never an image, and put each image or video in `<Figure src="…" alt="…">Caption.</Figure>` (add `rtlmake` to a diagram drawn in RTLMake).
 5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
 
 To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` folder. To hide one temporarily, set `draft: true`.
@@ -78,7 +77,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Status labels and colors | `src/lib/projects.ts` (`statusLabel`) + `.dot`/`.status` rules in `src/styles/global.css` |
 | Page frame (tree + pane) | `src/layouts/WorkspaceLayout.astro` |
 | `<head>`, meta tags, skip link, footer | `src/layouts/BaseLayout.astro`, `src/components/Footer.astro` |
-| Home page | `src/pages/index.astro`; preview pane: `src/components/ProjectPreview.astro` + `src/scripts/preview.ts` |
+| Home page | `src/pages/index.astro` |
 | Projects list + tag filter | `src/pages/projects/index.astro`, `src/components/ProjectRow.astro`, `src/components/TagFilter.astro`, `src/scripts/project-filter.ts` |
 | Case-study page layout | `src/pages/projects/[slug].astro` |
 | About page / 404 page | `src/pages/about.astro` / `src/pages/404.astro` |

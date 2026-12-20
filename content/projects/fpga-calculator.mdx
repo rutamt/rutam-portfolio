@@ -18,6 +18,17 @@ The task is to run arithmetic logic on a board rather than only in a simulator: 
 
 Slide switches set the operands and buttons pick the action. The result is converted to BCD and shown on the Basys 3 seven-segment display. The four digits share their segment lines, so the design multiplexes them.
 
+The truth table for the buttons, sampled on each clock edge. `X` means either value: when several buttons are held, the one furthest left in the table wins.
+
+| `btnC` | `btnU` | `btnD` | `btnL` | `btnR` | Result |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 1 | X | X | X | X | Clear to 0 |
+| 0 | 1 | X | X | X | `A + B` |
+| 0 | 0 | 1 | X | X | `A - B` |
+| 0 | 0 | 0 | 1 | X | `A * B` |
+| 0 | 0 | 0 | 0 | 1 | `A / B` (quotient) |
+| 0 | 0 | 0 | 0 | 0 | Unchanged |
+
 ## Solution
 
 A counter steps through the digits quickly enough that all four look lit at once:
@@ -53,7 +64,10 @@ Toolchain: Verilog, Vivado, Tcl. A Tcl script rebuilds the Vivado project, so th
 
 ## Results
 
-<video src="/projects/fpga-calculator/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animation of a calculator on a Basys 3 board, where switches set two numbers and buttons add, subtract, multiply and divide them, with each result on the four-digit display before it is cleared to 0000." />
+<Figure>
+  <video slot="media" src="/projects/fpga-calculator/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animation of a calculator on a Basys 3 board, where switches set two numbers and buttons add, subtract, multiply and divide them, with each result on the four-digit display before it is cleared to 0000." />
+  Animation of the calculator on a Basys 3.
+</Figure>
 
 - Runs on a Basys 3 board.
 - Shows four digits with no visible flicker.

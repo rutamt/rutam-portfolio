@@ -27,7 +27,7 @@ Visual reference: `design/reference/workspace.html` + `design/reference/base.css
 | Content | Content collection `projects` via `glob()` over repo-root `content/projects/*.mdx`, Zod-validated |
 | Styling | Plain CSS custom properties + component-scoped `<style>`. No Tailwind, no UI framework |
 | Fonts | Self-hosted Fontsource: `@fontsource/ibm-plex-sans` (400, 500, 600), `@fontsource/ibm-plex-sans-condensed` (600, 700), `@fontsource/ibm-plex-mono` (400, 500) |
-| Client JS | Vanilla, progressive enhancement only: theme toggle, home preview pane, projects tag filter, mobile tree disclosure needs none (`<details>`) |
+| Client JS | Vanilla, progressive enhancement only: theme toggle, projects tag filter, mobile tree disclosure needs none (`<details>`) |
 | Extras | `@astrojs/mdx`, `@astrojs/sitemap` |
 | Tests | Vitest (pure logic), Playwright + `@axe-core/playwright` (pages, a11y), `astro check` |
 | Hosting | Cloudflare Pages — build `npm run build`, output `dist`, Node 22 |
@@ -35,7 +35,7 @@ Visual reference: `design/reference/workspace.html` + `design/reference/base.css
 ## 3. Design: "Workspace"
 
 ### 3.1 Concept
-The site is an editor workspace. A row of **file tabs** is the header. Below it, a framed **workspace**: a left **file tree** listing every project as a file (with a colored status dot showing how far it is proven), and a right **pane** that shows the current page. Home's pane is `readme.md` (who you are + featured projects); clicking a featured file on home opens a **preview** of that project in the pane without leaving the page. Every page keeps the tree, so every project is always one click away.
+The site is an editor workspace. A row of **file tabs** is the header. Below it, a framed **workspace**: a left **file tree** listing every project as a file (with a colored status dot showing how far it is proven), and a right **pane** that shows the current page. Home's pane is `readme.md` (who you are + featured projects); clicking a project opens its case study. Every page keeps the tree, so every project is always one click away.
 
 **The one bold element:** the workspace itself (tree + pane). Everything inside the pane is quiet, readable sans-serif.
 
@@ -63,7 +63,7 @@ Status → color: `live`=`--enable`, `hardware`=`--ok`, `simulation`=`--accent`,
 
 ### 3.3 Type
 - **IBM Plex Sans** — body and UI. Body `1.0625rem/1.6`. Prose measure ≤ 40rem.
-- **IBM Plex Sans Condensed** — `h1`, `h2`. Weights 700 (h1), 600 (h2). h1 `clamp(2.75rem, 6vw, 4.5rem)`, line-height .95, letter-spacing −.015em. h2 `1.5rem` (in pane sections) or `clamp(2rem, 4vw, 2.75rem)` (preview/case-study titles).
+- **IBM Plex Sans Condensed** — `h1`, `h2`. Weights 700 (h1), 600 (h2). h1 `clamp(2.75rem, 6vw, 4.5rem)`, line-height .95, letter-spacing −.015em. h2 `1.5rem` (in pane sections) or `clamp(2rem, 4vw, 2.75rem)` (case-study titles).
 - **IBM Plex Mono** — only for: tabs, file tree, crumbs, dates, keywords, status labels, code. Size `.8125rem` (tree/tabs `.875rem`). Lowercase/sentence case, never all-caps.
 
 ### 3.4 Layout
@@ -93,14 +93,14 @@ footer
 
 ### 3.5 Components (visual contract)
 - **Tabs:** mono `.875rem`, padding `1rem 1.25rem`, separated by 1px `--line`. Active tab: `--surface` background + `inset 0 2px 0 var(--accent)` top bar, `aria-current="page"`. Active rules: `/` → `top.sv`; `/projects` and `/projects/*` → `projects/`; `/about` → `about.md`; `/resume` → `resume.pdf`. No resume link downloads; all open `/resume`. Theme toggle is the right-most tab, text = target theme (`light`/`dark`).
-- **File tree:** group headings `projects/` and `more` (mono `.75rem`, `--muted`). Items: 7px status dot + file name, padding `.3rem 1rem .3rem 1.75rem`. Hover → `--surface-hover`. Current file (`aria-current="page"` or the open preview) → `--accent-soft` + `inset 2px 0 0 var(--accent)`. Projects without status show a `--line` dot. Legend at the bottom lists the status colors that appear.
+- **File tree:** group headings `projects/` and `more` (mono `.75rem`, `--muted`). Items: 7px status dot + file name, padding `.3rem 1rem .3rem 1.75rem`. Hover → `--surface-hover`. Current file (`aria-current="page"`) → `--accent-soft` + `inset 2px 0 0 var(--accent)`. Projects without status show a `--line` dot. Legend at the bottom lists the status colors that appear.
 - **Status chip:** dot + mono `.75rem` label in the status color.
 - **Project row** (projects index): title (600) + status chip, `highlight` in `--ink` weight 600 followed by the summary in `--muted`, keyword list (mono), right column with date and repo/live links. Hover → `--surface` + 2px accent inset bar. Exactly as `.proj` in `base.css`.
 - **Primary button:** `--accent` bg, `--on-accent` text, weight 600, padding `.55rem 1rem`, radius 4px.
 
 ### 3.6 Motion
 - One page-load moment on home only: tree items fade in with a 30ms stagger (opacity 0→1, 150ms each), pane content fades in after (200ms). Nothing else animates on load.
-- Interaction: hover/focus transitions 150ms; preview swap = 150ms opacity fade.
+- Interaction: hover/focus transitions 150ms.
 - `prefers-reduced-motion: reduce` disables all animation and transition.
 
 ### 3.7 Anti-defaults
@@ -108,9 +108,9 @@ No gradients, no card grids, no shadows, no ALL-CAPS, no `→` on links, no midd
 
 ## 4. Pages (all inside the workspace; the tree is on every page)
 
-1. **`/`** — pane = `readme.md`: h1 name, role line, bio, contact links (GitHub, LinkedIn, email address shown in full), then the featured list (title, status chip, `highlight`). Below the workspace: Experience and Skills. **Preview enhancement:** with JS, clicking a featured file in the tree or the featured list swaps the pane to a preview (`crumb projects / <file>`, h2 title, status, date, summary, keywords, "Read the case study" button, repo/live links), moves focus to the preview heading, and sets `location.hash` to the slug; the crumb `readme.md` returns. Loading `/#<slug>` opens that preview. Without JS, the links go to `/projects/<slug>`.
+1. **`/`** — pane = `readme.md`: h1 name, role line, bio, contact links (GitHub, LinkedIn, email address shown in full), then the featured list (title, status chip, `highlight`). Below the workspace: Experience and Skills. The workspace fills the first screen; every project link opens `/projects/<slug>`.
 2. **`/projects`** — pane: crumb `projects/`, h1 `Projects`, one-line intro, tag filter (buttons with counts, `?tag=` URL state, live region "N projects"), all project rows newest first. Without JS: all rows, filter hidden.
-3. **`/projects/[slug]`** — pane: crumb `projects / <file>`, h1 title, meta line (status chip, date, role), links (Repository / Live site, only if present), keywords, optional cover image, then MDX body with `## Problem`, `## Architecture`, `## Solution`, `## Results`. Tree marks this file current. Footer of pane: link `All projects`.
+3. **`/projects/[slug]`** — pane: crumb `projects / <file>`, h1 title, meta line (status chip, date, role), links (Repository / Live site, only if present), keywords, then MDX body (images and videos captioned, never before Problem) with `## Problem`, `## Architecture`, `## Solution`, `## Results`. Tree marks this file current. Footer of pane: link `All projects`.
 4. **`/about`** — pane: crumb `about.md`, h1 `About`, ≤3 short paragraphs, education (school + degree only), contact links, primary button `View resume`.
 6. **`/resume`** — pane: crumb `resume.pdf`, h1 `Resume`, `Download PDF` and `Open in a new tab`, then the PDF in place: the browser's viewer on desktop, PDF.js elsewhere (added 2026-12-19 at Rutam's request).
 5. **`/404`** — pane: crumb `404`, h1 `File not found`, one sentence, links to `top.sv` (/) and `projects/`.
@@ -130,8 +130,6 @@ fileName: string         # optional; tree file name; default "<slug with - repla
 githubUrl: url           # optional
 liveUrl: url             # optional
 featured: boolean        # default false; featured = shown on home, listed first in tree
-coverImage: string       # optional; e.g. /projects/<slug>/cover.png
-coverAlt: string         # required when coverImage is set
 draft: boolean           # default false; drafts excluded from production builds
 ```
 Default status labels: `live` → "live", `hardware` → "runs on hardware", `simulation` → "verified in sim", `wip` → "in progress".
@@ -199,3 +197,4 @@ Purdue computer-engineering student focused on digital design, RTL, and FPGA sys
 - 2026-12-19: Rutam's direction, overriding §3–§4 where they differ: a traditional header (RT monogram, Home, Projects, About, Resume) replaces the file tabs; the file tree keeps file names, without status dots, `more` group or legend; status words are neutral with a colored dot; container 92rem, prose measure 44rem.
 - 2026-12-19: Stack approved. RISC-V is 5-stage pipelined. UART has configurable parity. Resume: general version to be supplied (`docs/source/resume-general.pdf`). No availability line. RTLMake closed source. GPA and graduation year removed from the site. Design D3 "Workspace" chosen over notebook/datasheet/schematic/waveform/figures explorations; header tabs and RTLMake palette from Rutam's direction.
 - Deferred: Simon-game VIP work and anti-spark PCB as project pages (see `docs/ROADMAP.md`).
+- 2026-12-20: Home preview pane removed: project links open the case study. The workspace fills the first screen. Cover images moved into the body under captions; RTLMake diagrams are credited.

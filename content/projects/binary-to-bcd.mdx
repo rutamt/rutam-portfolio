@@ -7,8 +7,6 @@ tags: [Verilog, Combinational]
 role: Solo
 status: simulation
 githubUrl: https://github.com/rutamt/binary-to-bcd
-coverImage: /projects/binary-to-bcd/cover.png
-coverAlt: 'Table of double dabble converting 255 over eight shifts, marking each add-3 step and ending in the digits 2, 5 and 5.'
 ---
 
 ## Problem
@@ -22,6 +20,8 @@ The module takes an unsigned 8-bit number and produces three BCD digits: hundred
 ## Solution
 
 The conversion walks the input from the most significant bit down. For each input bit, any digit that is 5 or more gets 3 added, and then everything shifts left by one:
+
+<Figure src="/projects/binary-to-bcd/cover.png" alt="Table of double dabble converting 255 over eight shifts, marking each add-3 step and ending in the digits 2, 5 and 5.">Double dabble converting 255, one shift per row. </Figure>
 
 ```verilog
         // Loop through all 8 bits of the input
@@ -56,4 +56,4 @@ Toolchain: Verilog.
 - Simulated with 1, 3, 10 and 255 as inputs.
 - I reuse it to drive seven-segment output in other projects.
 
-![Testbench waveform: inputs 1, 3, 10 and 255 with their hundreds, tens and ones digits.](/projects/binary-to-bcd/waveform.png)
+<Figure src="/projects/binary-to-bcd/waveform.png" alt="Testbench waveform: inputs 1, 3, 10 and 255 with their hundreds, tens and ones digits.">Testbench waveform. </Figure>

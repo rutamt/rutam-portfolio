@@ -59,9 +59,8 @@ test('about/readme.md sits above projects/ and is the home pane', async ({ page 
   await page.locator(`${tree} a[data-slug="rtlmake"]`).click();
   await expect(readme).not.toHaveAttribute('aria-current');
   await readme.click();
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
   await expect(readme).toHaveAttribute('aria-current', 'page');
-  expect(await page.evaluate(() => location.hash)).toBe('');
 });
 
 test('readme.md leads home from other pages', async ({ page }) => {

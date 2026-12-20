@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
 import Crumb from '../../components/Crumb.astro';
 import ContentLink from '../../components/ContentLink.astro';
+import Figure from '../../components/Figure.astro';
 import Keywords from '../../components/Keywords.astro';
 import StatusChip from '../../components/StatusChip.astro';
 import { profile } from '../../data/profile';
@@ -38,9 +39,8 @@ const { Content } = await render(entry);
     </p>
   )}
   <Keywords tags={data.tags} />
-  {data.coverImage && <img class="cover" src={data.coverImage} alt={data.coverAlt} width="1200" height="675" loading="eager" />}
   <div class="prose">
-    <Content components={{ a: ContentLink }} />
+    <Content components={{ a: ContentLink, Figure }} />
   </div>
   <p class="back"><a href="/projects">All projects</a></p>
 </WorkspaceLayout>
@@ -49,15 +49,13 @@ const { Content } = await render(entry);
   :global(.pane) h1.title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.75rem; color: var(--muted); }
   .links { display: flex; gap: 1.25rem; margin-top: 0.75rem; }
-  .cover { display: block; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 4px; }
   .back { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 
   /* text keeps a readable measure; code and tables get the whole pane */
-  .prose :global(:is(p, ul, ol, h2)) { max-width: var(--measure); }
+  .prose :global(:is(p, ul, ol, h2, table)) { max-width: var(--measure); }
   .prose :global(h2) { font-weight: 600; margin-top: 2.5rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }
-  .prose :global(video) { display: block; width: 100%; max-width: var(--measure); margin-top: 0.9rem; }
   .prose :global(li + li) { margin-top: 0.35rem; }
   .prose :global(:not(pre) > code) { background: var(--surface); font: 0.875em var(--font-mono); padding: 0.1em 0.3em; }
   .prose :global(table) { border-collapse: collapse; width: 100%; }
