@@ -21,7 +21,7 @@ A Moore FSM runs the game. Around it are a button synchronizer and debouncer, a 
 
 Five LEDs show the sequence and five buttons repeat it. The display shows the score, up to 99, and a switch swaps it for the high score.
 
-![Simon game block diagram with the game FSM in the centre, connected to button input, an LFSR, a timer and sequence memory, and driving the LEDs, score counter and seven-segment display.](/projects/simon-game/architecture.png)
+<Figure src="/projects/simon-game/architecture.png" alt="Simon game block diagram with the game FSM in the centre, connected to button input, an LFSR, a timer and sequence memory, and driving the LEDs, score counter and seven-segment display." rtlmake>Block diagram of the game. </Figure>
 
 ## Solution
 
@@ -49,15 +49,18 @@ end
 
 Source: [simon_fsm.sv](https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv)
 
-![Simon game state machine with 16 states, running from IDLE through starting a round, playing the light sequence and checking button presses, to the next round or GAME_OVER.](/projects/simon-game/fsm_diagram.png)
+<Figure src="/projects/simon-game/fsm_diagram.png" alt="Simon game state machine with 16 states, running from IDLE through starting a round, playing the light sequence and checking button presses, to the next round or GAME_OVER." rtlmake>The 16-state game FSM. </Figure>
 
 Toolchain: SystemVerilog, Icarus Verilog, GTKWave, Vivado. `make bit` builds the bitstream and stops if timing is not met.
 
 ## Results
 
-<video src="/projects/simon-game/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animation of the Simon game on a Basys 3: four rounds of lights and button presses, a wrong press that lights all five LEDs, then the high score." />
+<Figure>
+  <video slot="media" src="/projects/simon-game/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animation of the Simon game on a Basys 3: four rounds of lights and button presses, a wrong press that lights all five LEDs, then the high score." />
+  Animation of the game on a Basys 3.
+</Figure>
 
 - The game is playable on a Basys 3 board.
 - A top-level testbench drives only the board pins: it plays five rounds, presses a wrong button on purpose, then checks the score and high score on the display.
 
-![Waveform of round 3 of the Simon game, where three LEDs light in turn, the matching buttons are pressed in the same order, and the score rises from 2 to 3.](/projects/simon-game/waveform.png)
+<Figure src="/projects/simon-game/waveform.png" alt="Waveform of round 3 of the Simon game, where three LEDs light in turn, the matching buttons are pressed in the same order, and the score rises from 2 to 3.">Testbench waveform of round 3. </Figure>

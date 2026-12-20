@@ -8,10 +8,9 @@ interface Props {
   title: string;
   description: string;
   currentSlug?: string;
-  previewable?: boolean;
 }
 
-const { title, description, currentSlug, previewable } = Astro.props;
+const { title, description, currentSlug } = Astro.props;
 const projects = await getProjects();
 // the one page-load moment, home only
 const intro = activeTab(Astro.url.pathname) === 'top';
@@ -19,7 +18,7 @@ const intro = activeTab(Astro.url.pathname) === 'top';
 
 <BaseLayout title={title} description={description}>
   <div class:list={['ws', { intro }]}>
-    <FileTree projects={projects} currentSlug={currentSlug} previewable={previewable} />
+    <FileTree projects={projects} currentSlug={currentSlug} />
     <div class="pane" id="main" tabindex="-1">
       <slot />
     </div>
@@ -35,7 +34,9 @@ const intro = activeTab(Astro.url.pathname) === 'top';
     border: 1px solid var(--line);
     border-radius: 6px;
     overflow: clip;
-    min-height: 38rem;
+    /* the window fills the first screen under the 4rem header */
+    min-height: max(38rem, calc(100svh - 4rem - 1px - 3rem));
+    margin-bottom: 1.5rem;
   }
 
   .pane {
@@ -56,7 +57,7 @@ const intro = activeTab(Astro.url.pathname) === 'top';
     .ws {
       grid-template-columns: minmax(0, 1fr);
       align-content: start;
-      min-height: 0;
+      min-height: calc(100svh - 4rem - 1px - 3rem);
     }
   }
 

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paths = ['/', '/resume', '/#riscv-pipelined-core', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/about', '/does-not-exist'];
+const paths = ['/', '/resume', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/projects/alu-8bit', '/projects/fpga-calculator', '/about', '/does-not-exist'];
 const allSlugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
 
 for (const theme of ['dark', 'light'] as const) {
@@ -26,8 +26,7 @@ for (const path of paths) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await expect(page.locator('h1')).toHaveCount(1);
-    // on a home preview the h1 sits in the hidden readme and the preview leads with an h2
-    await expect(page.locator('h1:visible')).toHaveCount(path.includes('#') ? 0 : 1);
+    await expect(page.locator('h1:visible')).toHaveCount(1);
   });
 }
 

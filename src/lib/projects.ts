@@ -14,8 +14,6 @@ export interface ProjectData {
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
-  coverImage?: string;
-  coverAlt?: string;
   draft: boolean;
 }
 

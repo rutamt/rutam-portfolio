@@ -1,0 +1,39 @@
+---
+// An image or video in a case study, with its caption. Pass `src` for an image,
+// or nest a <video>. `rtlmake` credits a diagram drawn in RTLMake.
+interface Props {
+  src?: string;
+  alt?: string;
+  rtlmake?: boolean;
+}
+
+const { src, alt, rtlmake } = Astro.props;
+---
+
+<figure>
+  {src ? <img src={src} alt={alt} loading="lazy" /> : <slot name="media" />}
+  <figcaption>
+    <slot />
+    {rtlmake && <Fragment>Made in <a href="https://rtlmake.com" target="_blank" rel="noopener">RTLMake</a>.</Fragment>}
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    max-width: var(--measure);
+    margin-top: 1.5rem;
+  }
+
+  figure :global(:is(img, video)) {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  figcaption {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+</style>

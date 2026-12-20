@@ -7,8 +7,6 @@ tags: [Verilog, Datapath]
 role: Solo
 status: simulation
 githubUrl: https://github.com/rutamt/ALU8Bit
-coverImage: /projects/alu-8bit/cover.png
-coverAlt: 'Simulation results for all 16 ALU operations with A = 15 and B = 5, showing each select code and result.'
 ---
 
 ## Problem
@@ -19,7 +17,28 @@ An ALU is the part of a processor that does the math and logic. It has to offer 
 
 The design is purely combinational. Two 8-bit operands and an operation select go in, and an 8-bit result comes out. The 16 operations cover clear and preset, add, subtract, multiply (low 8 bits), increment, decrement, shifts and bitwise logic.
 
-![Block diagram: arithmetic, shift, logic and constant results feed a case statement selected by sel.](/projects/alu-8bit/block-diagram.png)
+<Figure src="/projects/alu-8bit/block-diagram.png" alt="Block diagram: arithmetic, shift, logic and constant results feed a case statement selected by sel." rtlmake>Block diagram of the datapath. </Figure>
+
+The truth table for the select code:
+
+| `sel` | Operation | `result` |
+|---|---|---|
+| `0000` | Clear | `0` |
+| `0001` | Add | `A + B` |
+| `0010` | Subtract | `A - B` |
+| `0011` | Multiply (low 8 bits) | `A * B` |
+| `0100` | Increment | `A + 1` |
+| `0101` | Decrement | `A - 1` |
+| `0110` | Shift left | `A << 1` |
+| `0111` | Shift right | `A >> 1` |
+| `1000` | OR | `A \| B` |
+| `1001` | AND | `A & B` |
+| `1010` | NOT | `~A` |
+| `1011` | XOR | `A ^ B` |
+| `1100` | NOR | `~(A \| B)` |
+| `1101` | NAND | `~(A & B)` |
+| `1110` | XNOR | `~(A ^ B)` |
+| `1111` | Preset | `8'hFF` |
 
 ## Solution
 
@@ -56,3 +75,5 @@ Toolchain: Verilog, Icarus Verilog on EDA Playground.
 ## Results
 
 - The testbench applies one case to each of the 16 operations, plus an unknown select code, and prints the outputs.
+
+<Figure src="/projects/alu-8bit/cover.png" alt="Simulation results for all 16 ALU operations with A = 15 and B = 5, showing each select code and result.">Simulation results for all 16 operations. </Figure>
