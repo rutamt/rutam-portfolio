@@ -44,3 +44,29 @@ test('code colors follow the theme', async ({ page }) => {
   };
   expect(await color('light')).not.toBe(await color('dark'));
 });
+
+test('case study opens with its outcome: lede and run summary', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  const pane = page.locator('.pane');
+  await expect(pane.locator('.lede')).toHaveText(/^Synthesizable RV32I subset core/);
+  await expect(pane.locator('.facts caption')).toHaveText('run summary');
+  await expect(pane.locator('.facts th')).toHaveText(['result', 'verification', 'toolchain']);
+});
+
+test('the outline links each section, and next leads on in tree order', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 900 });
+  await page.goto('/projects/riscv-pipelined-core');
+  const outline = page.getByRole('navigation', { name: 'Outline' });
+  await expect(outline.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
+  await expect(outline.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '#results');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/uart-controller');
+  await page.goto('/projects/binary-to-bcd');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
+});
+
+test('section headings are numbered without changing their names', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(page.getByRole('heading', { level: 2, name: 'Problem', exact: true })).toBeVisible();
+  const marker = await page.locator('.prose h2').first().evaluate((h) => getComputedStyle(h, '::before').content);
+  expect(marker).not.toBe('none');
+});
