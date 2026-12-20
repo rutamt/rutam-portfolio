@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { codeFrame } from './src/lib/code-frame.ts';
 
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://rutam.app',
@@ -20,6 +21,7 @@ export default defineConfig({
             node.properties.style = String(node.properties.style).replace('--shiki-dark:#768390', '--shiki-dark:#a0a9bc');
           },
         },
+        codeFrame,
       ],
     },
   },

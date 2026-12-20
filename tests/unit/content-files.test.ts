@@ -48,3 +48,9 @@ test.each(projects)('$slug has a short run summary', ({ data }) => {
     expect(row.value.length).toBeLessThanOrEqual(90);
   }
 });
+
+test.each(projects)('$slug code blocks name their file and source', ({ body }) => {
+  const fences = body.match(/^```\S+.*$/gm) ?? [];
+  for (const fence of fences) expect(fence).toMatch(/^```\w+ title="[^"]+" source="https:\/\/[^"]+"$/);
+  expect(body).not.toMatch(/^Source: \[/m);
+});

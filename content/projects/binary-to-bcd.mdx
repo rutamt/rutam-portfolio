@@ -26,7 +26,7 @@ The conversion walks the input from the most significant bit down. For each inpu
 
 <Figure src="/projects/binary-to-bcd/cover.png" alt="Table of double dabble converting 255 over eight shifts, marking each add-3 step and ending in the digits 2, 5 and 5.">Double dabble converting 255, one shift per row. </Figure>
 
-```verilog
+```verilog title="bin_to_bcd.v" source="https://github.com/rutamt/binary-to-bcd/blob/main/bin_to_bcd.v"
         // Loop through all 8 bits of the input
         for (i = 7; i >= 0; i = i - 1) begin
             
@@ -47,8 +47,6 @@ The conversion walks the input from the most significant bit down. For each inpu
             bcd = {bcd[10:0], binary[i]};
         end
 ```
-
-Source: [bin_to_bcd.v](https://github.com/rutamt/binary-to-bcd/blob/main/bin_to_bcd.v)
 
 The loop has a fixed bound, so it unrolls into plain combinational logic.
 

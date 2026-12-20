@@ -53,7 +53,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
    | `draft` | no | `true` hides it from the production build |
-3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines with a source link.
+3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines. Open the fence as ```` ```verilog title="file.v" source="https://github.com/…" ````, which adds the file name and Source link above the code.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`. Start the body with `## Problem`, never an image, and put each image or video in `<Figure src="…" alt="…">Caption.</Figure>` (add `rtlmake` to a diagram drawn in RTLMake).
 5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
 
@@ -88,7 +88,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Security/cache headers | `public/_headers` |
 | Favicon | `public/favicon.svg` |
 | robots.txt | `src/pages/robots.txt.ts` (generated, so the sitemap line follows `SITE_URL`) |
-| Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild |
+| Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild; filename header and line numbers: `src/lib/code-frame.ts` + `global.css` |
 
 After any edit, run `npm test`. If you change behavior, update or add a test in `tests/unit/` (pure logic) or `tests/e2e/` (pages).
 

@@ -36,7 +36,7 @@ The truth table for the buttons, sampled on each clock edge. `X` means either va
 
 A counter steps through the digits quickly enough that all four look lit at once:
 
-```verilog
+```verilog title="calc_top.v" source="https://github.com/rutamt/fpga_calculator/blob/main/calculator.srcs/sources_1/new/calc_top.v"
     // Multiplexer to select which BCD digit to display
     always @(*) begin
         case(active_digit)
@@ -60,8 +60,6 @@ A counter steps through the digits quickly enough that all four look lit at once
     end
     assign an = an_temp;
 ```
-
-Source: [calc_top.v](https://github.com/rutamt/fpga_calculator/blob/main/calculator.srcs/sources_1/new/calc_top.v)
 
 Toolchain: Verilog, Vivado, Tcl. A Tcl script rebuilds the Vivado project, so the build is reproducible.
 
