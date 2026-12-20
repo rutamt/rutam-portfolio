@@ -1,0 +1,30 @@
+---
+import type { Fact } from '../lib/projects';
+
+interface Props {
+  caption: string;
+  facts: Fact[];
+}
+
+const { caption, facts } = Astro.props;
+---
+
+<table class="facts">
+  <caption class="mono">{caption}</caption>
+  <tbody>
+    {facts.map((f) => (
+      <tr>
+        <th scope="row" class="mono">{f.label}</th>
+        <td>{f.value}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .facts { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+  caption { text-align: left; font-size: 0.75rem; font-weight: 500; color: var(--muted); padding-bottom: 0.4rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+  tr:last-child :is(th, td) { border-bottom: 1px solid var(--line); }
+  th { font-size: 0.78rem; font-weight: 400; color: var(--muted); width: 7.5rem; padding-right: 1rem; white-space: nowrap; }
+</style>

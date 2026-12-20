@@ -3,10 +3,11 @@ import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
 import Crumb from '../components/Crumb.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import SkillsList from '../components/SkillsList.astro';
-import StatusChip from '../components/StatusChip.astro';
+import FactTable from '../components/FactTable.astro';
+import DesignRuns from '../components/DesignRuns.astro';
 import { profile } from '../data/profile';
 import { getProjects } from '../lib/content';
-import { featured, statusLabel } from '../lib/projects';
+import { featured } from '../lib/projects';
 
 const all = await getProjects();
 const projects = featured(all);
@@ -34,23 +35,21 @@ const jsonLd = [
 <WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} tab="readme.md · project summary" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
   <div id="readme">
     <Crumb path="about / readme.md" />
-    <h1 tabindex="-1">{profile.name}</h1>
-    <p class="role">{profile.role}</p>
-    <p class="bio">{profile.bio}</p>
-    <p class="contact">
-      <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <a href={`mailto:${profile.links.email}`} target="_blank" rel="noopener">{profile.links.email}</a>
-    </p>
-    <ul class="feat" aria-label="Featured projects">
-      {projects.map(({ id, data }) => (
-        <li>
-          <a href={`/projects/${id}`}>{data.title}</a>
-          <StatusChip status={data.status} label={statusLabel(data)} />
-          <p>{data.highlight}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="hero">
+      <div>
+        <h1 tabindex="-1">{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+        <p class="bio">{profile.bio}</p>
+        <p class="cta"><a class="btn" href="/projects">See all projects</a></p>
+        <p class="contact">
+          <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={`mailto:${profile.links.email}`} target="_blank" rel="noopener">{profile.links.email}</a>
+        </p>
+      </div>
+      <FactTable caption="project summary" facts={profile.facts} />
+    </div>
+    <DesignRuns projects={projects} total={all.length} />
   </div>
 
   <div class="two" slot="after">
@@ -70,17 +69,10 @@ const jsonLd = [
   .bio { color: var(--muted); margin-top: 0.75rem; max-width: 34rem; }
   .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
   .contact a { overflow-wrap: anywhere; }
-  .feat { list-style: none; padding: 0; margin: 2.25rem -0.75rem 0; border-top: 1px solid var(--line); }
-  .feat li { position: relative; padding: 0.8rem 0.75rem; border-bottom: 1px solid var(--line); transition: background-color 0.15s, box-shadow 0.15s; }
-  .feat li:hover { background: var(--surface); box-shadow: inset 2px 0 0 var(--accent); }
-  /* the title link covers its row, so a click anywhere opens the project */
-  .feat a::after { content: ''; position: absolute; inset: 0; }
-  .feat a { color: var(--ink); font-weight: 600; text-decoration: none; margin-right: 0.6rem; }
-  .feat li:hover a { color: var(--accent); }
-  .feat p { color: var(--muted); font-size: 0.9375rem; }
-  @media (min-width: 64rem) {
-    .feat li { display: flex; align-items: baseline; }
-    .feat p { margin-left: auto; padding-left: 1rem; text-align: right; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; align-items: end; }
+  .cta { margin-top: 1.25rem; }
+  @media (max-width: 64rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   }
 
   .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
