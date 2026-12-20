@@ -18,33 +18,42 @@ In priority order. Files go in `public/projects/<slug>/`.
   `iverilog -g2012 -I ../rtl -o rv ../testbenches/riscv_pipelined_top_tb.v && vvp rv && gtkwave pipelined_sim.vcd`
 - [ ] `utilization.png` and `timing.png`, the Vivado summaries.
 
-### 2. RTLMake (`rtlmake`)
+### 2. Simon game (`simon-game`)
+
+The block diagram and state diagram from the team repo are already on the page.
+
+- [ ] `demo.mp4`, 15-20 s board video: flip `sw[0]` up, clear 4 or 5 rounds, miss on purpose so all five LEDs light, then flip `sw[1]` to show the high score. Film from straight above with the LEDs, buttons and display in frame.
+- [ ] `cover.png`, a close photo of the board mid-game with one LED lit and a score showing.
+- [ ] `waveform.png`, one full round: LEDs playing back, the button presses, then the score going up. In the team repo: `make sim_top && make waves MOD=top_golden`.
+- [ ] Optional: `timing.png` and `utilization.png` from the reports `make bit` writes to `build/vivado/`.
+
+### 3. RTLMake (`rtlmake`)
 
 - [ ] `cover.png`, a real design with routed wires.
 - [ ] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
 - [ ] `loop-detection.png`, the combinational loop warning.
 - [ ] `export.png`, a schematic next to its exported SystemVerilog.
 
-### 3. FPGA calculator (`fpga-calculator`)
+### 4. FPGA calculator (`fpga-calculator`)
 
 - [ ] `demo.mp4`: set both operands on the switches and press each operation button. Film in landscape from straight above.
 - [ ] `cover.png`, a photo of the board showing a result.
 - [ ] `block-diagram.png`: switches → arithmetic and divider → BCD → display multiplexer, drawn in RTLMake.
 - [ ] `schematic.png`: open `calculator.xpr` in Vivado, then Open Elaborated Design.
 
-### 4. UART (`uart-controller`)
+### 5. UART (`uart-controller`)
 
 - [ ] `cover.png`, a waveform with the start bit, 8 data bits, stop bit and `rx_done_tick`:
   `iverilog -g2012 -o uart *.v && vvp uart && gtkwave dump.vcd`
 - [ ] `block-diagram.png`: baud generator, transmitter, receiver.
 
-### 5. ALU (`alu-8bit`)
+### 6. ALU (`alu-8bit`)
 
 - [ ] `cover.png`, a waveform stepping through the operations:
   `iverilog -g2012 -o alu ALU.v ALU_tb.v && vvp alu && gtkwave dump.vcd`
 - [ ] `block-diagram.png`, drawn in RTLMake.
 
-### 6. Binary-to-BCD (`binary-to-bcd`)
+### 7. Binary-to-BCD (`binary-to-bcd`)
 
 - [ ] `cover.png`, a diagram of 255 going through double dabble, shift by shift.
 - [ ] `waveform.png`. First add this to the testbench, then run it like the others:

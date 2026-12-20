@@ -10,9 +10,9 @@ const projects = files.map((file) => {
   return { slug: file.replace('.mdx', ''), data: parse(frontmatter), body, source };
 });
 
-test('has exactly the six projects', () => {
+test('has exactly the seven projects', () => {
   expect(projects.map((p) => p.slug).sort()).toEqual([
-    'alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller',
+    'alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller',
   ]);
 });
 

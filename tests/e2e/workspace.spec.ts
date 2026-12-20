@@ -6,9 +6,9 @@ test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   // three share a date: ties go by title, A to Z
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
+    'rtlmake.tsx', 'riscv_core.sv', 'uart.sv', 'simon_game.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
   ]);
-  await expect(page.locator(`${tree} a`)).toHaveCount(8);
+  await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
 
 test('pages are labelled with their file path', async ({ page }) => {
@@ -129,7 +129,7 @@ test('about/ holds the resume, which opens the viewer', async ({ page }) => {
 });
 
 test('links that leave the site open a new tab; links within it do not', async ({ page }) => {
-  const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller'];
+  const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
   for (const path of ['/', '/projects', '/about', '/resume', ...slugs.map((s) => `/projects/${s}`)]) {
     await page.goto(path);
     const wrong = await page.locator('a[href]').evaluateAll((links) =>

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const paths = ['/', '/resume', '/#riscv-pipelined-core', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/about', '/does-not-exist'];
-const allSlugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'uart-controller'];
+const allSlugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
 
 for (const theme of ['dark', 'light'] as const) {
   // every case study too: their code blocks have their own colors

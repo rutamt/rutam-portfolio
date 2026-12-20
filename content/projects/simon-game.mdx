@@ -1,0 +1,58 @@
+---
+title: FPGA Simon Game
+date: 2026-08-01
+summary: Simon memory game playable on a Basys 3, built by a team of four. I wrote the game FSM and top-level integration in SystemVerilog and did board bring-up.
+highlight: 16-state FSM, runs on a Basys 3
+tags: [SystemVerilog, FPGA, Vivado]
+role: Team of 4, control FSM and integration
+status: hardware
+statusLabel: runs on FPGA
+githubUrl: https://github.com/Angelicpancake/socket-simongame
+---
+
+## Problem
+
+Simon shows a sequence that grows, and the player has to repeat it from memory. In hardware, that means generating and storing the sequence, turning noisy button presses into single clean pulses, and keeping playback, input checking and the score in step.
+
+## Architecture
+
+A Moore FSM runs the game. Around it are a button synchronizer and debouncer, a free-running 16-bit LFSR, a 128-entry sequence memory, a one-shot timer, a score counter and the seven-segment display logic.
+
+Five LEDs show the sequence and five buttons repeat it. The display shows the score, up to 99, and a switch swaps it for the high score.
+
+![Block diagram of the Simon top level: the game FSM connected to button input, LFSR, timer, sequence memory, score counter and display](/projects/simon-game/architecture.png)
+
+## Solution
+
+This was a four-person team project at SoC Extension Technologies, part of Purdue's Vertically Integrated Projects. My part:
+
+- The game FSM and its state diagram
+- The top level, including the display digit multiplexer, and the score counter
+- Self-checking testbenches for the FSM, the score counter and the whole design
+- The Vivado build scripts, pin constraints and board bring-up
+
+Teammates wrote the button input, timer, LFSR, sequence memory and display decoder modules.
+
+The FSM accepts a press only while it is waiting for one. A wrong button, two buttons at once or a timeout ends the game:
+
+```systemverilog
+IN_WAIT: begin
+    if (press != '0) begin
+        if (press == expected) next = IN_OK;
+        else                   next = GAME_OVER;  // wrong / several buttons
+    end else if (tmr_expire) begin
+        next = GAME_OVER;                         // too slow
+    end
+end
+```
+
+Source: [simon_fsm.sv](https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv)
+
+![State diagram of the game FSM: start a round, play the sequence, check each press, then score or end the game](/projects/simon-game/fsm_diagram.png)
+
+Toolchain: SystemVerilog, Icarus Verilog, GTKWave, Vivado. `make bit` builds the bitstream and stops if timing is not met.
+
+## Results
+
+- The game is playable on a Basys 3 board.
+- A top-level testbench drives only the board pins: it plays five rounds, presses a wrong button on purpose, then checks the score and high score on the display.
