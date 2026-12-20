@@ -1,23 +1,25 @@
 ---
 title: 8-Bit ALU
 date: 2026-01-01
-summary: Combinational 8-bit ALU with arithmetic, logic and shift operations and status flags, checked against a reference model.
-highlight: Exhaustively verified
+summary: Combinational 8-bit ALU with arithmetic, logic and shift operations, simulated with a test case for each operation.
+highlight: 16 operations
 tags: [Verilog, Datapath]
 role: Solo
 status: simulation
 githubUrl: https://github.com/rutamt/ALU8Bit
+coverImage: /projects/alu-8bit/cover.png
+coverAlt: 'Simulation results for all 16 ALU operations with A = 15 and B = 5, showing each select code and result.'
 ---
-
-{/* TODO(rutam): the public repo's ALU has no zero/carry/overflow/negative flags and ALU_tb.v only prints one case per operation (no reference model). Push the newer version, or cut those claims here, in summary and in highlight */}
 
 ## Problem
 
-An ALU is small, but its corner cases are easy to get wrong: carries, signed overflow, and what each flag should say after every operation. Spot checks miss these, which is why the outputs are compared against a second description of the same behavior.
+An ALU is the part of a processor that does the math and logic. It has to offer many operations behind one set of inputs and one output, chosen by a select code.
 
 ## Architecture
 
-The design is purely combinational. Two 8-bit operands and an operation select go in, and a result comes out, along with zero, carry, overflow and negative flags. Operations include add, subtract, AND, OR, XOR, NOT and shifts.
+The design is purely combinational. Two 8-bit operands and an operation select go in, and an 8-bit result comes out. The 16 operations cover clear and preset, add, subtract, multiply (low 8 bits), increment, decrement, shifts and bitwise logic.
+
+![Block diagram: arithmetic, shift, logic and constant results feed a case statement selected by sel.](/projects/alu-8bit/block-diagram.png)
 
 ## Solution
 
@@ -49,8 +51,8 @@ The operation select is four bits wide. A single case statement picks the result
 
 Source: [ALU.v](https://github.com/rutamt/ALU8Bit/blob/main/ALU.v)
 
-Toolchain: Verilog on 8bitworkshop.
+Toolchain: Verilog, Icarus Verilog on EDA Playground.
 
 ## Results
 
-- An exhaustive and randomized testbench compares the outputs against a reference model.
+- The testbench applies one case to each of the 16 operations, plus an unknown select code, and prints the outputs.

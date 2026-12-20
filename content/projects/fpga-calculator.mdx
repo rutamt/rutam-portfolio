@@ -10,15 +10,13 @@ statusLabel: runs on FPGA
 githubUrl: https://github.com/rutamt/fpga_calculator
 ---
 
-{/* TODO(rutam): calc_top.v in the public repo has no button debouncing and does its math inline rather than using the ALU module. Confirm those two claims */}
-
 ## Problem
 
 The task is to run arithmetic logic on a board rather than only in a simulator: inputs are physical switches and buttons, and the answer has to be readable on a display. A board also exposes problems a simulator hides, such as how a display looks to a person.
 
 ## Architecture
 
-Slide switches set the operands and buttons pick the action, with debouncing on the inputs. The result is converted to BCD and shown on the Basys 3 seven-segment display. The four digits share their segment lines, so the design multiplexes them.
+Slide switches set the operands and buttons pick the action. The result is converted to BCD and shown on the Basys 3 seven-segment display. The four digits share their segment lines, so the design multiplexes them.
 
 ## Solution
 
@@ -54,6 +52,8 @@ Source: [calc_top.v](https://github.com/rutamt/fpga_calculator/blob/main/calcula
 Toolchain: Verilog, Vivado, Tcl. A Tcl script rebuilds the Vivado project, so the build is reproducible.
 
 ## Results
+
+<video src="/projects/fpga-calculator/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animation of a calculator on a Basys 3 board, where switches set two numbers and buttons add, subtract, multiply and divide them, with each result on the four-digit display before it is cleared to 0000." />
 
 - Runs on a Basys 3 board.
 - Shows four digits with no visible flicker.

@@ -1,15 +1,15 @@
 ---
 title: Binary-to-BCD Converter
 date: 2026-01-01
-summary: Combinational double dabble converter from 8-bit binary to three BCD digits, verified across all 256 inputs.
-highlight: Verified on all 256 inputs
+summary: Combinational double dabble converter from 8-bit binary to three BCD digits, simulated in Verilog.
+highlight: No clock, no state
 tags: [Verilog, Combinational]
 role: Solo
 status: simulation
 githubUrl: https://github.com/rutamt/binary-to-bcd
+coverImage: /projects/binary-to-bcd/cover.png
+coverAlt: 'Table of double dabble converting 255 over eight shifts, marking each add-3 step and ending in the digits 2, 5 and 5.'
 ---
-
-{/* TODO(rutam): bin_to_bcd_tb.v in the public repo checks 4 inputs, not all 256. Push the full testbench, or change this page, summary and highlight */}
 
 ## Problem
 
@@ -53,5 +53,7 @@ Toolchain: Verilog.
 
 ## Results
 
-- Verified across all 256 possible inputs.
+- Simulated with 1, 3, 10 and 255 as inputs.
 - I reuse it to drive seven-segment output in other projects.
+
+![Testbench waveform: inputs 1, 3, 10 and 255 with their hundreds, tens and ones digits.](/projects/binary-to-bcd/waveform.png)

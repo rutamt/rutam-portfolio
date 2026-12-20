@@ -13,8 +13,8 @@ In priority order. Files go in `public/projects/<slug>/`.
 ### 1. RISC-V core (`riscv-pipelined-core`)
 
 - [ ] `demo.mp4`, 15–20 s board video. Set `sw[15]` up (manual clock) and `sw[1:0]=11` (writeback value), then press `btnU` to step. Fibonacci numbers should appear in hex.
-- [ ] `cover.png`, five-stage pipeline diagram with forwarding and stall paths, drawn in RTLMake.
-- [ ] `waveform.png`, one forward and one stall. After fixing the testbench, from a `build/` folder in that repo:
+- [x] `cover.png`, five-stage pipeline diagram with forwarding and stall paths, drawn in RTLMake.
+- [x] `waveform.png`, one forward and one stall. After fixing the testbench, from a `build/` folder in that repo:
   `iverilog -g2012 -I ../rtl -o rv ../testbenches/riscv_pipelined_top_tb.v && vvp rv && gtkwave pipelined_sim.vcd`
 - [ ] `utilization.png` and `timing.png`, the Vivado summaries.
 
@@ -24,15 +24,15 @@ The block diagram and state diagram from the team repo are already on the page.
 
 - [ ] `demo.mp4`, 15-20 s board video: flip `sw[0]` up, clear 4 or 5 rounds, miss on purpose so all five LEDs light, then flip `sw[1]` to show the high score. Film from straight above with the LEDs, buttons and display in frame.
 - [ ] `cover.png`, a close photo of the board mid-game with one LED lit and a score showing.
-- [ ] `waveform.png`, one full round: LEDs playing back, the button presses, then the score going up. In the team repo: `make sim_top && make waves MOD=top_golden`.
+- [x] `waveform.png`, one full round: LEDs playing back, the button presses, then the score going up. In the team repo: `make sim_top && make waves MOD=top_golden`.
 - [ ] Optional: `timing.png` and `utilization.png` from the reports `make bit` writes to `build/vivado/`.
 
 ### 3. RTLMake (`rtlmake`)
 
-- [ ] `cover.png`, a real design with routed wires.
-- [ ] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
-- [ ] `loop-detection.png`, the combinational loop warning.
-- [ ] `export.png`, a schematic next to its exported SystemVerilog.
+- [x] `cover.png`, a real design with routed wires.
+- [x] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
+- [x] `loop-detection.png`, the combinational loop warning.
+- [x] `export.png`, a schematic next to its exported SystemVerilog.
 
 ### 4. FPGA calculator (`fpga-calculator`)
 
@@ -43,20 +43,20 @@ The block diagram and state diagram from the team repo are already on the page.
 
 ### 5. UART (`uart-controller`)
 
-- [ ] `cover.png`, a waveform with the start bit, 8 data bits, stop bit and `rx_done_tick`:
+- [x] `cover.png`, a waveform with the start bit, 8 data bits, stop bit and `rx_done_tick`:
   `iverilog -g2012 -o uart *.v && vvp uart && gtkwave dump.vcd`
-- [ ] `block-diagram.png`: baud generator, transmitter, receiver.
+- [x] `block-diagram.png`: baud generator, transmitter, receiver.
 
 ### 6. ALU (`alu-8bit`)
 
-- [ ] `cover.png`, a waveform stepping through the operations:
+- [x] `cover.png`, a waveform stepping through the operations:
   `iverilog -g2012 -o alu ALU.v ALU_tb.v && vvp alu && gtkwave dump.vcd`
-- [ ] `block-diagram.png`, drawn in RTLMake.
+- [x] `block-diagram.png`, drawn in RTLMake.
 
 ### 7. Binary-to-BCD (`binary-to-bcd`)
 
-- [ ] `cover.png`, a diagram of 255 going through double dabble, shift by shift.
-- [ ] `waveform.png`. First add this to the testbench, then run it like the others:
+- [x] `cover.png`, a diagram of 255 going through double dabble, shift by shift.
+- [x] `waveform.png`. First add this to the testbench, then run it like the others:
   `initial begin $dumpfile("dump.vcd"); $dumpvars(0, bin_to_bcd_tb); end`
 
 ## Elsewhere on the site

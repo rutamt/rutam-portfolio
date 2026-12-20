@@ -1,7 +1,7 @@
 ---
 title: 5-Stage Pipelined RISC-V Core
 date: 2026-07-01
-summary: Synthesizable RV32I core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
+summary: Synthesizable RV32I subset core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
 highlight: 5-stage pipeline on a Basys 3
 tags: [Verilog, RISC-V, FPGA, Tcl, Vivado]
 role: Solo
@@ -10,9 +10,9 @@ statusLabel: runs on FPGA
 fileName: riscv_core.sv
 githubUrl: https://github.com/rutamt/basic-riscv-processor
 featured: true
+coverImage: /projects/riscv-pipelined-core/cover.png
+coverAlt: Block diagram of a five-stage RISC-V pipeline showing the four pipeline registers, forwarding paths, hazard unit stall and flush signals, and the branch redirect.
 ---
-
-{/* TODO(rutam): the repo README says "RV32I subset"; confirm whether this page should say subset too */}
 
 ## Problem
 
@@ -20,7 +20,7 @@ Pipelining a processor raises throughput, but instructions that are in flight at
 
 ## Architecture
 
-The core is a 32-bit RV32I design in Verilog with five stages: instruction fetch, decode, execute, memory and writeback (IF, ID, EX, MEM, WB). Pipeline registers separate the stages. A forwarding unit sends newer results back to the ALU inputs, and a hazard unit stalls the pipeline when forwarding alone is not enough.
+The core is a 32-bit design in Verilog that implements a subset of RV32I, with five stages: instruction fetch, decode, execute, memory and writeback (IF, ID, EX, MEM, WB). Pipeline registers separate the stages. A forwarding unit sends newer results back to the ALU inputs, and a hazard unit stalls the pipeline when forwarding alone is not enough.
 
 ## Solution
 
@@ -50,9 +50,13 @@ The forwarding unit gives the most recent value priority, and never forwards reg
 
 Source: [forwarding_unit.v](https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v)
 
+![Timing chart showing operands forwarded from MEM and WB in cycle 4, and a one-cycle load-use stall in cycle 7 followed by a bubble.](/projects/riscv-pipelined-core/waveform.png)
+
 Toolchain: Verilog, Vivado, Tcl. Synthesis and implementation are scripted with Tcl, so the build does not depend on clicking through the GUI.
 
 ## Results
+
+<video src="/projects/riscv-pipelined-core/demo.mp4" controls muted loop playsInline preload="metadata" aria-label="Animated Basys 3 board single-stepping the core while the hex display shows Fibonacci sums up to 000D." />
 
 - Verified with directed RISC-V assembly programs in self-checking, cycle-accurate testbenches.
 - Synthesized and implemented in Vivado.

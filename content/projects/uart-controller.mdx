@@ -1,16 +1,16 @@
 ---
 title: UART Controller
 date: 2026-05-01
-summary: 8-bit UART transceiver with FSM framing, a 16x oversampled receiver and configurable parity, verified by loopback in simulation.
+summary: 8-bit UART transceiver with FSM framing, a 16x oversampled receiver, verified by loopback in simulation.
 highlight: 16x oversampled receiver
 tags: [Verilog, FSM, Verification]
 role: Solo
 status: simulation
 fileName: uart.sv
 githubUrl: https://github.com/rutamt/UART_verilog
+coverImage: /projects/uart-controller/cover.png
+coverAlt: 'Simulation waveform of the byte 0xAC sent over tx with its start, data and stop bits labeled, and received back as rx_data.'
 ---
-
-{/* TODO(rutam): the public repo has no parity logic and its testbench sends one byte (0xAC). Push the parity and random-byte loopback version, or cut those claims here and in summary */}
 
 ## Problem
 
@@ -18,7 +18,9 @@ A UART has no shared clock. The receiver has to find the start of each frame on 
 
 ## Architecture
 
-The transceiver moves 8-bit data and has three parts: a baud generator with a parameterized divisor, a transmitter and a receiver. State machines control the framing, shift registers serialize and collect the bits, and parity is configurable. The receiver runs on a tick 16 times faster than the baud rate.
+The transceiver moves 8-bit data and has three parts: a baud generator with a parameterized divisor, a transmitter and a receiver. State machines control the framing, and data is sent least significant bit first. The receiver runs on a tick 16 times faster than the baud rate.
+
+![Block diagram: baud_gen sends a 16x tick to uart_tx and uart_rx, and the testbench loops tx back into rx.](/projects/uart-controller/block-diagram.png)
 
 ## Solution
 
@@ -49,4 +51,4 @@ Toolchain: Verilog, Icarus Verilog, EPWave. I debugged the serial timing by read
 ## Results
 
 - A self-checking testbench loops the transmitter back into the receiver.
-- Random bytes went through the loopback with no dropped frames.
+- A test byte (`0xAC`) came through the loopback intact.
