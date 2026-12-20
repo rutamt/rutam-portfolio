@@ -24,6 +24,10 @@ coverage/
 # private source material (Meta-tailored resume with phone number, etc.)
 docs/source/
 
+# AI skills are third-party and reinstallable; only the provenance list is tracked
+.claude/skills/*
+!.claude/skills/SOURCES.md
+
 # AI tool local state
 .claude/settings.local.json
 .claude/worktrees/

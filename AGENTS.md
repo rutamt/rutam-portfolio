@@ -108,5 +108,5 @@ src/pages/             routes
 tests/                 unit (Vitest) and e2e (Playwright)
 docs/                  spec, plan, roadmap; docs/source is private and git-ignored
 design/reference/      chosen design mockup + its CSS (reference only, not shipped)
-.claude/skills/        AI skills used to build this (see SOURCES.md)
+.claude/skills/        AI skills used to build this: not tracked; SOURCES.md says where to reinstall them from
 ```
