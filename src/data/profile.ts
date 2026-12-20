@@ -3,6 +3,9 @@ export const profile = {
   name: 'Rutam Tasgaonkar',
   role: 'RTL design & EDA tooling',
   bio: 'Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.',
+  /** meta description for search results; names the person and the keywords people search */
+  seoDescription:
+    'Rutam Tasgaonkar is a Purdue computer engineering student who designs digital hardware in Verilog and SystemVerilog and builds EDA tools. See his RTLMake, FPGA and RISC-V projects.',
   location: 'West Lafayette, IN',
   links: {
     github: 'https://github.com/rutamt',

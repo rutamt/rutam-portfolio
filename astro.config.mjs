@@ -4,7 +4,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://rutam-portfolio.pages.dev',
+  site: process.env.SITE_URL ?? 'https://rutam.app',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

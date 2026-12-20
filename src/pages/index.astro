@@ -10,9 +10,28 @@ import { featured, statusLabel } from '../lib/projects';
 
 const all = await getProjects();
 const projects = featured(all);
+const siteUrl = new URL('/', Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': `${siteUrl}#person`,
+  name: profile.name,
+  jobTitle: profile.role,
+  description: profile.seoDescription,
+  url: siteUrl,
+  image: new URL('/og.png', Astro.site).href,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Purdue University' },
+  address: { '@type': 'PostalAddress', addressLocality: 'West Lafayette', addressRegion: 'IN', addressCountry: 'US' },
+  knowsAbout: ['RTL design', 'Verilog', 'SystemVerilog', 'FPGA', 'EDA tools', 'Digital design'],
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
+const jsonLd = [
+  person,
+  { '@type': 'WebSite', '@id': `${siteUrl}#website`, url: siteUrl, name: profile.name, inLanguage: 'en', about: { '@id': person['@id'] } },
+  { '@type': 'ProfilePage', url: siteUrl, mainEntity: { '@id': person['@id'] } },
+];
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.bio}>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} jsonLd={jsonLd}>
   <div id="readme">
     <Crumb path="about / readme.md" />
     <h1 tabindex="-1">{profile.name}</h1>

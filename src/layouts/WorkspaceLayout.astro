@@ -7,16 +7,17 @@ import { activeTab } from '../lib/nav';
 interface Props {
   title: string;
   description: string;
+  jsonLd?: Record<string, unknown>[];
   currentSlug?: string;
 }
 
-const { title, description, currentSlug } = Astro.props;
+const { title, description, jsonLd, currentSlug } = Astro.props;
 const projects = await getProjects();
 // the one page-load moment, home only
 const intro = activeTab(Astro.url.pathname) === 'top';
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <div class:list={['ws', { intro }]}>
     <FileTree projects={projects} currentSlug={currentSlug} />
     <div class="pane" id="main" tabindex="-1">
