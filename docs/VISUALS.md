@@ -24,15 +24,15 @@ The block diagram and state diagram from the team repo are already on the page.
 
 - [ ] `demo.mp4`, 15-20 s board video: flip `sw[0]` up, clear 4 or 5 rounds, miss on purpose so all five LEDs light, then flip `sw[1]` to show the high score. Film from straight above with the LEDs, buttons and display in frame.
 - [ ] `cover.png`, a close photo of the board mid-game with one LED lit and a score showing.
-- [ ] `waveform.png`, one full round: LEDs playing back, the button presses, then the score going up. In the team repo: `make sim_top && make waves MOD=top_golden`.
+- [x] `waveform.png`, one full round: LEDs playing back, the button presses, then the score going up. In the team repo: `make sim_top && make waves MOD=top_golden`.
 - [ ] Optional: `timing.png` and `utilization.png` from the reports `make bit` writes to `build/vivado/`.
 
 ### 3. RTLMake (`rtlmake`)
 
-- [ ] `cover.png`, a real design with routed wires.
+- [x] `cover.png`, a real design with routed wires.
 - [ ] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
-- [ ] `loop-detection.png`, the combinational loop warning.
-- [ ] `export.png`, a schematic next to its exported SystemVerilog.
+- [x] `loop-detection.png`, the combinational loop warning.
+- [x] `export.png`, a schematic next to its exported SystemVerilog.
 
 ### 4. FPGA calculator (`fpga-calculator`)
 

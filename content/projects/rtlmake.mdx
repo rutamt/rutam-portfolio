@@ -8,10 +8,10 @@ role: Solo
 status: live
 fileName: rtlmake.tsx
 liveUrl: https://rtlmake.com
+coverImage: /projects/rtlmake/cover.png
+coverAlt: A counter, adder and register wired into a running-sum circuit in RTLMake, simulating with a count of 10 and a total of 45.
 featured: true
 ---
-
-{/* TODO(rutam): add public/projects/rtlmake/cover.png and set coverImage + coverAlt */}
 
 ## Problem
 
@@ -25,6 +25,8 @@ RTLMake is built around a diagram editor with a library of more than 30 componen
 - **Loop detection** uses Tarjan's algorithm to find combinational loops in the netlist.
 - **Simulation** steps the design cycle by cycle and keeps a 10,000-cycle waveform history.
 
+![An AND gate and a NOT gate wired into a loop, highlighted in red with the warning "Loop with no flip-flop".](/projects/rtlmake/loop-detection.png)
+
 ## Solution
 
 A schematic can be exported as SystemVerilog, and diagrams export to five formats, including PDF and LaTeX.
@@ -34,6 +36,8 @@ Every pull request runs a GitHub Actions pipeline with lint, build and about 180
 Toolchain: TypeScript, React, GitHub Actions.
 
 The source is closed, so there is no code excerpt here. The tool itself is live.
+
+![An RTLMake schematic of the running-sum circuit beside the SystemVerilog module the app exports from it.](/projects/rtlmake/export.png)
 
 ## Results
 

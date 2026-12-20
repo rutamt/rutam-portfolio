@@ -19,8 +19,10 @@ test('missing optional fields leave no empty slots', async ({ page }) => {
   const pane = page.locator('.pane');
   await expect(pane.getByRole('link', { name: 'Live site' })).toHaveAttribute('href', 'https://rtlmake.com');
   await expect(pane.getByRole('link', { name: 'Repository' })).toHaveCount(0);
-  await expect(pane.locator('img')).toHaveCount(0);
   await expect(pane.locator('a[href=""]')).toHaveCount(0);
+  // no coverImage yet; point this at another such page once it gets one
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(pane.locator('.cover')).toHaveCount(0);
 });
 
 test('code colors follow the theme', async ({ page }) => {
