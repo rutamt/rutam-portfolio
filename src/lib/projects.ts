@@ -1,6 +1,11 @@
 // Pure project logic: no astro: imports, so Vitest can load it.
 export type Status = 'live' | 'hardware' | 'simulation' | 'wip';
 
+export interface Fact {
+  label: string;
+  value: string;
+}
+
 export interface ProjectData {
   title: string;
   date: Date;
@@ -8,6 +13,7 @@ export interface ProjectData {
   highlight: string;
   tags: string[];
   role: string;
+  runSummary?: Fact[];
   status: Status;
   statusLabel?: string;
   fileName?: string;
@@ -70,6 +76,14 @@ export function featured<T extends ProjectLike>(items: T[]): T[] {
 
 export function treeOrder<T extends ProjectLike>(items: T[]): T[] {
   return [...featured(items), ...sortByDateDesc(items.filter((p) => !p.data.featured))];
+}
+
+/** the project after `id` in tree order, wrapping last to first */
+export function nextProject<T extends ProjectLike>(items: T[], id: string): T | null {
+  const ordered = treeOrder(items);
+  const i = ordered.findIndex((p) => p.id === id);
+  if (i === -1 || ordered.length < 2) return null;
+  return ordered[(i + 1) % ordered.length];
 }
 
 export function statusesPresent(items: ProjectLike[]): Status[] {

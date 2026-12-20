@@ -46,6 +46,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `highlight` | yes | ≤ 40 chars, one concrete proof: `1,000+ visitors`, `Verified on all 256 inputs` |
    | `tags` | yes | `[Verilog, FPGA, Vivado]`: these become filter buttons and keywords |
    | `role` | yes | `Solo`, or e.g. `Team of 4, controller lead` |
+   | `runSummary` | no | up to 4 `{ label, value }` rows (label ≤ 16, value ≤ 90 chars) shown as the case study's "run summary"; restate facts from the body only |
    | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
    | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
@@ -63,6 +64,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | To change… | Edit |
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
+| Home "project summary" facts | `src/data/profile.ts` → `profile.facts` |
 | About page paragraphs | `src/data/profile.ts` → `profile.about` |
 | Experience entries | `src/data/profile.ts` → `experience` (`start`/`end` as `YYYY-MM`, `end: null` = now) |
 | Education | `src/data/profile.ts` → `education` |

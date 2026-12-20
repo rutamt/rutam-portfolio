@@ -12,6 +12,7 @@ const projects = defineCollection({
       highlight: z.string().max(40),
       tags: z.array(z.string()).min(1),
       role: z.string(),
+      runSummary: z.array(z.object({ label: z.string().max(16), value: z.string().max(90) })).max(4).optional(),
       status: z.enum(['live', 'hardware', 'simulation', 'wip']),
       statusLabel: z.string().optional(),
       fileName: z.string().optional(),
