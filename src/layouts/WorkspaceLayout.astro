@@ -38,6 +38,76 @@ const intro = activeTab(Astro.url.pathname) === 'top';
       >
         <span class:list={['tab-item', 'current', tabStatus]}><a class="tab" href={tabHref} aria-current="page">{tab}</a></span>
       </div>
+      <!-- inline and right after the bar, so the tabs are complete before first paint -->
+      <script is:inline>
+        // Open pages stay as tabs in the workspace window (this browser tab's session only).
+        (() => {
+    const KEY = 'ws-tabs';
+    const bar = document.querySelector('.tabs');
+
+    function load() {
+      try {
+        const list = JSON.parse(sessionStorage.getItem(KEY) ?? '[]');
+        return Array.isArray(list) ? list.filter((t) => typeof t?.href === 'string' && typeof t?.label === 'string') : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function save(list) {
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify(list));
+      } catch {
+        /* storage blocked: tabs just last one page */
+      }
+    }
+
+    if (bar) {
+      const here = {
+        href: bar.dataset.href,
+        label: bar.dataset.short || bar.dataset.label,
+        status: bar.dataset.status || undefined,
+      };
+      const fullLabel = bar.dataset.label;
+      let list = load();
+      if (!list.some((t) => t.href === here.href)) list.push(here);
+      list = list.map((t) => (t.href === here.href ? here : t));
+      save(list);
+
+      const render = () => {
+        bar.replaceChildren();
+        for (const tab of list) {
+          const current = tab.href === here.href;
+          const item = document.createElement('span');
+          item.className = `tab-item${current ? ' current' : ''}${tab.status ? ` ${tab.status}` : ''}`;
+          const link = document.createElement('a');
+          link.className = 'tab';
+          link.href = tab.href;
+          link.textContent = current ? fullLabel : tab.label;
+          if (current) link.setAttribute('aria-current', 'page');
+          item.append(link);
+          if (list.length > 1) {
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'tab-close';
+            close.setAttribute('aria-label', `Close ${tab.label}`);
+            close.textContent = '×';
+            close.addEventListener('click', () => {
+              const i = list.indexOf(tab);
+              list = list.filter((t) => t !== tab);
+              save(list);
+              if (current) location.href = (list[i] ?? list[i - 1] ?? { href: '/' }).href;
+              else render();
+            });
+            item.append(close);
+          }
+          bar.append(item);
+        }
+      };
+      render();
+    }
+        })();
+      </script>
       <div class="pane-body"><slot /></div>
       {statusItems && (
         <div class="statusbar mono" aria-hidden="true">
@@ -49,9 +119,6 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   <slot name="after" />
 </BaseLayout>
 
-<script>
-  import '../scripts/tabs';
-</script>
 
 <style is:global>
   .ws {
@@ -173,7 +240,7 @@ const intro = activeTab(Astro.url.pathname) === 'top';
     animation-delay: calc(var(--i, 0) * 30ms);
   }
 
-  .ws.intro .pane {
+  .ws.intro .pane-body {
     animation: fade-in 0.2s 0.2s both;
   }
 
