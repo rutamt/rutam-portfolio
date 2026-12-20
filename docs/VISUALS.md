@@ -43,20 +43,20 @@ The block diagram and state diagram from the team repo are already on the page.
 
 ### 5. UART (`uart-controller`)
 
-- [ ] `cover.png`, a waveform with the start bit, 8 data bits, stop bit and `rx_done_tick`:
+- [x] `cover.png`, a waveform with the start bit, 8 data bits, stop bit and `rx_done_tick`:
   `iverilog -g2012 -o uart *.v && vvp uart && gtkwave dump.vcd`
-- [ ] `block-diagram.png`: baud generator, transmitter, receiver.
+- [x] `block-diagram.png`: baud generator, transmitter, receiver.
 
 ### 6. ALU (`alu-8bit`)
 
-- [ ] `cover.png`, a waveform stepping through the operations:
+- [x] `cover.png`, a waveform stepping through the operations:
   `iverilog -g2012 -o alu ALU.v ALU_tb.v && vvp alu && gtkwave dump.vcd`
-- [ ] `block-diagram.png`, drawn in RTLMake.
+- [x] `block-diagram.png`, drawn in RTLMake.
 
 ### 7. Binary-to-BCD (`binary-to-bcd`)
 
-- [ ] `cover.png`, a diagram of 255 going through double dabble, shift by shift.
-- [ ] `waveform.png`. First add this to the testbench, then run it like the others:
+- [x] `cover.png`, a diagram of 255 going through double dabble, shift by shift.
+- [x] `waveform.png`. First add this to the testbench, then run it like the others:
   `initial begin $dumpfile("dump.vcd"); $dumpvars(0, bin_to_bcd_tb); end`
 
 ## Elsewhere on the site
