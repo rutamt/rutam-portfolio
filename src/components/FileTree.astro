@@ -62,7 +62,7 @@ const current = activeTab(Astro.url.pathname);
   }
 
   .tree {
-    padding: 0.75rem 0;
+    padding: 0 0 0.75rem;
   }
 
   summary {
@@ -73,8 +73,13 @@ const current = activeTab(Astro.url.pathname);
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--muted);
-    padding: 0.4rem 1rem 0.5rem;
+    /* same height as the tab bar, so the two rules line up */
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
     border-bottom: 1px solid var(--line);
+    margin-bottom: 0.4rem;
   }
 
   .group {

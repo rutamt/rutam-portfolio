@@ -27,7 +27,7 @@ const sections = headings.filter((h) => h.depth === 2);
 const next = nextProject(await getProjects(), entry.id);
 ---
 
-<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} tab={treeFileName(entry.id, data.fileName)} statusItems={[treeFileName(entry.id, data.fileName), statusLabel(data)]} currentSlug={entry.id}>
+<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} tab={treeFileName(entry.id, data.fileName)} tabStatus={data.status} statusItems={[treeFileName(entry.id, data.fileName), statusLabel(data)]} currentSlug={entry.id}>
   <div class="page">
     <article class="study">
       <Crumb path={`projects / ${treeFileName(entry.id, data.fileName)}`} />

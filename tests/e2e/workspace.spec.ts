@@ -146,10 +146,10 @@ test('links that leave the site open a new tab; links within it do not', async (
 
 test('the pane has a file tab, and home has a status bar', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.pane .tabs .tab')).toHaveText('readme.md · project summary');
+  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('readme.md · project summary');
   await expect(page.locator('.pane .statusbar span')).toHaveText(['Part: Basys 3 (Artix-7)', '7 projects', 'West Lafayette, IN']);
   await page.goto('/projects/riscv-pipelined-core');
-  await expect(page.locator('.pane .tabs .tab')).toHaveText('riscv_core.sv');
+  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('riscv_core.sv');
   await expect(page.locator('.pane .statusbar span')).toHaveText(['riscv_core.sv', 'runs on FPGA']);
   await page.goto('/about');
   await expect(page.locator('.pane .statusbar')).toHaveCount(0);
@@ -161,4 +161,40 @@ test('the tree is headed sources and marks each project with its status dot', as
   await expect(page.locator(`${tree} .tree-head`)).toHaveText('sources');
   await expect(page.locator(`${tree} a[data-slug="rtlmake"] .dot.live`)).toHaveCount(1);
   await expect(page.locator(`${tree} a[data-slug] .dot`)).toHaveCount(7);
+});
+
+test('opened projects stay as tabs, colored like their status dot, and can be closed', async ({ page }) => {
+  await page.goto('/');
+  await page.locator(`${tree} a[data-slug="simon-game"]`).click();
+  const tabs = page.locator('.pane .tabs .tab');
+  await expect(tabs).toHaveText(['readme.md', 'simon_game.sv']);
+  const item = page.locator('.pane .tab-item.current');
+  await expect(item).toHaveClass(/hardware/);
+  const edge = await item.evaluate((e) => getComputedStyle(e).boxShadow);
+  const dot = await page.locator(`${tree} a[data-slug="simon-game"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(edge).toContain(dot);
+  await page.locator(`${tree} a[data-slug="rtlmake"]`).click();
+  await expect(tabs).toHaveText(['readme.md', 'simon_game.sv', 'rtlmake.tsx']);
+  await page.getByRole('button', { name: 'Close simon_game.sv' }).click();
+  await expect(tabs).toHaveText(['readme.md', 'rtlmake.tsx']);
+  await page.getByRole('button', { name: 'Close rtlmake.tsx' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the tree head lines up with the tab bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const head = (await page.locator(`${tree} .tree-head`).boundingBox())!;
+  const bar = (await page.locator('.pane .tabs').boundingBox())!;
+  expect(head.y + head.height).toBeCloseTo(bar.y + bar.height, 0);
+});
+
+test('the home window is not cut off on a laptop screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 800 });
+  await page.goto('/');
+  const bottom = async (sel: string) => (await page.locator(sel).last().boundingBox())!;
+  const row = await bottom('#readme .runs tbody tr');
+  expect(row.y + row.height).toBeLessThanOrEqual(800);
+  const status = await bottom('.pane .statusbar');
+  expect(status.y + status.height).toBeLessThanOrEqual(800);
 });
