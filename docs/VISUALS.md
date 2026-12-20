@@ -30,7 +30,7 @@ The block diagram and state diagram from the team repo are already on the page.
 ### 3. RTLMake (`rtlmake`)
 
 - [x] `cover.png`, a real design with routed wires.
-- [ ] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
+- [x] `demo.mp4`, 10–15 s: place parts, wire, simulate, export SystemVerilog (Cmd+Shift+5 records the screen).
 - [x] `loop-detection.png`, the combinational loop warning.
 - [x] `export.png`, a schematic next to its exported SystemVerilog.
 
