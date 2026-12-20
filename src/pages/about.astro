@@ -4,7 +4,7 @@ import Crumb from '../components/Crumb.astro';
 import { education, profile } from '../data/profile';
 ---
 
-<WorkspaceLayout title={`About, ${profile.name}`} description={profile.about[0]}>
+<WorkspaceLayout title={`About, ${profile.name}`} description={profile.about[0]} tab="about.md">
   <Crumb path="about.md" />
   <h1>About</h1>
   <div class="about">

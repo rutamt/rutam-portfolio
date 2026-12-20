@@ -7,11 +7,13 @@ import { activeTab } from '../lib/nav';
 interface Props {
   title: string;
   description: string;
+  tab: string;
+  statusItems?: string[];
   jsonLd?: Record<string, unknown>[];
   currentSlug?: string;
 }
 
-const { title, description, jsonLd, currentSlug } = Astro.props;
+const { title, description, tab, statusItems, jsonLd, currentSlug } = Astro.props;
 const projects = await getProjects();
 // the one page-load moment, home only
 const intro = activeTab(Astro.url.pathname) === 'top';
@@ -21,7 +23,13 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   <div class:list={['ws', { intro }]}>
     <FileTree projects={projects} currentSlug={currentSlug} />
     <div class="pane" id="main" tabindex="-1">
-      <slot />
+      <div class="tabs mono" aria-hidden="true"><span class="tab">{tab}</span></div>
+      <div class="pane-body"><slot /></div>
+      {statusItems && (
+        <div class="statusbar mono" aria-hidden="true">
+          {statusItems.map((i) => <span>{i}</span>)}
+        </div>
+      )}
     </div>
   </div>
   <slot name="after" />
@@ -42,9 +50,46 @@ const intro = activeTab(Astro.url.pathname) === 'top';
 
   .pane {
     background: var(--canvas);
-    padding: 3rem clamp(1.25rem, 4vw, 3.5rem);
     min-width: 0;
     overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pane-body {
+    flex: 1;
+    min-width: 0;
+    padding: 3rem clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    font-size: 0.78rem;
+    display: flex;
+  }
+
+  .tab {
+    padding: 0.5rem 1rem;
+    background: var(--canvas);
+    box-shadow: inset 0 2px 0 var(--accent);
+    border-right: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 0.25rem 1rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .statusbar span:last-child {
+    margin-left: auto;
   }
 
   .pane h1 {

@@ -31,7 +31,7 @@ const jsonLd = [
 ];
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} jsonLd={jsonLd}>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} tab="readme.md · project summary" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
   <div id="readme">
     <Crumb path="about / readme.md" />
     <h1 tabindex="-1">{profile.name}</h1>

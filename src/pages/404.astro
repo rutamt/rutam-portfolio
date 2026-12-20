@@ -4,7 +4,7 @@ import Crumb from '../components/Crumb.astro';
 import { profile } from '../data/profile';
 ---
 
-<WorkspaceLayout title={`File not found, ${profile.name}`} description="Nothing lives at this path.">
+<WorkspaceLayout title={`File not found, ${profile.name}`} description="Nothing lives at this path." tab="404">
   <Crumb path="404" />
   <h1>File not found</h1>
   <p class="message">Nothing lives at this path.</p>

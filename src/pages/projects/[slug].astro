@@ -24,7 +24,7 @@ const { data } = entry;
 const { Content } = await render(entry);
 ---
 
-<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} currentSlug={entry.id}>
+<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} tab={treeFileName(entry.id, data.fileName)} statusItems={[treeFileName(entry.id, data.fileName), statusLabel(data)]} currentSlug={entry.id}>
   <Crumb path={`projects / ${treeFileName(entry.id, data.fileName)}`} />
   <h1 class="title">{data.title}</h1>
   <p class="meta">
