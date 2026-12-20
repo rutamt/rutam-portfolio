@@ -10,7 +10,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
 - **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Workers hosting (static assets only).
-- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
+- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The design mockups live in `design/` on Rutam's machine only (git-ignored).
 
 ## Hard rules
 
@@ -107,6 +107,6 @@ src/components/        UI pieces
 src/pages/             routes
 tests/                 unit (Vitest) and e2e (Playwright)
 docs/                  spec, plan, roadmap; docs/source is private and git-ignored
-design/reference/      chosen design mockup + its CSS (reference only, not shipped)
+design/                mockups, local only (git-ignored, not on GitHub)
 .claude/skills/        AI skills used to build this: not tracked; SOURCES.md says where to reinstall them from
 ```
