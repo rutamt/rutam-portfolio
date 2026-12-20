@@ -13,8 +13,8 @@ In priority order. Files go in `public/projects/<slug>/`.
 ### 1. RISC-V core (`riscv-pipelined-core`)
 
 - [ ] `demo.mp4`, 15–20 s board video. Set `sw[15]` up (manual clock) and `sw[1:0]=11` (writeback value), then press `btnU` to step. Fibonacci numbers should appear in hex.
-- [ ] `cover.png`, five-stage pipeline diagram with forwarding and stall paths, drawn in RTLMake.
-- [ ] `waveform.png`, one forward and one stall. After fixing the testbench, from a `build/` folder in that repo:
+- [x] `cover.png`, five-stage pipeline diagram with forwarding and stall paths, drawn in RTLMake.
+- [x] `waveform.png`, one forward and one stall. After fixing the testbench, from a `build/` folder in that repo:
   `iverilog -g2012 -I ../rtl -o rv ../testbenches/riscv_pipelined_top_tb.v && vvp rv && gtkwave pipelined_sim.vcd`
 - [ ] `utilization.png` and `timing.png`, the Vivado summaries.
 

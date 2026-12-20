@@ -21,7 +21,7 @@ test('missing optional fields leave no empty slots', async ({ page }) => {
   await expect(pane.getByRole('link', { name: 'Repository' })).toHaveCount(0);
   await expect(pane.locator('a[href=""]')).toHaveCount(0);
   // no coverImage yet; point this at another such page once it gets one
-  await page.goto('/projects/riscv-pipelined-core');
+  await page.goto('/projects/fpga-calculator');
   await expect(pane.locator('.cover')).toHaveCount(0);
 });
 
