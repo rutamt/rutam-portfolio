@@ -21,7 +21,7 @@ A Moore FSM runs the game. Around it are a button synchronizer and debouncer, a 
 
 Five LEDs show the sequence and five buttons repeat it. The display shows the score, up to 99, and a switch swaps it for the high score.
 
-![Block diagram of the Simon top level: the game FSM connected to button input, LFSR, timer, sequence memory, score counter and display](/projects/simon-game/architecture.png)
+![Simon game block diagram with the game FSM in the centre, connected to button input, an LFSR, a timer and sequence memory, and driving the LEDs, score counter and seven-segment display.](/projects/simon-game/architecture.png)
 
 ## Solution
 
@@ -49,7 +49,7 @@ end
 
 Source: [simon_fsm.sv](https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv)
 
-![State diagram of the game FSM: start a round, play the sequence, check each press, then score or end the game](/projects/simon-game/fsm_diagram.png)
+![Simon game state machine with 16 states, running from IDLE through starting a round, playing the light sequence and checking button presses, to the next round or GAME_OVER.](/projects/simon-game/fsm_diagram.png)
 
 Toolchain: SystemVerilog, Icarus Verilog, GTKWave, Vivado. `make bit` builds the bitstream and stops if timing is not met.
 
