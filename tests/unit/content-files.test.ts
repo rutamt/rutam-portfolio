@@ -18,7 +18,7 @@ test('has exactly the seven projects', () => {
 
 test('features three of them', () => {
   expect(projects.filter((p) => p.data.featured).map((p) => p.slug).sort()).toEqual([
-    'riscv-pipelined-core', 'rtlmake', 'uart-controller',
+    'riscv-pipelined-core', 'rtlmake', 'simon-game',
   ]);
 });
 
