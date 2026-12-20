@@ -57,6 +57,7 @@ const { Content } = await render(entry);
   .prose :global(h2) { font-weight: 600; margin-top: 2.5rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }
+  .prose :global(video) { display: block; width: 100%; max-width: var(--measure); margin-top: 0.9rem; }
   .prose :global(li + li) { margin-top: 0.35rem; }
   .prose :global(:not(pre) > code) { background: var(--surface); font: 0.875em var(--font-mono); padding: 0.1em 0.3em; }
   .prose :global(table) { border-collapse: collapse; width: 100%; }
