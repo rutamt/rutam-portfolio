@@ -5,7 +5,7 @@ const rows = 'ul.proj > li:not([hidden])';
 test('lists all projects newest first', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
-  await expect(page.locator(rows)).toHaveCount(6);
+  await expect(page.locator(rows)).toHaveCount(7);
   await expect(page.locator(rows).first().getByRole('heading')).toHaveText('RTLMake');
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
 });
@@ -19,7 +19,7 @@ test('filters by tag and records it in the URL', async ({ page }) => {
   await expect(page).toHaveURL(/\?tag=verilog$/);
   await expect(page.locator('[data-count]')).toHaveText('5 projects');
   await page.getByRole('button', { name: /^All/ }).click();
-  await expect(page.locator(rows)).toHaveCount(6);
+  await expect(page.locator(rows)).toHaveCount(7);
   await expect(page).toHaveURL(/\/projects$/);
 });
 
@@ -30,7 +30,7 @@ test('reads the tag from the URL, ignoring stale ones', async ({ page }) => {
   await expect(page.locator(rows)).toHaveCount(1);
   await expect(page.locator('[data-count]')).toHaveText('1 project');
   await page.goto('/projects?tag=does-not-exist');
-  await expect(page.locator(rows)).toHaveCount(6);
+  await expect(page.locator(rows)).toHaveCount(7);
   await expect(page.getByRole('button', { name: /^All/ })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);
 });
@@ -39,7 +39,7 @@ test('without JavaScript shows every row and no filter', async ({ browser }) => 
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/projects');
-  await expect(page.locator(rows)).toHaveCount(6);
+  await expect(page.locator(rows)).toHaveCount(7);
   await expect(page.locator('[data-filter]')).toBeHidden();
   await context.close();
 });

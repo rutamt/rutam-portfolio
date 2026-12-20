@@ -46,7 +46,7 @@ Plan: `docs/superpowers/plans/2026-12-19-portfolio-build.md`. Each task ends gre
 - [ ] Point the LinkedIn and resume links to the new site; retire rutam.lovable.app
 
 ## Phase 4: After launch (as needed)
-- [ ] Add project pages for the VIP Simon game and the anti-spark PCB (one MDX file each; see `AGENTS.md`)
+- [ ] Add a project page for the anti-spark PCB (one MDX file; see `AGENTS.md`)
 - [ ] Optional: Cloudflare Web Analytics (cookie-free; one toggle in the Cloudflare dashboard)
 - [ ] Optional: per-project Open Graph images
 - [ ] Quarterly: update experience in `src/data/profile.ts` and the resume PDF

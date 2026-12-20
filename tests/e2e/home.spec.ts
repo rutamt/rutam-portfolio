@@ -15,8 +15,8 @@ test('answers who, what and contact', async ({ page }) => {
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
   const items = page.locator('#readme .feat > li');
-  await expect(items.locator('a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'UART Controller']);
-  await expect(items).toContainText(['1,000+ visitors', '5-stage pipeline on a Basys 3', '16x oversampled receiver']);
+  await expect(items.locator('a')).toHaveText(['RTLMake', 'FPGA Simon Game', '5-Stage Pipelined RISC-V Core']);
+  await expect(items).toContainText(['1,000+ visitors', '16-state FSM, runs on a Basys 3', '5-stage pipeline on a Basys 3']);
 });
 
 test('tree opens a preview and the crumb returns', async ({ page }) => {
