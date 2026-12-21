@@ -43,3 +43,12 @@ test('without JavaScript shows every row and no filter', async ({ browser }) => 
   await expect(page.locator('[data-filter]')).toBeHidden();
   await context.close();
 });
+
+test('a row never repeats its highlight in its summary', async ({ page }) => {
+  await page.goto('/projects');
+  for (const row of await page.locator('.proj > li').all()) {
+    const highlight = (await row.locator('p b').innerText()).replace(/\.$/, '');
+    const summary = (await row.locator('p').innerText()).slice(highlight.length + 1);
+    expect(summary).not.toContain(highlight);
+  }
+});

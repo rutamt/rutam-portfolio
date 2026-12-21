@@ -4,9 +4,8 @@ const tree = 'nav.side-tree';
 
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
-  // three share a date: ties go by title, A to Z
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'simon_game.sv', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
+    'rtlmake.tsx', 'riscv_core.sv', 'simon_game.sv', 'uart.sv', 'binary_to_bcd.sv', 'fpga_calculator.sv', 'alu_8bit.sv',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });

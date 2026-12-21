@@ -4,7 +4,7 @@ test('case study shows meta, links and sections', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const pane = page.locator('.pane');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('5-Stage Pipelined RISC-V Core');
-  for (const text of ['runs on FPGA', '2026.07', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
+  for (const text of ['runs on FPGA', '2026.08', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
   await expect(pane.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor');
   for (const name of ['Problem', 'Architecture', 'Solution', 'Results']) {
     await expect(pane.getByRole('heading', { level: 2, name })).toBeVisible();
@@ -59,8 +59,8 @@ test('the outline links each section, and next leads on in tree order', async ({
   const outline = page.getByRole('navigation', { name: 'Outline' });
   await expect(outline.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
   await expect(outline.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '#results');
-  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/uart-controller');
-  await page.goto('/projects/binary-to-bcd');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/simon-game');
+  await page.goto('/projects/alu-8bit');
   await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
 });
 

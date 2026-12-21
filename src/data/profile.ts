@@ -45,7 +45,7 @@ export const experience: ExperienceItem[] = [
     org: 'SoC Extension Technologies (Vertically Integrated Projects), Purdue',
     start: '2026-08',
     end: null,
-    summary: 'Architected the top-level control FSM for a 4-person FPGA Simon game; defined interfaces to LFSR memory, input debouncers and display drivers.',
+    summary: 'Designed the 16-state Moore FSM game controller in SystemVerilog for a 4-person FPGA Simon game; wrote the top level integrating 5 teammate modules, 3 self-checking testbenches, and brought it up on a Basys 3.',
   },
   {
     role: 'Electrical Subteam Lead',

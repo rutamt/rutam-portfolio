@@ -126,7 +126,7 @@ tags: string[]           # required, ≥ 1; display case, e.g. "Verilog"
 role: string             # required, e.g. "Solo"
 status: live | hardware | simulation | wip   # required
 statusLabel: string      # optional override of the default label
-fileName: string         # optional; tree file name; default "<slug with - replaced by _>.sv"
+fileName: string         # optional; tree file name; default "<slug with - replaced by _>.sv" if tagged SystemVerilog, else ".v"
 githubUrl: url           # optional
 liveUrl: url             # optional
 featured: boolean        # default false; featured = shown on home, listed first in tree
@@ -149,12 +149,12 @@ Tree order: featured (newest first), then the rest (newest first).
 
 | slug | title | date | featured | status (label) | highlight | fileName | tags | githubUrl | liveUrl |
 |---|---|---|---|---|---|---|---|---|---|
-| `rtlmake` | RTLMake | 2026-09-01 | yes | live | 1,000+ visitors | `rtlmake.tsx` | TypeScript, React, EDA, Simulation | — (closed source) | https://rtlmake.com |
-| `riscv-pipelined-core` | 5-Stage Pipelined RISC-V Core | 2026-07-01 | yes | hardware ("runs on FPGA") | 5-stage pipeline on a Basys 3 | `riscv_core.sv` | Verilog, RISC-V, FPGA, Tcl, Vivado | https://github.com/rutamt/basic-riscv-processor | — |
-| `uart-controller` | UART Controller | 2026-05-01 | yes | simulation | 16x oversampled receiver | `uart.sv` | Verilog, FSM, Verification | https://github.com/rutamt/UART_verilog | — |
-| `alu-8bit` | 8-Bit ALU | 2026-01-01 | no | simulation | Exhaustively verified | `alu_8bit.sv` | Verilog, Datapath | https://github.com/rutamt/ALU8Bit | — |
-| `binary-to-bcd` | Binary-to-BCD Converter | 2026-01-01 | no | simulation | Verified on all 256 inputs | `binary_to_bcd.sv` | Verilog, Combinational | https://github.com/rutamt/binary-to-bcd | — |
-| `fpga-calculator` | Basys 3 FPGA Calculator | 2026-01-01 | no | hardware ("runs on FPGA") | Flicker-free 4-digit display | `fpga_calculator.sv` | Verilog, FPGA, Tcl, Vivado | https://github.com/rutamt/fpga_calculator | — |
+| `rtlmake` | RTLMake | 2026-09-01 | yes | live | 1,000+ visitors since Oct 2026 | `rtlmake.tsx` | TypeScript, React, EDA, Simulation | — (closed source) | https://rtlmake.com |
+| `riscv-pipelined-core` | 5-Stage Pipelined RISC-V Core | 2026-08-13 | yes | hardware ("runs on FPGA") | Self-checking assembly tests | `riscv_core.v` | Verilog, RISC-V, FPGA, Tcl, Vivado, Verification | https://github.com/rutamt/basic-riscv-processor | — |
+| `uart-controller` | UART Controller | 2026-07-17 | yes | simulation | 16x oversampled receiver | `uart.v` | Verilog, FSM, Verification | https://github.com/rutamt/UART_verilog | — |
+| `alu-8bit` | 8-Bit ALU | 2026-05-30 | no | simulation | Exhaustively verified | `alu_8bit.v` | Verilog, Datapath | https://github.com/rutamt/ALU8Bit | — |
+| `binary-to-bcd` | Binary-to-BCD Converter | 2026-07-12 | no | simulation | Verified on all 256 inputs | `binary_to_bcd.v` | Verilog, Combinational | https://github.com/rutamt/binary-to-bcd | — |
+| `fpga-calculator` | Basys 3 FPGA Calculator | 2026-07-11 | no | hardware ("runs on FPGA") | Flicker-free 4-digit display | `fpga_calculator.v` | Verilog, FPGA, Tcl, Vivado | https://github.com/rutamt/fpga_calculator | — |
 
 All roles: `Solo`. Case-study facts (write prose only from these; invent nothing):
 - **rtlmake:** free browser RTL diagram designer unifying 4 diagram types (RTL, block, state machine, waveform) with basic simulation; 1,000+ visitors; SystemVerilog export from schematics; A* orthogonal wire routing; combinational-loop detection with Tarjan's algorithm; 30+ component library; cycle-by-cycle simulation; 10,000-cycle waveform history; export to 5 formats incl. PDF and LaTeX; GitHub Actions CI running lint, build, ~180 test files (110 unit, 70 browser) on every PR. Closed source: no snippet; screenshot TODO.
@@ -167,7 +167,7 @@ All roles: `Solo`. Case-study facts (write prose only from these; invent nothing
 Code snippets: real excerpts (≤ 25 lines, unmodified) from the public repos with a source link; if unreachable, omit and leave `{/* TODO(rutam): add a real snippet */}`. Never present generated code as Rutam's.
 
 ### Experience
-1. SoC Design Engineer — SoC Extension Technologies (Vertically Integrated Projects), Purdue — 2026-08 → now — Architected the top-level control FSM for a 4-person FPGA Simon game; defined interfaces to LFSR memory, input debouncers and display drivers.
+1. SoC Design Engineer — SoC Extension Technologies (Vertically Integrated Projects), Purdue — 2026-08 → now — Designed the 16-state Moore FSM game controller in SystemVerilog for a 4-person FPGA Simon game; wrote the top level integrating 5 teammate modules, 3 self-checking testbenches, and brought it up on a Basys 3.
 2. Electrical Subteam Lead — Autonomous Motorsports Purdue — 2026-01 → now — Leads 15 engineers across a custom BMS and an inertial reference system; designed an anti-spark PCB that cut inrush current by 90%.
 3. Programmer — Google Developer Group, Purdue — 2025-08 → now — Python RAG pipelines over team wikis; real-time sync for a Firebase + Gemini app.
 

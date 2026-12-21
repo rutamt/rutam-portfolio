@@ -16,9 +16,15 @@ const rows = (page: Page) => page.locator('#readme .runs tbody tr');
 
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
-  await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', 'FPGA Simon Game', '5-Stage Pipelined RISC-V Core']);
-  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors', '16-state FSM, runs on a Basys 3', '5-stage pipeline on a Basys 3']);
+  await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'FPGA Simon Game']);
+  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', 'Self-checking assembly tests', '16-state FSM, 5-round pin-level test']);
   await expect(page.locator('#readme .runs').getByRole('link', { name: 'All 7 projects' })).toHaveAttribute('href', '/projects');
+});
+
+test('experience names what was built, not what was planned', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.exp li').first()).toContainText('16-state Moore FSM');
+  await expect(page.locator('.exp li').first()).not.toContainText('Architected');
 });
 
 test('the hero leads with projects, not the resume', async ({ page }) => {
