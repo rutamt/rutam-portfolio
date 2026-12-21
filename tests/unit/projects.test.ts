@@ -68,6 +68,14 @@ describe('featured and tree order', () => {
   ];
   test('featured is newest first', () => expect(ids(featured(items))).toEqual(['C', 'A']));
   test('tree lists featured before the rest', () => expect(ids(treeOrder(items))).toEqual(['C', 'A', 'B']));
+  test('rank puts featured projects in a chosen order, unranked after', () => {
+    const ranked = [
+      project('A', { featured: true, date: new Date('2026-09-01') }),
+      project('B', { featured: true, rank: 2, date: new Date('2026-01-01') }),
+      project('C', { featured: true, rank: 1, date: new Date('2026-02-01') }),
+    ];
+    expect(ids(featured(ranked))).toEqual(['C', 'B', 'A']);
+  });
 });
 
 test('statusesPresent follows the fixed order, deduped', () => {

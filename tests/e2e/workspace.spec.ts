@@ -5,7 +5,7 @@ const tree = 'nav.side-tree';
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
+    'riscv_core.v', 'rtlmake.tsx', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
@@ -214,4 +214,16 @@ test('the header shows the name everywhere except home, where the h1 already doe
 test('there are no file tabs', async ({ page }) => {
   await page.goto('/projects/uart-controller');
   await expect(page.locator('.tabs, .tab-item')).toHaveCount(0);
+});
+
+test('printing drops the editor chrome and uses the light colors', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => (document.documentElement.dataset.theme = 'dark'));
+  await page.emulateMedia({ media: 'print' });
+  for (const sel of ['.site-header', '.titlebar', 'nav.side-tree', '.statusbar', '.actions']) {
+    await expect(page.locator(sel)).toBeHidden();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const ink = await page.evaluate(() => getComputedStyle(document.querySelector('h1')!).color);
+  expect(ink).toBe('rgb(28, 35, 48)');
 });

@@ -20,6 +20,8 @@ export interface ProjectData {
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  /** order among featured projects, 1 first; unranked ones follow, newest first */
+  rank?: number;
   draft: boolean;
 }
 
@@ -73,7 +75,12 @@ export function visible<T extends ProjectLike>(items: T[], isProd: boolean): T[]
 }
 
 export function featured<T extends ProjectLike>(items: T[]): T[] {
-  return sortByDateDesc(items.filter((p) => p.data.featured));
+  const ranked = (p: T) => p.data.rank ?? Infinity;
+  return sortByDateDesc(items.filter((p) => p.data.featured)).sort((a, b) => {
+    const ra = ranked(a);
+    const rb = ranked(b);
+    return ra === rb ? 0 : ra < rb ? -1 : 1;
+  });
 }
 
 export function treeOrder<T extends ProjectLike>(items: T[]): T[] {

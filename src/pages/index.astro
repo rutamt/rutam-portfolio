@@ -66,20 +66,29 @@ const jsonLd = [
 <style>
   .role { font-size: 1.25rem; font-weight: 500; margin-top: 0.8rem; }
   .bio { color: var(--muted); margin-top: 0.75rem; max-width: 34rem; }
-  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
   .contact a { overflow-wrap: anywhere; }
+  /* button and icons share a row at every width */
+  .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
+  .actions p { margin: 0; }
   /* on a laptop the whole first screen fits: hero, then the runs table */
   @media (min-width: 64rem) {
     #readme :global(h1) { font-size: clamp(2.75rem, 5vw, 3.75rem); }
     .role { margin-top: 0.5rem; }
     .bio { margin-top: 0.5rem; }
-    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem; }
-    .actions p { margin: 0; }
+    .actions { margin-top: 1rem; }
   }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; align-items: end; }
-  .cta { margin-top: 1.25rem; }
   @media (max-width: 64rem) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  }
+  /* below the laptop layout, the featured projects come before the whoami table */
+  @media (max-width: 64rem) {
+    #readme { display: flex; flex-direction: column; }
+    .hero { display: contents; }
+    .hero > div { order: 1; }
+    #readme :global(.runs) { order: 2; }
+    #readme :global(.facts) { order: 3; margin-top: 2.75rem; }
   }
 
   .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }

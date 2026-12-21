@@ -16,8 +16,8 @@ const rows = (page: Page) => page.locator('#readme .runs tbody tr');
 
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
-  await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'FPGA Simon Game']);
-  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', '61 unit checks pass, 9 testbenches', '10 testbenches, all passing']);
+  await expect(rows(page).locator('td:first-child a')).toHaveText(['5-Stage Pipelined RISC-V Core', 'RTLMake', 'FPGA Simon Game']);
+  await expect(rows(page).locator('.proof')).toHaveText(['61 unit checks pass, 9 testbenches', '1,000+ visitors since Oct 2026', '10 testbenches, all passing']);
   await expect(page.locator('#readme .runs').getByRole('link', { name: 'All 7 projects' })).toHaveAttribute('href', '/projects');
 });
 
@@ -64,7 +64,7 @@ test('a featured row highlights and opens from anywhere on it', async ({ page })
   await page.mouse.move(proof.x + 2, proof.y + 2);
   await expect.poll(background).not.toBe(before);
   await page.mouse.click(proof.x + 2, proof.y + 2);
-  await expect(page).toHaveURL(/\/projects\/rtlmake$/);
+  await expect(page).toHaveURL(/\/projects\/riscv-pipelined-core$/);
 });
 
 test('the window fills the first screen', async ({ page }) => {
@@ -82,4 +82,22 @@ test('publishes no GPA or graduation year, and lists experience', async ({ page 
   for (const role of ['SoC Design Engineer', 'Electrical Subteam Lead', 'Programmer']) {
     await expect(exp).toContainText(role);
   }
+});
+
+test('on a phone the featured projects come before the whoami table, and the file list closes the window', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const runs = (await page.locator('#readme .runs').boundingBox())!;
+  const facts = (await page.locator('#readme .facts').boundingBox())!;
+  expect(runs.y).toBeLessThan(facts.y);
+  // the first featured project is in the first screen
+  const first = (await page.locator('#readme .runs tbody tr').first().boundingBox())!;
+  expect(first.y + first.height).toBeLessThanOrEqual(844);
+  const tree = (await page.locator('nav.side-tree').boundingBox())!;
+  const pane = (await page.locator('.pane').boundingBox())!;
+  expect(tree.y).toBeGreaterThan(pane.y);
+  // button and contact icons share a row
+  const cta = (await page.locator('#readme .cta a').boundingBox())!;
+  const icon = (await page.locator('#readme .contact a').first().boundingBox())!;
+  expect(Math.abs(cta.y + cta.height / 2 - (icon.y + icon.height / 2))).toBeLessThan(cta.height);
 });

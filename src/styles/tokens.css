@@ -38,6 +38,29 @@
   color-scheme: light;
 }
 
+/* paper is always light: keep these values the same as the light theme above */
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --canvas: #f5f6fa;
+    --surface: #ffffff;
+    --surface-hover: #eceef6;
+    --line: #d6dbe7;
+    --ink: #1c2330;
+    --muted: #566074;
+    --accent: #4a56d8;
+    --accent-soft: #e2e5ff;
+    --on-accent: #ffffff;
+    --clock: #c2388a;
+    --reset: #a8650f;
+    --enable: #107a6a;
+    --ok: #1b7c4a;
+    --problem: #c63543;
+    --caution: #8f6c00;
+    color-scheme: light;
+  }
+}
+
 :root {
   /* the logo tile is the same in both themes, like the browser-tab icon */
   --logo-tile: #12162a;

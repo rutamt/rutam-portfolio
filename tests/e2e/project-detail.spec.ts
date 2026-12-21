@@ -59,9 +59,9 @@ test('the outline links each section, and next leads on in tree order', async ({
   const outline = page.getByRole('navigation', { name: 'Outline' });
   await expect(outline.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
   await expect(outline.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '#results');
-  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/simon-game');
-  await page.goto('/projects/alu-8bit');
   await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
+  await page.goto('/projects/alu-8bit');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/riscv-pipelined-core');
 });
 
 test('section headings are numbered without changing their names', async ({ page }) => {
@@ -86,4 +86,24 @@ test('a code block sits flush under its file-name header', async ({ page }) => {
   const head = (await page.locator('.code-head').first().boundingBox())!;
   const code = (await page.locator('.code-frame > pre').first().boundingBox())!;
   expect(code.y).toBeCloseTo(head.y + head.height, 0);
+});
+
+test('on a phone the outline is a collapsed list above the text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/riscv-pipelined-core');
+  const details = page.locator('details.outline-m');
+  await expect(details).toBeVisible();
+  await expect(details).not.toHaveAttribute('open');
+  await details.locator('summary').click();
+  await expect(details.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
+  await details.getByRole('link', { name: 'Results' }).click();
+  await expect(page).toHaveURL(/#results$/);
+  await expect(page.getByRole('navigation', { name: 'Outline' })).toBeHidden();
+});
+
+test('on a wide screen only the side outline shows', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(page.locator('details.outline-m')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Outline' })).toBeVisible();
 });

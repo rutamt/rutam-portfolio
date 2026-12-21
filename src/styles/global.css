@@ -231,6 +231,28 @@ a {
 .astro-code .line:last-child::before { padding-bottom: 0.75rem; }
 .astro-code .line:first-child { padding-top: 0; }
 
+/* Printing: the page's content on paper, without the editor around it */
+@media print {
+  .site-header,
+  .skip,
+  .titlebar,
+  .side-tree,
+  .statusbar,
+  .actions,
+  .outline,
+  .outline-m,
+  .next { display: none !important; }
+
+  body { background: var(--surface); }
+  /* !important: the layout's own .ws and .pane-body rules load after this file */
+  .ws { display: block !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  .pane-body { padding: 0 !important; }
+  .runs tr,
+  .code-frame,
+  figure { break-inside: avoid; }
+  .ws.intro .pane-body { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
