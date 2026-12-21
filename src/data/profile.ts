@@ -1,17 +1,8 @@
-import type { Fact } from '../lib/projects';
-
 // Everything about Rutam that isn't a project. Projects live in content/projects/.
 export const profile = {
   name: 'Rutam Tasgaonkar',
   role: 'RTL design & EDA tooling',
-  bio: 'Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.',
-  /** the "whoami" table in the home hero */
-  facts: [
-    { label: 'focus', value: 'RTL design, FPGA, EDA tools' },
-    { label: 'school', value: 'Purdue, B.S. Computer Engineering' },
-    { label: 'languages', value: 'Verilog, SystemVerilog, Python, Tcl, C' },
-    { label: 'leads', value: 'Electrical subteam of 15, Autonomous Motorsports Purdue' },
-  ] satisfies Fact[],
+  bio: 'Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it. I also lead a 15-engineer electrical subteam at Autonomous Motorsports Purdue.',
   /** meta description for search results; names the person and the keywords people search */
   seoDescription:
     'Rutam Tasgaonkar is a Purdue computer engineering student who designs digital hardware in Verilog and SystemVerilog and builds EDA tools. See his RTLMake, FPGA and RISC-V projects.',
@@ -22,11 +13,8 @@ export const profile = {
     email: 'tasgaonkar.rutam@gmail.com',
   },
   resumePath: '/resume/Rutam_Tasgaonkar_Resume.pdf',
-  about: [
-    'I’m a computer engineering student at Purdue focused on digital design, RTL, and FPGA systems. I mostly write Verilog and SystemVerilog, plus Python and C.',
-    'Outside class I build RTLMake and lead an electrical subteam on an autonomous race car.',
-    'I’m from Richmond, VA. I like high-speed hardware, EVs, F1, the NBA, the NFL, Purdue sports, reading, and food.',
-  ],
+  /** one personal line, shown under Education on Home */
+  outside: 'I’m from Richmond, VA. I like high-speed hardware, EVs, F1, the NBA, the NFL, Purdue sports, reading, and food.',
 };
 
 export interface ExperienceItem {
@@ -36,7 +24,8 @@ export interface ExperienceItem {
   start: string;
   /** 'YYYY-MM', or null for a current position */
   end: string | null;
-  summary: string;
+  /** what was done, in the order a reader should see it */
+  points: string[];
 }
 
 /** tag buttons on /projects, in this order; every project still lists all its tags as keywords */
@@ -48,21 +37,33 @@ export const experience: ExperienceItem[] = [
     org: 'SoC Extension Technologies (Vertically Integrated Projects), Purdue',
     start: '2026-08',
     end: null,
-    summary: 'Designed the 16-state Moore FSM game controller in SystemVerilog for a 4-person FPGA Simon game; wrote the top level integrating 5 teammate modules, 3 self-checking testbenches, and brought it up on a Basys 3.',
+    points: [
+      'Designed a 16-state Moore FSM game controller in SystemVerilog for a 4-person team building an FPGA Simon game, playable for up to 99 rounds on a Basys 3.',
+      'Wrote the top level integrating 5 teammate modules with a display digit multiplexer, plus the score counter.',
+      'Wrote 3 self-checking testbenches for the controller, score counter and full design, with a 5-round pin-level test.',
+      'Brought the design up on the board with scripted Vivado build and programming flows and pin constraints.',
+    ],
   },
   {
     role: 'Electrical Subteam Lead',
     org: 'Autonomous Motorsports Purdue',
     start: '2026-01',
     end: null,
-    summary: 'Leads 15 engineers across a custom BMS and an inertial reference system; designed an anti-spark PCB that cut inrush current by 90%.',
+    points: [
+      'Designed the schematic and selected switching MOSFETs for a team-built anti-spark PCB that cut battery-connection inrush current by 90%.',
+      'Led a 15-engineer electrical subteam across 2 projects: a custom BMS and an inertial reference system.',
+      'Coordinated hardware milestones across both projects, keeping deliverables on schedule for vehicle testing.',
+    ],
   },
   {
     role: 'Programmer',
     org: 'Google Developer Group, Purdue',
     start: '2025-08',
     end: null,
-    summary: 'Python RAG pipelines over team wikis; real-time sync for a Firebase + Gemini app.',
+    points: [
+      'Built Python retrieval-augmented generation (RAG) pipelines that ground LLM answers in internal team wikis.',
+      'Developed real-time synchronization features for a Firebase and Google Gemini app with a cross-functional team.',
+    ],
   },
 ];
 

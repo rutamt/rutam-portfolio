@@ -11,7 +11,7 @@ test('lists projects as files, in tree order', async ({ page }) => {
 });
 
 test('pages have no breadcrumb line', async ({ page }) => {
-  for (const path of ['/', '/projects', '/projects/uart-controller', '/about', '/resume']) {
+  for (const path of ['/', '/projects', '/projects/uart-controller', '/resume']) {
     await page.goto(path);
     await expect(page.locator('.crumb')).toHaveCount(0);
   }
@@ -39,9 +39,9 @@ test('on Windows the title bar has caption buttons instead of lights', async ({ 
 });
 
 test('the header is a logo and plain links', async ({ page }) => {
-  await page.goto('/about');
+  await page.goto('/projects');
   const header = page.locator('header');
-  await expect(header.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Home', 'Projects', 'About', 'Resume']);
+  await expect(header.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Home', 'Projects', 'Resume']);
   const logo = header.getByRole('link', { name: 'Rutam Tasgaonkar, home' });
   await expect(logo.locator('svg')).toBeVisible();
   await logo.click();
@@ -128,7 +128,7 @@ test('the home page fades in; other pages do not', async ({ page }) => {
   const animation = () => page.locator('.side-tree a').first().evaluate((a) => getComputedStyle(a).animationName);
   await page.goto('/');
   expect(await animation()).toBe('fade-in');
-  await page.goto('/about');
+  await page.goto('/resume');
   expect(await animation()).toBe('none');
 });
 
@@ -143,7 +143,7 @@ test('about/ holds the resume, which opens the viewer', async ({ page }) => {
 
 test('links that leave the site open a new tab; links within it do not', async ({ page }) => {
   const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
-  for (const path of ['/', '/projects', '/about', '/resume', ...slugs.map((s) => `/projects/${s}`)]) {
+  for (const path of ['/', '/projects', '/resume', ...slugs.map((s) => `/projects/${s}`)]) {
     await page.goto(path);
     const wrong = await page.locator('a[href]').evaluateAll((links) =>
       links
@@ -165,7 +165,7 @@ test('the title bar names the open file, and home has a status bar', async ({ pa
   await page.goto('/projects/riscv-pipelined-core');
   await expect(page.locator('.titlebar .title')).toHaveText('riscv_core.v');
   await expect(page.locator('.pane .statusbar span')).toHaveText(['Ln 1, Col 1', 'UTF-8', 'Verilog']);
-  await page.goto('/about');
+  await page.goto('/resume');
   await expect(page.locator('.pane .statusbar')).toHaveCount(0);
 });
 
@@ -207,7 +207,7 @@ test('the header shows the name everywhere except home, where the h1 already doe
   await page.goto('/');
   await expect(page.locator('.brand span')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Rutam Tasgaonkar, home' })).toBeVisible();
-  await page.goto('/about');
+  await page.goto('/resume');
   await expect(page.locator('.brand span')).toHaveText('Rutam Tasgaonkar');
 });
 

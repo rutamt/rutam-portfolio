@@ -6,10 +6,12 @@ test('answers who, what and contact', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rutam Tasgaonkar');
   await expect(page.getByText('RTL design & EDA tooling').first()).toBeVisible();
-  const readme = page.locator('#readme');
-  await expect(readme.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
-  await expect(readme.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
-  await expect(readme.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
+  // one set of contact icons, in the footer
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCount(1);
+  const footer = page.locator('footer');
+  await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
+  await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
+  await expect(footer.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
 });
 
 const rows = (page: Page) => page.locator('#readme .runs tbody tr');
@@ -23,8 +25,8 @@ test('features three projects with proof', async ({ page }) => {
 
 test('experience names what was built, not what was planned', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.exp li').first()).toContainText('16-state Moore FSM');
-  await expect(page.locator('.exp li').first()).not.toContainText('Architected');
+  await expect(page.locator('.exp > li').first()).toContainText('16-state Moore FSM');
+  await expect(page.locator('.exp > li').first()).not.toContainText('Architected');
 });
 
 test('the hero leads with projects, not the resume', async ({ page }) => {
@@ -32,9 +34,8 @@ test('the hero leads with projects, not the resume', async ({ page }) => {
   const cta = page.locator('#readme .cta a');
   await expect(cta).toHaveText(['See all projects']);
   await expect(cta).toHaveAttribute('href', '/projects');
-  await expect(page.locator('#readme .facts caption')).toHaveText('whoami');
-  await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'leads']);
-  await expect(page.locator('#readme .facts td').last()).toContainText('15');
+  await expect(page.locator('#readme .facts')).toHaveCount(0);
+  await expect(page.locator('#readme .bio')).toContainText('15-engineer electrical subteam');
 });
 
 test('design runs stack on a phone', async ({ page }) => {
@@ -84,20 +85,23 @@ test('publishes no GPA or graduation year, and lists experience', async ({ page 
   }
 });
 
-test('on a phone the featured projects come before the whoami table, and the file list closes the window', async ({ page }) => {
+test('on a phone the featured projects are in the first screen, and the file list closes the window', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  const runs = (await page.locator('#readme .runs').boundingBox())!;
-  const facts = (await page.locator('#readme .facts').boundingBox())!;
-  expect(runs.y).toBeLessThan(facts.y);
-  // the first featured project is in the first screen
   const first = (await page.locator('#readme .runs tbody tr').first().boundingBox())!;
   expect(first.y + first.height).toBeLessThanOrEqual(844);
   const tree = (await page.locator('nav.side-tree').boundingBox())!;
   const pane = (await page.locator('.pane').boundingBox())!;
   expect(tree.y).toBeGreaterThan(pane.y);
-  // button and contact icons share a row
-  const cta = (await page.locator('#readme .cta a').boundingBox())!;
-  const icon = (await page.locator('#readme .contact a').first().boundingBox())!;
-  expect(Math.abs(cta.y + cta.height / 2 - (icon.y + icon.height / 2))).toBeLessThan(cta.height);
+  await expect(page.locator('#readme .contact')).toHaveCount(0);
+});
+
+test('experience lists what was done, and Education and Outside class sit by Skills', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.exp > li')).toHaveCount(3);
+  await expect(page.locator('.exp > li').first().locator('.pts li')).toHaveCount(4);
+  const side = page.locator('section', { has: page.getByRole('heading', { name: 'Skills' }) });
+  await expect(side.getByRole('heading')).toHaveText(['Skills', 'Education', 'Outside class']);
+  await expect(side).toContainText('Purdue University');
+  await expect(side).toContainText('Richmond, VA');
 });

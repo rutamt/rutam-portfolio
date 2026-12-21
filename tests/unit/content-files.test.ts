@@ -52,16 +52,20 @@ test.each(projects)('$slug has a short run summary', ({ data }) => {
 
 test.each(projects)('$slug code blocks name their file and source', ({ body }) => {
   const fences = body.match(/^```\S+.*$/gm) ?? [];
-  for (const fence of fences) expect(fence).toMatch(/^```\w+ title="[^"]+" source="https:\/\/[^"]+"( highlight="[\d,-]+")?( caption="[^"]+")?$/);
+  for (const fence of fences) expect(fence).toMatch(/^```[\w-]+ title="[^"]+" source="https:\/\/[^"]+"( highlight="[\d,-]+")?( caption="[^"]+")?$/);
   expect(body).not.toMatch(/^Source: \[/m);
 });
 
 test.each(projects)('$slug highlights point at real lines and are explained by a caption', ({ body }) => {
-  for (const [, open, code] of body.matchAll(/^(```\w+ [^\n]*)\n([\s\S]*?)^```$/gm)) {
+  for (const [, open, code] of body.matchAll(/^(```[\w-]+ [^\n]*)\n([\s\S]*?)^```$/gm)) {
     const highlight = open.match(/highlight="([^"]+)"/)?.[1];
     if (!highlight) continue;
     const lineCount = code.replace(/\n$/, '').split('\n').length;
     for (const n of parseLineRanges(highlight)) expect(n).toBeLessThanOrEqual(lineCount);
     expect(open).toMatch(/caption="Highlighted: /);
   }
+});
+
+test.each(projects)('$slug does not repeat its toolchain in the body', ({ body }) => {
+  expect(body).not.toMatch(/^Toolchain:/m);
 });

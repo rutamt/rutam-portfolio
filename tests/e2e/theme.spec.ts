@@ -57,6 +57,6 @@ test('the theme button is an icon for the theme you would switch to', async ({ p
 });
 
 test('the name in the header is set in Space Grotesk', async ({ page }) => {
-  await page.goto('/about');
+  await page.goto('/resume');
   await expect(page.locator('.brand span')).toHaveCSS('font-family', /Space Grotesk/);
 });

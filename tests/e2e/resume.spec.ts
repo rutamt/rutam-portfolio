@@ -7,20 +7,15 @@ const inlinePdf = (page: Page, supported: boolean) =>
   page.addInitScript((value) => Object.defineProperty(navigator, 'pdfViewerEnabled', { get: () => value }), supported);
 
 test('every resume link opens the viewer instead of downloading', async ({ page }) => {
-  await page.goto('/about');
-  const links = [
-    page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Resume' }),
-    page.getByRole('link', { name: 'View resume' }),
-  ];
-  for (const link of links) {
-    await expect(link).toHaveAttribute('href', '/resume');
-    await expect(link).not.toHaveAttribute('download');
-  }
-  await links[0].click();
+  await page.goto('/');
+  const link = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Resume' });
+  await expect(link).toHaveAttribute('href', '/resume');
+  await expect(link).not.toHaveAttribute('download');
+  await link.click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Resume');
-  await expect(links[0]).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute('download', '');
+  await expect(link).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Open in a new tab' })).toHaveAttribute('href', pdf);
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveCount(0);
 });
 
 test('desktop uses the browser PDF viewer', async ({ page }) => {
@@ -55,7 +50,7 @@ test('without JavaScript the PDF links still work', async ({ browser }) => {
   await context.close();
 });
 
-test('the resume sits high: new-tab link beside the title, download under the document', async ({ page }) => {
+test('the resume sits high: the new-tab link sits beside the title', async ({ page }) => {
   await inlinePdf(page, true);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/resume');
@@ -63,9 +58,7 @@ test('the resume sits high: new-tab link beside the title, download under the do
   const title = await box(page.locator('h1'));
   const newTab = await box(page.getByRole('link', { name: 'Open in a new tab' }));
   const viewer = await box(page.locator('.viewer'));
-  const download = await box(page.getByRole('link', { name: 'Download PDF' }));
   expect(newTab.y).toBeLessThan(title.y + title.height);
   expect(newTab.x).toBeGreaterThan(title.x + title.width);
   expect(viewer.y).toBeLessThan(300);
-  expect(download.y).toBeGreaterThanOrEqual(viewer.y + viewer.height);
 });

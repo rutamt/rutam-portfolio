@@ -42,7 +42,7 @@ Teammates wrote the button input, timer, LFSR, sequence memory and display decod
 
 The FSM accepts a press only while it is waiting for one. A wrong button, two buttons at once or a timeout ends the game:
 
-```systemverilog title="simon_fsm.sv" source="https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv" highlight="4,6" caption="Highlighted: the two ways out of IN_WAIT to GAME_OVER, a wrong or simultaneous press and a timeout."
+```system-verilog title="simon_fsm.sv" source="https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv" highlight="4,6" caption="Highlighted: the two ways out of IN_WAIT to GAME_OVER, a wrong or simultaneous press and a timeout."
 IN_WAIT: begin
     if (press != '0) begin
         if (press == expected) next = IN_OK;
@@ -55,7 +55,7 @@ end
 
 <Figure src="/projects/simon-game/fsm_diagram.png" alt="Simon game state machine with 16 states, running from IDLE through starting a round, playing the light sequence and checking button presses, to the next round or GAME_OVER." rtlmake>The 16-state game FSM. </Figure>
 
-Toolchain: SystemVerilog, Icarus Verilog, GTKWave, Vivado. `make bit` builds the bitstream and stops if timing is not met.
+`make bit` builds the bitstream and stops if timing is not met.
 
 ## Results
 

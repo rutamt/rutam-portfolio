@@ -1,0 +1,34 @@
+---
+import { findHeadshot } from '../lib/headshot';
+import { profile } from '../data/profile';
+
+const file = findHeadshot();
+---
+
+{file && (
+  <figure class="headshot">
+    <img src={`/${file}`} alt={`Photo of ${profile.name}`} width="600" height="750" fetchpriority="high" />
+    <figcaption class="mono">{file}</figcaption>
+  </figure>
+)}
+
+<style>
+  .headshot { margin: 0; }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 4px 4px 0 0;
+  }
+  figcaption {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+</style>

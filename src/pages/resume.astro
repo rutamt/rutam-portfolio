@@ -9,7 +9,6 @@ import { profile } from '../data/profile';
     <a href={profile.resumePath} target="_blank" rel="noopener">Open in a new tab</a>
   </div>
   <div class="viewer" data-resume={profile.resumePath}></div>
-  <p class="download"><a class="btn" href={profile.resumePath} download>Download PDF</a></p>
 </WorkspaceLayout>
 
 <script>
@@ -29,10 +28,6 @@ import { profile } from '../data/profile';
   .pane .head h1 {
     font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.05;
-  }
-
-  .download {
-    margin-top: 1.25rem;
   }
 
   .viewer {

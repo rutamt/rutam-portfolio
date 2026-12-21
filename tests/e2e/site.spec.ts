@@ -1,13 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const resume = '/resume/Rutam_Tasgaonkar_Resume.pdf';
 
-test('about page offers the resume and no private details', async ({ page, request }) => {
-  await page.goto('/about');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('About');
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('link', { name: 'View resume' })).toHaveAttribute('href', '/resume');
-  await expect(page.locator('.pane')).toContainText('Purdue University');
+test('the resume PDF is served, and the site shows no private details', async ({ page, request }) => {
+  await page.goto('/');
   await expect(page.locator('body')).not.toContainText(/GPA|3\.76|2029/);
   const response = await request.get(resume);
   expect(response.status()).toBe(200);
@@ -25,4 +22,10 @@ test('search engines get a sitemap and robots file', async ({ request }) => {
   expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
   expect(await (await request.get('/robots.txt')).text()).toMatch(/Sitemap: https:\/\/\S+\/sitemap-index\.xml/);
   expect((await request.get('/favicon.svg')).status()).toBe(200);
+});
+
+test('the old About page is gone, and its address redirects home', async ({ page }) => {
+  expect(readFileSync('public/_redirects', 'utf8')).toMatch(/^\/about \/ 301$/m);
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(['Home', 'Projects', 'Resume']);
 });
