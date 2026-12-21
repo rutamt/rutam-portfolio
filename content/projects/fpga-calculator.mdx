@@ -2,11 +2,11 @@
 title: Basys 3 FPGA Calculator
 date: 2026-07-11
 summary: Switch-and-button calculator running on a Basys 3 with a flicker-free multiplexed 4-digit display and a scripted Vivado build.
-highlight: Flicker-free 4-digit display
+highlight: ~95 Hz refresh (computed from RTL)
 tags: [Verilog, FPGA, Tcl, Vivado]
 role: Solo
 runSummary:
-  - { label: "result", value: "Runs on a Basys 3 with a flicker-free 4-digit display" }
+  - { label: "result", value: "Runs on a Basys 3; about 95 Hz display refresh (computed from the RTL)" }
   - { label: "toolchain", value: "Verilog, Vivado, Tcl (reproducible scripted build)" }
 status: hardware
 statusLabel: runs on FPGA
@@ -72,4 +72,5 @@ Toolchain: Verilog, Vivado, Tcl. A Tcl script rebuilds the Vivado project, so th
 
 - Runs on a Basys 3 board.
 - Shows four digits with no visible flicker.
+- A 20-bit counter picks the digit, so the four-digit display refreshes at about 95 Hz. This is computed from the RTL and the board's 100 MHz clock, not measured.
 - Pairs ALU-style arithmetic with the display logic in one design.

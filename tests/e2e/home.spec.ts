@@ -17,7 +17,7 @@ const rows = (page: Page) => page.locator('#readme .runs tbody tr');
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
   await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'FPGA Simon Game']);
-  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', 'Self-checking assembly tests', '16-state FSM, 5-round pin-level test']);
+  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', '61 unit checks pass, 9 testbenches', '10 testbenches, all passing']);
   await expect(page.locator('#readme .runs').getByRole('link', { name: 'All 7 projects' })).toHaveAttribute('href', '/projects');
 });
 

@@ -2,13 +2,13 @@
 title: FPGA Simon Game
 date: 2026-08-01
 summary: Simon memory game playable on a Basys 3, built by a team of four. I wrote the game FSM and top-level integration in SystemVerilog and did board bring-up.
-highlight: 16-state FSM, 5-round pin-level test
+highlight: 10 testbenches, all passing
 tags: [SystemVerilog, FPGA, Vivado, Verification]
 role: Team of 4, control FSM and integration
 runSummary:
   - { label: "result", value: "Playable on a Basys 3" }
   - { label: "my part", value: "Game FSM, top-level integration, testbenches, Vivado build and bring-up" }
-  - { label: "verification", value: "Top-level testbench plays five rounds through the board pins" }
+  - { label: "verification", value: "10 testbenches pass; the top level plays five rounds through the board pins" }
   - { label: "toolchain", value: "SystemVerilog, Icarus Verilog, GTKWave, Vivado" }
 status: hardware
 statusLabel: runs on FPGA
@@ -64,6 +64,7 @@ Toolchain: SystemVerilog, Icarus Verilog, GTKWave, Vivado. `make bit` builds the
 </Figure>
 
 - The game is playable on a Basys 3 board.
+- Ten testbenches pass: one for each RTL module plus the full-chip test. The LFSR is checked over its full 65,535-state period.
 - A top-level testbench drives only the board pins: it plays five rounds, presses a wrong button on purpose, then checks the score and high score on the display.
 
 <Figure src="/projects/simon-game/waveform.png" alt="Waveform of round 3 of the Simon game, where three LEDs light in turn, the matching buttons are pressed in the same order, and the score rises from 2 to 3.">Testbench waveform of round 3. </Figure>

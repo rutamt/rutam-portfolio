@@ -2,12 +2,12 @@
 title: 5-Stage Pipelined RISC-V Core
 date: 2026-08-13
 summary: Synthesizable RV32I subset core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
-highlight: Self-checking assembly tests
+highlight: 61 unit checks pass, 9 testbenches
 tags: [Verilog, RISC-V, FPGA, Tcl, Vivado, Verification]
 role: Solo
 runSummary:
   - { label: "result", value: "Runs on a Basys 3 (Artix-7)" }
-  - { label: "verification", value: "Directed RISC-V assembly in self-checking, cycle-accurate testbenches" }
+  - { label: "verification", value: "61 unit checks in 9 testbenches, plus directed assembly programs end to end" }
   - { label: "toolchain", value: "Verilog, Vivado, Tcl (scripted synthesis and implementation)" }
 status: hardware
 statusLabel: runs on FPGA
@@ -63,6 +63,7 @@ Toolchain: Verilog, Vivado, Tcl. Synthesis and implementation are scripted with 
   Animation of the core single-stepping on a Basys 3.
 </Figure>
 
+- Nine unit testbenches, one per block (ALU, branch unit, control unit, data memory, forwarding unit, hazard unit, immediate generator, PC and register file), pass 61 checks.
 - Verified with directed RISC-V assembly programs in self-checking, cycle-accurate testbenches.
 - Synthesized and implemented in Vivado.
 - Brought up on a Basys 3 board (Artix-7).
