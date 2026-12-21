@@ -1,11 +1,9 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
-import Crumb from '../components/Crumb.astro';
 import { profile } from '../data/profile';
 ---
 
-<WorkspaceLayout title={`Resume, ${profile.name}`} description={`Resume of ${profile.name}, ${profile.role}.`} tab="resume.pdf">
-  <Crumb path="about / resume.pdf" />
+<WorkspaceLayout title={`Resume, ${profile.name}`} description={`Resume of ${profile.name}, ${profile.role}.`} file="resume.pdf">
   <div class="head">
     <h1>Resume</h1>
     <a href={profile.resumePath} target="_blank" rel="noopener">Open in a new tab</a>

@@ -8,7 +8,7 @@
 The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering student who does RTL design (Verilog/SystemVerilog, FPGA) and builds EDA tools.
 
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
-- **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
+- **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page. A Mac- or Windows-style title bar (chosen by the visitor's OS) names the open file; there are no file tabs. The header shows the name on every page except home, where the h1 already does. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Workers hosting (static assets only).
 - **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The design mockups live in `design/` on Rutam's machine only (git-ignored).
 
@@ -20,7 +20,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-comment color override in `astro.config.mjs`.
 5. **Keep it accessible:** WCAG AA contrast, visible focus, one `h1` per page, `prefers-reduced-motion` respected.
 6. **Links that leave the site** get `target="_blank" rel="noopener"` (links in case-study text get it from `ContentLink.astro`).
-7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for tabs, tree, dates, tags, status, and code.
+7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for the title bar, tree, dates, tags, status, and code.
 8. **Run `npm test` before you say you're done.**
 
 ## Commands
@@ -65,7 +65,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
 | Tag filter buttons on /projects | `src/data/profile.ts` → `filterTags` |
-| Home "project summary" facts | `src/data/profile.ts` → `profile.facts` |
+| Home "whoami" facts | `src/data/profile.ts` → `profile.facts` |
 | About page paragraphs | `src/data/profile.ts` → `profile.about` |
 | Experience entries | `src/data/profile.ts` → `experience` (`start`/`end` as `YYYY-MM`, `end: null` = now) |
 | Education | `src/data/profile.ts` → `education` |

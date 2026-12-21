@@ -5,7 +5,7 @@ export const profile = {
   name: 'Rutam Tasgaonkar',
   role: 'RTL design & EDA tooling',
   bio: 'Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.',
-  /** the "project summary" table in the home hero */
+  /** the "whoami" table in the home hero */
   facts: [
     { label: 'focus', value: 'RTL design, FPGA, EDA tools' },
     { label: 'school', value: 'Purdue, B.S. Computer Engineering' },

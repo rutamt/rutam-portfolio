@@ -32,7 +32,7 @@ test('the hero leads with projects, not the resume', async ({ page }) => {
   const cta = page.locator('#readme .cta a');
   await expect(cta).toHaveText(['See all projects']);
   await expect(cta).toHaveAttribute('href', '/projects');
-  await expect(page.locator('#readme .facts caption')).toHaveText('project summary');
+  await expect(page.locator('#readme .facts caption')).toHaveText('whoami');
   await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'leads']);
   await expect(page.locator('#readme .facts td').last()).toContainText('15');
 });

@@ -1,6 +1,5 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
-import Crumb from '../components/Crumb.astro';
 import ContactIcons from '../components/ContactIcons.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import SkillsList from '../components/SkillsList.astro';
@@ -33,9 +32,8 @@ const jsonLd = [
 ];
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} tab="readme.md · project summary" tabShort="readme.md" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} file="readme.md" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
   <div id="readme">
-    <Crumb path="about / readme.md" />
     <div class="hero">
       <div>
         <h1 tabindex="-1">{profile.name}</h1>
@@ -48,7 +46,7 @@ const jsonLd = [
         </p>
         </div>
       </div>
-      <FactTable caption="project summary" facts={profile.facts} />
+      <FactTable caption="whoami" facts={profile.facts} />
     </div>
     <DesignRuns projects={projects} total={all.length} />
   </div>
@@ -72,7 +70,6 @@ const jsonLd = [
   .contact a { overflow-wrap: anywhere; }
   /* on a laptop the whole first screen fits: hero, then the runs table */
   @media (min-width: 64rem) {
-    #readme :global(.crumb) { margin-bottom: 0.75rem; }
     #readme :global(h1) { font-size: clamp(2.75rem, 5vw, 3.75rem); }
     .role { margin-top: 0.5rem; }
     .bio { margin-top: 0.5rem; }
