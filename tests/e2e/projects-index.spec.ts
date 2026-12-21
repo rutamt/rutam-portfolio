@@ -43,3 +43,25 @@ test('without JavaScript shows every row and no filter', async ({ browser }) => 
   await expect(page.locator('[data-filter]')).toBeHidden();
   await context.close();
 });
+
+test('a row never repeats its highlight in its summary', async ({ page }) => {
+  await page.goto('/projects');
+  for (const row of await page.locator('.proj > li').all()) {
+    const highlight = (await row.locator('p b').innerText()).replace(/\.$/, '');
+    const summary = (await row.locator('p').innerText()).slice(highlight.length + 1);
+    expect(summary).not.toContain(highlight);
+  }
+});
+
+test('offers a short list of tag filters', async ({ page }) => {
+  await page.goto('/projects');
+  await expect(page.locator('[data-filter] button')).toHaveText([
+    'All (7)', 'Verilog (5)', 'SystemVerilog (1)', 'FPGA (3)', 'RISC-V (1)', 'Verification (3)', 'EDA (1)',
+  ]);
+});
+
+test('an old tag link that is no longer a filter shows everything', async ({ page }) => {
+  await page.goto('/projects?tag=tcl');
+  await expect(page.locator('[data-count]')).toHaveText('7 projects');
+  await expect(page.locator('[data-filter] button[aria-pressed="true"]')).toHaveText('All (7)');
+});

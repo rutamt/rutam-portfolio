@@ -1,8 +1,20 @@
+import type { Fact } from '../lib/projects';
+
 // Everything about Rutam that isn't a project. Projects live in content/projects/.
 export const profile = {
   name: 'Rutam Tasgaonkar',
   role: 'RTL design & EDA tooling',
   bio: 'Computer engineering student at Purdue. I design digital hardware in Verilog and SystemVerilog, and build the tools to draw and simulate it.',
+  /** the "project summary" table in the home hero */
+  facts: [
+    { label: 'focus', value: 'RTL design, FPGA, EDA tools' },
+    { label: 'school', value: 'Purdue, B.S. Computer Engineering' },
+    { label: 'languages', value: 'Verilog, SystemVerilog, Python, Tcl, C' },
+    { label: 'leads', value: 'Electrical subteam of 15, Autonomous Motorsports Purdue' },
+  ] satisfies Fact[],
+  /** meta description for search results; names the person and the keywords people search */
+  seoDescription:
+    'Rutam Tasgaonkar is a Purdue computer engineering student who designs digital hardware in Verilog and SystemVerilog and builds EDA tools. See his RTLMake, FPGA and RISC-V projects.',
   location: 'West Lafayette, IN',
   links: {
     github: 'https://github.com/rutamt',
@@ -27,13 +39,16 @@ export interface ExperienceItem {
   summary: string;
 }
 
+/** tag buttons on /projects, in this order; every project still lists all its tags as keywords */
+export const filterTags = ['Verilog', 'SystemVerilog', 'FPGA', 'RISC-V', 'Verification', 'EDA'];
+
 export const experience: ExperienceItem[] = [
   {
     role: 'SoC Design Engineer',
     org: 'SoC Extension Technologies (Vertically Integrated Projects), Purdue',
     start: '2026-08',
     end: null,
-    summary: 'Architected the top-level control FSM for a 4-person FPGA Simon game; defined interfaces to LFSR memory, input debouncers and display drivers.',
+    summary: 'Designed the 16-state Moore FSM game controller in SystemVerilog for a 4-person FPGA Simon game; wrote the top level integrating 5 teammate modules, 3 self-checking testbenches, and brought it up on a Basys 3.',
   },
   {
     role: 'Electrical Subteam Lead',

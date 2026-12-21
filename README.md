@@ -44,7 +44,7 @@ Workers & Pages → Create → import the Git repository, then:
 
 | Setting | Value |
 |---|---|
-| Project name | `rutam-portfolio` (must match `name` in `wrangler.jsonc`) |
+| Project name | `portfolio` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 | Root directory | `/` |

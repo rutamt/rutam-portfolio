@@ -16,6 +16,7 @@ const current = activeTab(Astro.url.pathname);
 <nav class="side-tree" aria-label="Files">
   <details class="tree" open>
     <summary>files ({ordered.length + 2})</summary>
+    <p class="tree-head">sources</p>
     <p class="group">about/</p>
     <ul>
       <li style="--i:0">
@@ -34,7 +35,8 @@ const current = activeTab(Astro.url.pathname);
             data-slug={id}
             aria-current={currentSlug === id ? 'page' : undefined}
           >
-            {treeFileName(id, data.fileName)}
+            <span class:list={['dot', data.status]} aria-hidden="true"></span>
+            {treeFileName(id, data.fileName, data.tags)}
           </a>
         </li>
       ))}
@@ -60,11 +62,24 @@ const current = activeTab(Astro.url.pathname);
   }
 
   .tree {
-    padding: 0.75rem 0;
+    padding: 0 0 0.75rem;
   }
 
   summary {
     display: none;
+  }
+
+  .tree-head {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    /* same height as the tab bar, so the two rules line up */
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.4rem;
   }
 
   .group {
@@ -86,6 +101,13 @@ const current = activeTab(Astro.url.pathname);
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: background-color 0.15s, color 0.15s;
+  }
+
+  a[data-slug] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 1.5rem;
   }
 
   a:focus-visible {
@@ -111,6 +133,10 @@ const current = activeTab(Astro.url.pathname);
 
     .tree {
       padding: 0;
+    }
+
+    .tree-head {
+      display: none;
     }
 
     summary {

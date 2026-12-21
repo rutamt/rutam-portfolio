@@ -38,3 +38,19 @@ test('case studies make no unbacked authorship or reuse claims', () => {
   expect(body('rtlmake')).not.toMatch(/myself/);
   expect(body('alu-8bit')).not.toMatch(/calculator/);
 });
+
+test.each(projects)('$slug has a short run summary', ({ data }) => {
+  expect(Array.isArray(data.runSummary)).toBe(true);
+  expect(data.runSummary.length).toBeGreaterThanOrEqual(1);
+  expect(data.runSummary.length).toBeLessThanOrEqual(4);
+  for (const row of data.runSummary) {
+    expect(row.label.length).toBeLessThanOrEqual(16);
+    expect(row.value.length).toBeLessThanOrEqual(90);
+  }
+});
+
+test.each(projects)('$slug code blocks name their file and source', ({ body }) => {
+  const fences = body.match(/^```\S+.*$/gm) ?? [];
+  for (const fence of fences) expect(fence).toMatch(/^```\w+ title="[^"]+" source="https:\/\/[^"]+"$/);
+  expect(body).not.toMatch(/^Source: \[/m);
+});

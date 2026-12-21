@@ -1,10 +1,13 @@
 ---
 title: 8-Bit ALU
-date: 2026-01-01
+date: 2026-05-30
 summary: Combinational 8-bit ALU with arithmetic, logic and shift operations, simulated with a test case for each operation.
 highlight: 16 operations
 tags: [Verilog, Datapath]
 role: Solo
+runSummary:
+  - { label: "verification", value: "One test case for each of the 16 operations, plus an unknown select code" }
+  - { label: "toolchain", value: "Verilog, Icarus Verilog on EDA Playground" }
 status: simulation
 githubUrl: https://github.com/rutamt/ALU8Bit
 ---
@@ -44,7 +47,7 @@ The truth table for the select code:
 
 The operation select is four bits wide. A single case statement picks the result, and because the block has no clock, the output follows the inputs directly:
 
-```verilog
+```verilog title="ALU.v" source="https://github.com/rutamt/ALU8Bit/blob/main/ALU.v"
   always @(*) begin
     case(sel)
       4'b0000: result =  8'b00000000; //Clear
@@ -67,8 +70,6 @@ The operation select is four bits wide. A single case statement picks the result
     endcase
   end
 ```
-
-Source: [ALU.v](https://github.com/rutamt/ALU8Bit/blob/main/ALU.v)
 
 Toolchain: Verilog, Icarus Verilog on EDA Playground.
 

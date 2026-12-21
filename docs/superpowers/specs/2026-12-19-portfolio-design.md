@@ -52,14 +52,14 @@ The site is an editor workspace. A row of **file tabs** is the header. Below it,
 | `--accent` | `#8795ff` | `#4a56d8` | links, active-tab bar, focus ring, primary button |
 | `--accent-soft` | `#38406e` | `#e2e5ff` | selected tree item background |
 | `--on-accent` | `#12162a` | `#ffffff` | text on accent |
-| `--clock` | `#f06ab4` | `#c2388a` | reserved: waveform/clock imagery in figures |
+| `--clock` | `#f06ab4` | `#c2388a` | status `live`; waveform/clock imagery in figures |
 | `--reset` | `#eca84e` | `#a8650f` | reserved: warnings in figures |
-| `--enable` | `#3fc9b8` | `#11806f` | status `live` |
+| `--enable` | `#3fc9b8` | `#11806f` | unused by status (too close to `--ok`) |
 | `--ok` | `#6fd39b` | `#1d8550` | status `hardware` |
 | `--problem` | `#ff8089` | `#c63543` | form/404 error text |
 | `--caution` | `#f2c14e` | `#8f6c00` | status `wip` |
 
-Status → color: `live`=`--enable`, `hardware`=`--ok`, `simulation`=`--accent`, `wip`=`--caution`. Theme default follows `prefers-color-scheme`; toggle persists in `localStorage.theme`.
+Status → color: `live`=`--clock`, `hardware`=`--ok`, `simulation`=`--accent`, `wip`=`--caution`. Theme default follows `prefers-color-scheme`; toggle persists in `localStorage.theme`.
 
 ### 3.3 Type
 - **IBM Plex Sans** — body and UI. Body `1.0625rem/1.6`. Prose measure ≤ 40rem.
@@ -126,7 +126,7 @@ tags: string[]           # required, ≥ 1; display case, e.g. "Verilog"
 role: string             # required, e.g. "Solo"
 status: live | hardware | simulation | wip   # required
 statusLabel: string      # optional override of the default label
-fileName: string         # optional; tree file name; default "<slug with - replaced by _>.sv"
+fileName: string         # optional; tree file name; default "<slug with - replaced by _>.sv" if tagged SystemVerilog, else ".v"
 githubUrl: url           # optional
 liveUrl: url             # optional
 featured: boolean        # default false; featured = shown on home, listed first in tree
@@ -149,17 +149,17 @@ Tree order: featured (newest first), then the rest (newest first).
 
 | slug | title | date | featured | status (label) | highlight | fileName | tags | githubUrl | liveUrl |
 |---|---|---|---|---|---|---|---|---|---|
-| `rtlmake` | RTLMake | 2026-09-01 | yes | live | 1,000+ visitors | `rtlmake.tsx` | TypeScript, React, EDA, Simulation | — (closed source) | https://rtlmake.com |
-| `riscv-pipelined-core` | 5-Stage Pipelined RISC-V Core | 2026-07-01 | yes | hardware ("runs on FPGA") | 5-stage pipeline on a Basys 3 | `riscv_core.sv` | Verilog, RISC-V, FPGA, Tcl, Vivado | https://github.com/rutamt/basic-riscv-processor | — |
-| `uart-controller` | UART Controller | 2026-05-01 | yes | simulation | 16x oversampled receiver | `uart.sv` | Verilog, FSM, Verification | https://github.com/rutamt/UART_verilog | — |
-| `alu-8bit` | 8-Bit ALU | 2026-01-01 | no | simulation | Exhaustively verified | `alu_8bit.sv` | Verilog, Datapath | https://github.com/rutamt/ALU8Bit | — |
-| `binary-to-bcd` | Binary-to-BCD Converter | 2026-01-01 | no | simulation | Verified on all 256 inputs | `binary_to_bcd.sv` | Verilog, Combinational | https://github.com/rutamt/binary-to-bcd | — |
-| `fpga-calculator` | Basys 3 FPGA Calculator | 2026-01-01 | no | hardware ("runs on FPGA") | Flicker-free 4-digit display | `fpga_calculator.sv` | Verilog, FPGA, Tcl, Vivado | https://github.com/rutamt/fpga_calculator | — |
+| `rtlmake` | RTLMake | 2026-09-01 | yes | live | 1,000+ visitors since Oct 2026 | `rtlmake.tsx` | TypeScript, React, EDA, Simulation | — (closed source) | https://rtlmake.com |
+| `riscv-pipelined-core` | 5-Stage Pipelined RISC-V Core | 2026-08-13 | yes | hardware ("runs on FPGA") | Self-checking assembly tests | `riscv_core.v` | Verilog, RISC-V, FPGA, Tcl, Vivado, Verification | https://github.com/rutamt/basic-riscv-processor | — |
+| `uart-controller` | UART Controller | 2026-07-17 | yes | simulation | 16x oversampled receiver | `uart.v` | Verilog, FSM, Verification | https://github.com/rutamt/UART_verilog | — |
+| `alu-8bit` | 8-Bit ALU | 2026-05-30 | no | simulation | Exhaustively verified | `alu_8bit.v` | Verilog, Datapath | https://github.com/rutamt/ALU8Bit | — |
+| `binary-to-bcd` | Binary-to-BCD Converter | 2026-07-12 | no | simulation | Verified on all 256 inputs | `binary_to_bcd.v` | Verilog, Combinational | https://github.com/rutamt/binary-to-bcd | — |
+| `fpga-calculator` | Basys 3 FPGA Calculator | 2026-07-11 | no | hardware ("runs on FPGA") | Flicker-free 4-digit display | `fpga_calculator.v` | Verilog, FPGA, Tcl, Vivado | https://github.com/rutamt/fpga_calculator | — |
 
 All roles: `Solo`. Case-study facts (write prose only from these; invent nothing):
 - **rtlmake:** free browser RTL diagram designer unifying 4 diagram types (RTL, block, state machine, waveform) with basic simulation; 1,000+ visitors; SystemVerilog export from schematics; A* orthogonal wire routing; combinational-loop detection with Tarjan's algorithm; 30+ component library; cycle-by-cycle simulation; 10,000-cycle waveform history; export to 5 formats incl. PDF and LaTeX; GitHub Actions CI running lint, build, ~180 test files (110 unit, 70 browser) on every PR. Closed source: no snippet; screenshot TODO.
 - **riscv-pipelined-core:** synthesizable 32-bit RV32I core in Verilog; 5-stage pipeline (IF/ID/EX/MEM/WB); data forwarding and hazard stalling; verified with directed RISC-V assembly programs in self-checking, cycle-accurate testbenches; Vivado synthesis/implementation automated with Tcl; brought up on a Basys 3 (Artix-7).
-- **uart-controller:** 8-bit UART transceiver; FSM-controlled framing; configurable parity; shift registers; 16x oversampled receiver; parameterized baud divisor; self-checking testbench; random-byte loopback with no dropped frames; debugged serial timing in EPWave; Icarus Verilog.
+- **uart-controller:** 8-bit UART transceiver; FSM-controlled framing; shift registers; 16x oversampled receiver; parameterized baud divisor; self-checking testbench; random-byte loopback with no dropped frames; debugged serial timing in EPWave; Icarus Verilog.
 - **alu-8bit:** combinational; add, sub, AND, OR, XOR, NOT, shifts; flags zero/carry/overflow/negative; exhaustive/randomized testbench vs. a reference model; built with Icarus Verilog on EDA Playground.
 - **binary-to-bcd:** double dabble (shift-and-add-3); 8-bit unsigned in, 3 BCD digits out; combinational; verified across all 256 inputs; drives seven-segment output in other projects.
 - **fpga-calculator:** Basys 3; slide-switch and button input with debouncing; 4-digit multiplexed seven-segment output, flicker-free; pairs the ALU with display logic; scripted, reproducible Vivado build with Tcl.
@@ -167,7 +167,7 @@ All roles: `Solo`. Case-study facts (write prose only from these; invent nothing
 Code snippets: real excerpts (≤ 25 lines, unmodified) from the public repos with a source link; if unreachable, omit and leave `{/* TODO(rutam): add a real snippet */}`. Never present generated code as Rutam's.
 
 ### Experience
-1. SoC Design Engineer — SoC Extension Technologies (Vertically Integrated Projects), Purdue — 2026-08 → now — Architected the top-level control FSM for a 4-person FPGA Simon game; defined interfaces to LFSR memory, input debouncers and display drivers.
+1. SoC Design Engineer — SoC Extension Technologies (Vertically Integrated Projects), Purdue — 2026-08 → now — Designed the 16-state Moore FSM game controller in SystemVerilog for a 4-person FPGA Simon game; wrote the top level integrating 5 teammate modules, 3 self-checking testbenches, and brought it up on a Basys 3.
 2. Electrical Subteam Lead — Autonomous Motorsports Purdue — 2026-01 → now — Leads 15 engineers across a custom BMS and an inertial reference system; designed an anti-spark PCB that cut inrush current by 90%.
 3. Programmer — Google Developer Group, Purdue — 2025-08 → now — Python RAG pipelines over team wikis; real-time sync for a Firebase + Gemini app.
 
@@ -195,6 +195,6 @@ Purdue computer-engineering student focused on digital design, RTL, and FPGA sys
 - 2026-12-19: The theme button is the standard Lucide sun/moon icon (a custom straight-edged pair was tried and rejected). The header name is Space Grotesk Bold.
 - 2026-12-19: The RT mark is a chip package; the tree gains `about/readme.md` (home) above `projects/`, and is no longer sticky (overrides §3.4).
 - 2026-12-19: Rutam's direction, overriding §3–§4 where they differ: a traditional header (RT monogram, Home, Projects, About, Resume) replaces the file tabs; the file tree keeps file names, without status dots, `more` group or legend; status words are neutral with a colored dot; container 92rem, prose measure 44rem.
-- 2026-12-19: Stack approved. RISC-V is 5-stage pipelined. UART has configurable parity. Resume: general version to be supplied (`docs/source/resume-general.pdf`). No availability line. RTLMake closed source. GPA and graduation year removed from the site. Design D3 "Workspace" chosen over notebook/datasheet/schematic/waveform/figures explorations; header tabs and RTLMake palette from Rutam's direction.
+- 2026-12-19: Stack approved. RISC-V is 5-stage pipelined. UART has no parity (repo has none; corrected 2026-12-20). Resume: general version to be supplied (`docs/source/resume-general.pdf`). No availability line. RTLMake closed source. GPA and graduation year removed from the site. Design D3 "Workspace" chosen over notebook/datasheet/schematic/waveform/figures explorations; header tabs and RTLMake palette from Rutam's direction.
 - Deferred: Simon-game VIP work and anti-spark PCB as project pages (see `docs/ROADMAP.md`).
 - 2026-12-20: Home preview pane removed: project links open the case study. The workspace fills the first screen. Cover images moved into the body under captions; RTLMake diagrams are credited.

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const treeLink = (slug: string) => `nav.side-tree a[data-slug="${slug}"]`;
 
@@ -12,11 +12,36 @@ test('answers who, what and contact', async ({ page }) => {
   await expect(readme.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
 });
 
+const rows = (page: Page) => page.locator('#readme .runs tbody tr');
+
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
-  const items = page.locator('#readme .feat > li');
-  await expect(items.locator('a')).toHaveText(['RTLMake', 'FPGA Simon Game', '5-Stage Pipelined RISC-V Core']);
-  await expect(items).toContainText(['1,000+ visitors', '16-state FSM, runs on a Basys 3', '5-stage pipeline on a Basys 3']);
+  await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'FPGA Simon Game']);
+  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', 'Self-checking assembly tests', '16-state FSM, 5-round pin-level test']);
+  await expect(page.locator('#readme .runs').getByRole('link', { name: 'All 7 projects' })).toHaveAttribute('href', '/projects');
+});
+
+test('experience names what was built, not what was planned', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.exp li').first()).toContainText('16-state Moore FSM');
+  await expect(page.locator('.exp li').first()).not.toContainText('Architected');
+});
+
+test('the hero leads with projects, not the resume', async ({ page }) => {
+  await page.goto('/');
+  const cta = page.locator('#readme .cta a');
+  await expect(cta).toHaveText(['See all projects']);
+  await expect(cta).toHaveAttribute('href', '/projects');
+  await expect(page.locator('#readme .facts caption')).toHaveText('project summary');
+  await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'leads']);
+  await expect(page.locator('#readme .facts td').last()).toContainText('15');
+});
+
+test('design runs stack on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  for (const proof of await rows(page).locator('.proof').all()) await expect(proof).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
 test('a project in the tree or the featured list opens its page', async ({ page }) => {
@@ -25,16 +50,17 @@ test('a project in the tree or the featured list opens its page', async ({ page 
   await expect(page).toHaveURL(/\/projects\/uart-controller$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('UART Controller');
   await page.goto('/');
-  await page.locator('#readme .feat').getByRole('link', { name: 'RTLMake' }).click();
+  await page.locator('#readme .runs').getByRole('link', { name: 'RTLMake' }).click();
   await expect(page).toHaveURL(/\/projects\/rtlmake$/);
 });
 
 test('a featured row highlights and opens from anywhere on it', async ({ page }) => {
   await page.goto('/');
-  const row = page.locator('#readme .feat > li').first();
-  const background = () => row.evaluate((li) => getComputedStyle(li).backgroundColor);
+  const row = rows(page).first();
+  const background = () => row.evaluate((tr) => getComputedStyle(tr).backgroundColor);
+  await row.scrollIntoViewIfNeeded();
   const before = await background();
-  const proof = (await row.locator('p').boundingBox())!;
+  const proof = (await row.locator('.proof').boundingBox())!;
   await page.mouse.move(proof.x + 2, proof.y + 2);
   await expect.poll(background).not.toBe(before);
   await page.mouse.click(proof.x + 2, proof.y + 2);

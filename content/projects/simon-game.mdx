@@ -2,9 +2,14 @@
 title: FPGA Simon Game
 date: 2026-08-01
 summary: Simon memory game playable on a Basys 3, built by a team of four. I wrote the game FSM and top-level integration in SystemVerilog and did board bring-up.
-highlight: 16-state FSM, runs on a Basys 3
-tags: [SystemVerilog, FPGA, Vivado]
+highlight: 16-state FSM, 5-round pin-level test
+tags: [SystemVerilog, FPGA, Vivado, Verification]
 role: Team of 4, control FSM and integration
+runSummary:
+  - { label: "result", value: "Playable on a Basys 3" }
+  - { label: "my part", value: "Game FSM, top-level integration, testbenches, Vivado build and bring-up" }
+  - { label: "verification", value: "Top-level testbench plays five rounds through the board pins" }
+  - { label: "toolchain", value: "SystemVerilog, Icarus Verilog, GTKWave, Vivado" }
 status: hardware
 statusLabel: runs on FPGA
 featured: true
@@ -36,7 +41,7 @@ Teammates wrote the button input, timer, LFSR, sequence memory and display decod
 
 The FSM accepts a press only while it is waiting for one. A wrong button, two buttons at once or a timeout ends the game:
 
-```systemverilog
+```systemverilog title="simon_fsm.sv" source="https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv"
 IN_WAIT: begin
     if (press != '0) begin
         if (press == expected) next = IN_OK;
@@ -46,8 +51,6 @@ IN_WAIT: begin
     end
 end
 ```
-
-Source: [simon_fsm.sv](https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv)
 
 <Figure src="/projects/simon-game/fsm_diagram.png" alt="Simon game state machine with 16 states, running from IDLE through starting a round, playing the light sequence and checking button presses, to the next round or GAME_OVER." rtlmake>The 16-state game FSM. </Figure>
 

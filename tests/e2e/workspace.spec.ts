@@ -4,9 +4,8 @@ const tree = 'nav.side-tree';
 
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
-  // three share a date: ties go by title, A to Z
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'simon_game.sv', 'riscv_core.sv', 'uart.sv', 'alu_8bit.sv', 'fpga_calculator.sv', 'binary_to_bcd.sv',
+    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
@@ -15,7 +14,7 @@ test('pages are labelled with their file path', async ({ page }) => {
   for (const [path, crumb] of [
     ['/', 'about / readme.md'],
     ['/projects', 'projects/'],
-    ['/projects/uart-controller', 'projects / uart.sv'],
+    ['/projects/uart-controller', 'projects / uart.v'],
     ['/about', 'about.md'],
     ['/resume', 'about / resume.pdf'],
   ]) {
@@ -142,4 +141,103 @@ test('links that leave the site open a new tab; links within it do not', async (
     );
     expect(wrong, path).toEqual([]);
   }
+});
+
+test('the pane has a file tab, and home has a status bar', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('readme.md · project summary');
+  await expect(page.locator('.pane .statusbar span')).toHaveText(['Part: Basys 3 (Artix-7)', '7 projects', 'West Lafayette, IN']);
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('riscv_core.v');
+  await expect(page.locator('.pane .statusbar span')).toHaveText(['riscv_core.v', 'runs on FPGA']);
+  await page.goto('/about');
+  await expect(page.locator('.pane .statusbar')).toHaveCount(0);
+});
+
+test('the tree is headed sources and marks each project with its status dot', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator(`${tree} .tree-head`)).toHaveText('sources');
+  await expect(page.locator(`${tree} a[data-slug="rtlmake"] .dot.live`)).toHaveCount(1);
+  await expect(page.locator(`${tree} a[data-slug] .dot`)).toHaveCount(7);
+});
+
+test('opened projects stay as tabs, colored like their status dot, and can be closed', async ({ page }) => {
+  await page.goto('/');
+  await page.locator(`${tree} a[data-slug="simon-game"]`).click();
+  const tabs = page.locator('.pane .tabs .tab');
+  await expect(tabs).toHaveText(['readme.md', 'simon_game.sv']);
+  const item = page.locator('.pane .tab-item.current');
+  await expect(item).toHaveClass(/hardware/);
+  const edge = await item.evaluate((e) => getComputedStyle(e).boxShadow);
+  const dot = await page.locator(`${tree} a[data-slug="simon-game"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(edge).toContain(dot);
+  await page.locator(`${tree} a[data-slug="rtlmake"]`).click();
+  await expect(tabs).toHaveText(['readme.md', 'simon_game.sv', 'rtlmake.tsx']);
+  await page.getByRole('button', { name: 'Close simon_game.sv' }).click();
+  await expect(tabs).toHaveText(['readme.md', 'rtlmake.tsx']);
+  await page.getByRole('button', { name: 'Close rtlmake.tsx' }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the tree head lines up with the tab bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const head = (await page.locator(`${tree} .tree-head`).boundingBox())!;
+  const bar = (await page.locator('.pane .tabs').boundingBox())!;
+  expect(head.y + head.height).toBeCloseTo(bar.y + bar.height, 0);
+});
+
+test('the home window is not cut off on a laptop screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 800 });
+  await page.goto('/');
+  const bottom = async (sel: string) => (await page.locator(sel).last().boundingBox())!;
+  const row = await bottom('#readme .runs tbody tr');
+  expect(row.y + row.height).toBeLessThanOrEqual(800);
+  const status = await bottom('.pane .statusbar');
+  expect(status.y + status.height).toBeLessThanOrEqual(800);
+});
+
+test('live and hardware dots use different colors in both themes', async ({ page }) => {
+  await page.goto('/');
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    const color = (slug: string) => page.locator(`${tree} a[data-slug="${slug}"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
+    const clock = await page.locator(tree).evaluate((el) => {
+      const probe = el.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--clock)';
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    });
+    expect(await color('rtlmake')).toBe(clock);
+    expect(await color('rtlmake')).not.toBe(await color('simon-game'));
+  }
+});
+
+test('readme.md is always the first tab and cannot be closed', async ({ page }) => {
+  await page.goto('/projects/uart-controller');
+  const tabs = page.locator('.pane .tabs .tab');
+  await expect(tabs).toHaveText(['readme.md', 'uart.v']);
+  await expect(page.getByRole('button', { name: 'Close readme.md' })).toHaveCount(0);
+  await tabs.first().click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('keeps at most five tabs, dropping the oldest project', async ({ page }) => {
+  await page.goto('/');
+  for (const slug of ['simon-game', 'riscv-pipelined-core', 'binary-to-bcd', 'fpga-calculator', 'alu-8bit']) {
+    await page.locator(`${tree} a[data-slug="${slug}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/projects/${slug}$`));
+  }
+  await expect(page.locator('.pane .tabs .tab')).toHaveText(['readme.md', 'riscv_core.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v']);
+});
+
+test('on a phone the current tab is in view', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const slug of ['simon-game', 'riscv-pipelined-core', 'fpga-calculator', 'binary-to-bcd']) await page.goto(`/projects/${slug}`);
+  const bar = (await page.locator('.pane .tabs').boundingBox())!;
+  const cur = (await page.locator('.pane .tab-item.current').boundingBox())!;
+  expect(cur.x + cur.width).toBeLessThanOrEqual(bar.x + bar.width + 1);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
 });

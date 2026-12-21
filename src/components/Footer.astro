@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import ContactIcons from './ContactIcons.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -8,9 +9,7 @@ const year = new Date().getFullYear();
   <footer class="mono">
     <span>© {year} {profile.name}</span>
     <span class="links">
-      <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <a href={`mailto:${profile.links.email}`} target="_blank" rel="noopener">Email</a>
+      <ContactIcons />
     </span>
   </footer>
 </div>

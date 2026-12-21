@@ -10,7 +10,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
 - **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Workers hosting (static assets only).
-- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The visual reference is `design/reference/workspace.html`.
+- **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The design mockups live in `design/` on Rutam's machine only (git-ignored).
 
 ## Hard rules
 
@@ -46,13 +46,14 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `highlight` | yes | ≤ 40 chars, one concrete proof: `1,000+ visitors`, `Verified on all 256 inputs` |
    | `tags` | yes | `[Verilog, FPGA, Vivado]`: these become filter buttons and keywords |
    | `role` | yes | `Solo`, or e.g. `Team of 4, controller lead` |
-   | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
+   | `runSummary` | no | up to 4 `{ label, value }` rows (label ≤ 16, value ≤ 90 chars) shown as the case study's "run summary"; restate facts from the body only |
+   | `status` | yes | `live` (pink) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
-   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
+   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv` if tagged SystemVerilog, else `.v`; e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
    | `draft` | no | `true` hides it from the production build |
-3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines with a source link.
+3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines. Open the fence as ```` ```verilog title="file.v" source="https://github.com/…" ````, which adds the file name and Source link above the code.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`. Start the body with `## Problem`, never an image, and put each image or video in `<Figure src="…" alt="…">Caption.</Figure>` (add `rtlmake` to a diagram drawn in RTLMake).
 5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
 
@@ -63,6 +64,8 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | To change… | Edit |
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
+| Tag filter buttons on /projects | `src/data/profile.ts` → `filterTags` |
+| Home "project summary" facts | `src/data/profile.ts` → `profile.facts` |
 | About page paragraphs | `src/data/profile.ts` → `profile.about` |
 | Experience entries | `src/data/profile.ts` → `experience` (`start`/`end` as `YYYY-MM`, `end: null` = now) |
 | Education | `src/data/profile.ts` → `education` |
@@ -86,7 +89,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Security/cache headers | `public/_headers` |
 | Favicon | `public/favicon.svg` |
 | robots.txt | `src/pages/robots.txt.ts` (generated, so the sitemap line follows `SITE_URL`) |
-| Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild |
+| Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild; filename header and line numbers: `src/lib/code-frame.ts` + `global.css` |
 
 After any edit, run `npm test`. If you change behavior, update or add a test in `tests/unit/` (pure logic) or `tests/e2e/` (pages).
 
@@ -107,6 +110,6 @@ src/components/        UI pieces
 src/pages/             routes
 tests/                 unit (Vitest) and e2e (Playwright)
 docs/                  spec, plan, roadmap; docs/source is private and git-ignored
-design/reference/      chosen design mockup + its CSS (reference only, not shipped)
-.claude/skills/        AI skills used to build this (see SOURCES.md)
+design/                mockups, local only (git-ignored, not on GitHub)
+.claude/skills/        AI skills used to build this: not tracked; SOURCES.md says where to reinstall them from
 ```

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  collectTags, featured, matchesTag, parseTagParam, sortByDateDesc, statusLabel,
+  collectTags, featured, matchesTag, nextProject, parseTagParam, pickTags, sortByDateDesc, statusLabel,
   statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
 } from '../../src/lib/projects';
 
@@ -21,9 +21,16 @@ test('statusLabel uses the default, or the override', () => {
   expect(statusLabel({ status: 'wip' })).toBe('in progress');
 });
 
-test('treeFileName derives a .sv name unless given one', () => {
-  expect(treeFileName('alu-8bit')).toBe('alu_8bit.sv');
-  expect(treeFileName('rtlmake', 'rtlmake.tsx')).toBe('rtlmake.tsx');
+test('treeFileName picks .sv for SystemVerilog, .v otherwise, unless given a name', () => {
+  expect(treeFileName('alu-8bit', undefined, ['Verilog', 'Datapath'])).toBe('alu_8bit.v');
+  expect(treeFileName('simon-game', undefined, ['SystemVerilog', 'FPGA'])).toBe('simon_game.sv');
+  expect(treeFileName('alu-8bit')).toBe('alu_8bit.v');
+  expect(treeFileName('rtlmake', 'rtlmake.tsx', ['TypeScript'])).toBe('rtlmake.tsx');
+});
+
+test('pickTags keeps the wanted tags that exist, in the wanted order', () => {
+  const all = collectTags([project('a', { tags: ['Verilog', 'Tcl', 'FPGA'] }), project('b', { tags: ['FPGA'] })]);
+  expect(pickTags(all, ['FPGA', 'RISC-V', 'Verilog']).map((t) => [t.tag, t.count])).toEqual([['FPGA', 2], ['Verilog', 1]]);
 });
 
 test.each([
@@ -88,4 +95,23 @@ test('parseTagParam ignores unknown tags', () => {
   expect(parseTagParam('?tag=FPGA', ['fpga'])).toBe('fpga');
   expect(parseTagParam('?tag=nope', ['fpga'])).toBeNull();
   expect(parseTagParam('', ['fpga'])).toBeNull();
+});
+
+describe('nextProject', () => {
+  const items = [
+    project('a', { featured: true, date: new Date('2026-05-01') }),
+    project('b', { date: new Date('2026-09-01') }),
+    project('c', { date: new Date('2026-01-01') }),
+  ];
+  test('returns the next file in tree order', () => {
+    expect(nextProject(items, 'a')?.id).toBe('b');
+    expect(nextProject(items, 'b')?.id).toBe('c');
+  });
+  test('wraps from the last to the first', () => {
+    expect(nextProject(items, 'c')?.id).toBe('a');
+  });
+  test('is null for an unknown id or a single project', () => {
+    expect(nextProject(items, 'zzz')).toBeNull();
+    expect(nextProject([project('only')], 'only')).toBeNull();
+  });
 });

@@ -106,11 +106,11 @@ a {
   background: var(--line);
 }
 
-.dot.live { background: var(--enable); }
+.dot.live { background: var(--clock); }
 .dot.hardware { background: var(--ok); }
 .dot.simulation { background: var(--accent); }
 .dot.wip { background: var(--caution); }
-.status.live::before { background: var(--enable); }
+.status.live::before { background: var(--clock); }
 .status.hardware::before { background: var(--ok); }
 .status.simulation::before { background: var(--accent); }
 .status.wip::before { background: var(--caution); }
@@ -133,6 +133,51 @@ a {
 [data-theme='dark'] .astro-code,
 [data-theme='dark'] .astro-code span {
   color: var(--shiki-dark);
+}
+
+/* framed blocks: file-name header with a source link */
+.code-frame {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.9rem;
+}
+
+.code-head {
+  display: flex;
+  gap: 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0.4rem 0.75rem;
+  font: 0.75rem var(--font-mono);
+  color: var(--muted);
+}
+
+.code-head a {
+  margin-left: auto;
+}
+
+.code-frame .astro-code {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  /* the light theme's red tokens only reach AA on --surface, not --canvas */
+  background: var(--surface);
+}
+
+/* line numbers */
+.astro-code code {
+  counter-reset: line;
+}
+
+.astro-code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

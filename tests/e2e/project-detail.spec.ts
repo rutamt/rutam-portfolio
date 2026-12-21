@@ -4,7 +4,7 @@ test('case study shows meta, links and sections', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const pane = page.locator('.pane');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('5-Stage Pipelined RISC-V Core');
-  for (const text of ['runs on FPGA', '2026.07', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
+  for (const text of ['runs on FPGA', '2026.08', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
   await expect(pane.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor');
   for (const name of ['Problem', 'Architecture', 'Solution', 'Results']) {
     await expect(pane.getByRole('heading', { level: 2, name })).toBeVisible();
@@ -43,4 +43,40 @@ test('code colors follow the theme', async ({ page }) => {
     return token.evaluate((el) => getComputedStyle(el).color);
   };
   expect(await color('light')).not.toBe(await color('dark'));
+});
+
+test('case study opens with its outcome: lede and run summary', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  const pane = page.locator('.pane');
+  await expect(pane.locator('.lede')).toHaveText(/^Synthesizable RV32I subset core/);
+  await expect(pane.locator('.facts caption')).toHaveText('run summary');
+  await expect(pane.locator('.facts th')).toHaveText(['result', 'verification', 'toolchain']);
+});
+
+test('the outline links each section, and next leads on in tree order', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 900 });
+  await page.goto('/projects/riscv-pipelined-core');
+  const outline = page.getByRole('navigation', { name: 'Outline' });
+  await expect(outline.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
+  await expect(outline.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '#results');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/simon-game');
+  await page.goto('/projects/alu-8bit');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
+});
+
+test('section headings are numbered without changing their names', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(page.getByRole('heading', { level: 2, name: 'Problem', exact: true })).toBeVisible();
+  const marker = await page.locator('.prose h2').first().evaluate((h) => getComputedStyle(h, '::before').content);
+  expect(marker).not.toBe('none');
+});
+
+test('code blocks show their file, a source link and line numbers', async ({ page }) => {
+  await page.goto('/projects/riscv-pipelined-core');
+  const frame = page.locator('.code-frame').first();
+  await expect(frame.locator('.code-head span')).toHaveText('forwarding_unit.v');
+  await expect(frame.getByRole('link', { name: 'Source' }))
+    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v');
+  const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
+  expect(n).not.toBe('none');
 });
