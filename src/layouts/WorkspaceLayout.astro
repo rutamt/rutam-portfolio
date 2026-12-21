@@ -69,9 +69,18 @@ const intro = activeTab(Astro.url.pathname) === 'top';
         status: bar.dataset.status || undefined,
       };
       const fullLabel = bar.dataset.label;
-      let list = load();
+      const HOME = { href: '/', label: 'readme.md' };
+      const MAX_TABS = 5;
+      // readme.md is always the first tab; the rest keep their order
+      let list = [HOME, ...load().filter((t) => t.href !== '/')];
       if (!list.some((t) => t.href === here.href)) list.push(here);
       list = list.map((t) => (t.href === here.href ? here : t));
+      // over the cap: drop the oldest project tab, never readme.md or this page
+      while (list.length > MAX_TABS) {
+        const i = list.findIndex((t) => t.href !== '/' && t.href !== here.href);
+        if (i < 0) break;
+        list.splice(i, 1);
+      }
       save(list);
 
       const render = () => {
@@ -86,7 +95,7 @@ const intro = activeTab(Astro.url.pathname) === 'top';
           link.textContent = current ? fullLabel : tab.label;
           if (current) link.setAttribute('aria-current', 'page');
           item.append(link);
-          if (list.length > 1) {
+          if (list.length > 1 && tab.href !== '/') {
             const close = document.createElement('button');
             close.type = 'button';
             close.className = 'tab-close';
@@ -105,6 +114,12 @@ const intro = activeTab(Astro.url.pathname) === 'top';
         }
       };
       render();
+      // keep the current tab in view without moving the page
+      const cur = bar.querySelector('.tab-item.current');
+      if (cur) {
+        const over = cur.getBoundingClientRect().right - bar.getBoundingClientRect().right;
+        if (over > 0) bar.scrollLeft += over;
+      }
     }
         })();
       </script>
@@ -196,7 +211,10 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   .tab-close {
     all: unset;
     cursor: pointer;
-    padding: 0 0.6rem 0 0.1rem;
+    padding: 0 0.75rem 0 0.25rem;
+    min-width: 1.5rem;
+    box-sizing: border-box;
+    text-align: center;
     line-height: 2.5rem;
     color: var(--muted);
     font-size: 1rem;

@@ -214,3 +214,30 @@ test('live and hardware dots use different colors in both themes', async ({ page
     expect(await color('rtlmake')).not.toBe(await color('simon-game'));
   }
 });
+
+test('readme.md is always the first tab and cannot be closed', async ({ page }) => {
+  await page.goto('/projects/uart-controller');
+  const tabs = page.locator('.pane .tabs .tab');
+  await expect(tabs).toHaveText(['readme.md', 'uart.v']);
+  await expect(page.getByRole('button', { name: 'Close readme.md' })).toHaveCount(0);
+  await tabs.first().click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('keeps at most five tabs, dropping the oldest project', async ({ page }) => {
+  await page.goto('/');
+  for (const slug of ['simon-game', 'riscv-pipelined-core', 'binary-to-bcd', 'fpga-calculator', 'alu-8bit']) {
+    await page.locator(`${tree} a[data-slug="${slug}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`/projects/${slug}$`));
+  }
+  await expect(page.locator('.pane .tabs .tab')).toHaveText(['readme.md', 'riscv_core.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v']);
+});
+
+test('on a phone the current tab is in view', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const slug of ['simon-game', 'riscv-pipelined-core', 'fpga-calculator', 'binary-to-bcd']) await page.goto(`/projects/${slug}`);
+  const bar = (await page.locator('.pane .tabs').boundingBox())!;
+  const cur = (await page.locator('.pane .tab-item.current').boundingBox())!;
+  expect(cur.x + cur.width).toBeLessThanOrEqual(bar.x + bar.width + 1);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
