@@ -55,6 +55,22 @@ export function treeFileName(id: string, fileName?: string, tags: string[] = [])
   return `${id.replaceAll('-', '_')}.${ext}`;
 }
 
+const LANGUAGES: Record<string, string> = {
+  v: 'Verilog',
+  sv: 'SystemVerilog',
+  tsx: 'TypeScript React',
+  ts: 'TypeScript',
+  py: 'Python',
+  tcl: 'Tcl',
+  c: 'C',
+  md: 'Markdown',
+};
+
+/** the language name an editor's status bar would show for a file name */
+export function fileLanguage(fileName: string): string {
+  return LANGUAGES[fileName.split('.').pop()?.toLowerCase() ?? ''] ?? 'Plain text';
+}
+
 export function tagSlug(tag: string): string {
   return tag
     .trim()

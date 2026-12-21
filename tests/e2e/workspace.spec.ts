@@ -5,7 +5,7 @@ const tree = 'nav.side-tree';
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'riscv_core.v', 'rtlmake.tsx', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
+    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
@@ -164,7 +164,7 @@ test('the title bar names the open file, and home has a status bar', async ({ pa
   await expect(page.locator('.pane .statusbar span')).toHaveText(['Part: Basys 3 (Artix-7)', '7 projects', 'West Lafayette, IN']);
   await page.goto('/projects/riscv-pipelined-core');
   await expect(page.locator('.titlebar .title')).toHaveText('riscv_core.v');
-  await expect(page.locator('.pane .statusbar span')).toHaveText(['riscv_core.v', 'runs on FPGA']);
+  await expect(page.locator('.pane .statusbar span')).toHaveText(['Ln 1, Col 1', 'UTF-8', 'Verilog']);
   await page.goto('/about');
   await expect(page.locator('.pane .statusbar')).toHaveCount(0);
 });
@@ -226,4 +226,12 @@ test('printing drops the editor chrome and uses the light colors', async ({ page
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const ink = await page.evaluate(() => getComputedStyle(document.querySelector('h1')!).color);
   expect(ink).toBe('rgb(28, 35, 48)');
+});
+
+test('a phone has no status bar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/', '/projects/riscv-pipelined-core']) {
+    await page.goto(path);
+    await expect(page.locator('.statusbar')).toBeHidden();
+  }
 });

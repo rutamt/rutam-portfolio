@@ -59,9 +59,9 @@ test('the outline links each section, and next leads on in tree order', async ({
   const outline = page.getByRole('navigation', { name: 'Outline' });
   await expect(outline.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
   await expect(outline.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '#results');
-  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/simon-game');
   await page.goto('/projects/alu-8bit');
-  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/riscv-pipelined-core');
+  await expect(page.locator('.next-link')).toHaveAttribute('href', '/projects/rtlmake');
 });
 
 test('section headings are numbered without changing their names', async ({ page }) => {

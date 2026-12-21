@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   collectTags, featured, matchesTag, nextProject, parseTagParam, pickTags, sortByDateDesc, statusLabel,
-  statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
+  fileLanguage, statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
 } from '../../src/lib/projects';
 
 const project = (id: string, data: Partial<ProjectData> = {}): ProjectLike => ({
@@ -122,4 +122,11 @@ describe('nextProject', () => {
     expect(nextProject(items, 'zzz')).toBeNull();
     expect(nextProject([project('only')], 'only')).toBeNull();
   });
+});
+
+test('fileLanguage names the language an editor would show for a file', () => {
+  expect(fileLanguage('riscv_core.v')).toBe('Verilog');
+  expect(fileLanguage('simon_game.sv')).toBe('SystemVerilog');
+  expect(fileLanguage('rtlmake.tsx')).toBe('TypeScript React');
+  expect(fileLanguage('notes')).toBe('Plain text');
 });

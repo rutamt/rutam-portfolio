@@ -30,6 +30,8 @@ const { id, data } = Astro.props.project;
 
 <style>
   li {
+    position: relative;
+    cursor: pointer;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 6rem;
     gap: 1.5rem;
@@ -63,9 +65,30 @@ const { id, data } = Astro.props.project;
     text-decoration: none;
   }
 
-  h2 a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
+  /* the title link covers its row, so a click anywhere opens the project */
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover h2 a {
+    color: var(--accent);
+  }
+
+  h2 a:focus-visible {
+    outline: none;
+  }
+
+  h2 a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* the repository and live-site links stay separate targets above the cover */
+  .side a {
+    position: relative;
+    z-index: 1;
   }
 
   p {

@@ -94,6 +94,9 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   }
 
   @media (max-width: 48rem) {
+    /* the status bar is decoration, and a phone has no room for it */
+    .statusbar { display: none; }
+
     .ws {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: none;
