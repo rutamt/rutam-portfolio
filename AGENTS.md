@@ -64,6 +64,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | To change… | Edit |
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
+| Tag filter buttons on /projects | `src/data/profile.ts` → `filterTags` |
 | Home "project summary" facts | `src/data/profile.ts` → `profile.facts` |
 | About page paragraphs | `src/data/profile.ts` → `profile.about` |
 | Experience entries | `src/data/profile.ts` → `experience` (`start`/`end` as `YYYY-MM`, `end: null` = now) |

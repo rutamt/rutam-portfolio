@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  collectTags, featured, matchesTag, nextProject, parseTagParam, sortByDateDesc, statusLabel,
+  collectTags, featured, matchesTag, nextProject, parseTagParam, pickTags, sortByDateDesc, statusLabel,
   statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
 } from '../../src/lib/projects';
 
@@ -26,6 +26,11 @@ test('treeFileName picks .sv for SystemVerilog, .v otherwise, unless given a nam
   expect(treeFileName('simon-game', undefined, ['SystemVerilog', 'FPGA'])).toBe('simon_game.sv');
   expect(treeFileName('alu-8bit')).toBe('alu_8bit.v');
   expect(treeFileName('rtlmake', 'rtlmake.tsx', ['TypeScript'])).toBe('rtlmake.tsx');
+});
+
+test('pickTags keeps the wanted tags that exist, in the wanted order', () => {
+  const all = collectTags([project('a', { tags: ['Verilog', 'Tcl', 'FPGA'] }), project('b', { tags: ['FPGA'] })]);
+  expect(pickTags(all, ['FPGA', 'RISC-V', 'Verilog']).map((t) => [t.tag, t.count])).toEqual([['FPGA', 2], ['Verilog', 1]]);
 });
 
 test.each([

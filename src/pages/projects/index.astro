@@ -3,9 +3,9 @@ import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
 import Crumb from '../../components/Crumb.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import TagFilter from '../../components/TagFilter.astro';
-import { profile } from '../../data/profile';
+import { filterTags, profile } from '../../data/profile';
 import { getProjects } from '../../lib/content';
-import { collectTags } from '../../lib/projects';
+import { collectTags, pickTags } from '../../lib/projects';
 
 const projects = await getProjects();
 const intro = 'Hardware designs and the tools I build around them.';
@@ -15,7 +15,7 @@ const intro = 'Hardware designs and the tools I build around them.';
   <Crumb path="projects/" />
   <h1>Projects</h1>
   <p class="intro">{intro}</p>
-  <TagFilter tags={collectTags(projects)} total={projects.length} />
+  <TagFilter tags={pickTags(collectTags(projects), filterTags)} total={projects.length} />
   <ul class="proj">
     {projects.map((project) => <ProjectRow project={project} />)}
   </ul>

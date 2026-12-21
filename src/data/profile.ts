@@ -39,6 +39,9 @@ export interface ExperienceItem {
   summary: string;
 }
 
+/** tag buttons on /projects, in this order; every project still lists all its tags as keywords */
+export const filterTags = ['Verilog', 'SystemVerilog', 'FPGA', 'RISC-V', 'Verification', 'EDA'];
+
 export const experience: ExperienceItem[] = [
   {
     role: 'SoC Design Engineer',

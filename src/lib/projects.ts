@@ -105,6 +105,10 @@ export function collectTags(items: ProjectLike[]): TagInfo[] {
   return [...bySlug.values()].sort((a, b) => a.slug.localeCompare(b.slug));
 }
 
+export function pickTags(all: TagInfo[], wanted: string[]): TagInfo[] {
+  return wanted.flatMap((w) => all.filter((t) => t.slug === tagSlug(w)));
+}
+
 export function matchesTag(tags: string[], activeSlug: string | null): boolean {
   return activeSlug === null || tags.some((t) => tagSlug(t) === activeSlug);
 }
