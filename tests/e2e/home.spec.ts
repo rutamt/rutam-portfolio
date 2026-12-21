@@ -33,7 +33,8 @@ test('the hero leads with projects, not the resume', async ({ page }) => {
   await expect(cta).toHaveText(['See all projects']);
   await expect(cta).toHaveAttribute('href', '/projects');
   await expect(page.locator('#readme .facts caption')).toHaveText('project summary');
-  await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'board']);
+  await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'leads']);
+  await expect(page.locator('#readme .facts td').last()).toContainText('15');
 });
 
 test('design runs stack on a phone', async ({ page }) => {

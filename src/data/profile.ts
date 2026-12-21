@@ -10,7 +10,7 @@ export const profile = {
     { label: 'focus', value: 'RTL design, FPGA, EDA tools' },
     { label: 'school', value: 'Purdue, B.S. Computer Engineering' },
     { label: 'languages', value: 'Verilog, SystemVerilog, Python, Tcl, C' },
-    { label: 'board', value: 'Basys 3 / Artix-7' },
+    { label: 'leads', value: 'Electrical subteam of 15, Autonomous Motorsports Purdue' },
   ] satisfies Fact[],
   /** meta description for search results; names the person and the keywords people search */
   seoDescription:
