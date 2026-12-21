@@ -21,9 +21,11 @@ test('statusLabel uses the default, or the override', () => {
   expect(statusLabel({ status: 'wip' })).toBe('in progress');
 });
 
-test('treeFileName derives a .sv name unless given one', () => {
-  expect(treeFileName('alu-8bit')).toBe('alu_8bit.sv');
-  expect(treeFileName('rtlmake', 'rtlmake.tsx')).toBe('rtlmake.tsx');
+test('treeFileName picks .sv for SystemVerilog, .v otherwise, unless given a name', () => {
+  expect(treeFileName('alu-8bit', undefined, ['Verilog', 'Datapath'])).toBe('alu_8bit.v');
+  expect(treeFileName('simon-game', undefined, ['SystemVerilog', 'FPGA'])).toBe('simon_game.sv');
+  expect(treeFileName('alu-8bit')).toBe('alu_8bit.v');
+  expect(treeFileName('rtlmake', 'rtlmake.tsx', ['TypeScript'])).toBe('rtlmake.tsx');
 });
 
 test.each([

@@ -36,7 +36,7 @@ const current = activeTab(Astro.url.pathname);
             aria-current={currentSlug === id ? 'page' : undefined}
           >
             <span class:list={['dot', data.status]} aria-hidden="true"></span>
-            {treeFileName(id, data.fileName)}
+            {treeFileName(id, data.fileName, data.tags)}
           </a>
         </li>
       ))}

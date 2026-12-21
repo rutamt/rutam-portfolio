@@ -49,7 +49,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `runSummary` | no | up to 4 `{ label, value }` rows (label ≤ 16, value ≤ 90 chars) shown as the case study's "run summary"; restate facts from the body only |
    | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
-   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv`, e.g. `rtlmake.tsx` |
+   | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv` if tagged SystemVerilog, else `.v`; e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
    | `draft` | no | `true` hides it from the production build |

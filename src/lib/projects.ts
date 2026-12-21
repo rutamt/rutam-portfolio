@@ -47,8 +47,10 @@ export function statusLabel(d: { status: Status; statusLabel?: string }): string
   return d.statusLabel ?? STATUS_LABELS[d.status];
 }
 
-export function treeFileName(id: string, fileName?: string): string {
-  return fileName ?? `${id.replaceAll('-', '_')}.sv`;
+export function treeFileName(id: string, fileName?: string, tags: string[] = []): string {
+  if (fileName) return fileName;
+  const ext = tags.some((t) => tagSlug(t) === 'systemverilog') ? 'sv' : 'v';
+  return `${id.replaceAll('-', '_')}.${ext}`;
 }
 
 export function tagSlug(tag: string): string {

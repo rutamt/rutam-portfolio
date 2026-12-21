@@ -5,7 +5,7 @@ const tree = 'nav.side-tree';
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.sv', 'simon_game.sv', 'uart.sv', 'binary_to_bcd.sv', 'fpga_calculator.sv', 'alu_8bit.sv',
+    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
@@ -14,7 +14,7 @@ test('pages are labelled with their file path', async ({ page }) => {
   for (const [path, crumb] of [
     ['/', 'about / readme.md'],
     ['/projects', 'projects/'],
-    ['/projects/uart-controller', 'projects / uart.sv'],
+    ['/projects/uart-controller', 'projects / uart.v'],
     ['/about', 'about.md'],
     ['/resume', 'about / resume.pdf'],
   ]) {
@@ -148,8 +148,8 @@ test('the pane has a file tab, and home has a status bar', async ({ page }) => {
   await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('readme.md · project summary');
   await expect(page.locator('.pane .statusbar span')).toHaveText(['Part: Basys 3 (Artix-7)', '7 projects', 'West Lafayette, IN']);
   await page.goto('/projects/riscv-pipelined-core');
-  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('riscv_core.sv');
-  await expect(page.locator('.pane .statusbar span')).toHaveText(['riscv_core.sv', 'runs on FPGA']);
+  await expect(page.locator('.pane .tabs .tab[aria-current]')).toHaveText('riscv_core.v');
+  await expect(page.locator('.pane .statusbar span')).toHaveText(['riscv_core.v', 'runs on FPGA']);
   await page.goto('/about');
   await expect(page.locator('.pane .statusbar')).toHaveCount(0);
 });
