@@ -52,14 +52,14 @@ The site is an editor workspace. A row of **file tabs** is the header. Below it,
 | `--accent` | `#8795ff` | `#4a56d8` | links, active-tab bar, focus ring, primary button |
 | `--accent-soft` | `#38406e` | `#e2e5ff` | selected tree item background |
 | `--on-accent` | `#12162a` | `#ffffff` | text on accent |
-| `--clock` | `#f06ab4` | `#c2388a` | reserved: waveform/clock imagery in figures |
+| `--clock` | `#f06ab4` | `#c2388a` | status `live`; waveform/clock imagery in figures |
 | `--reset` | `#eca84e` | `#a8650f` | reserved: warnings in figures |
-| `--enable` | `#3fc9b8` | `#11806f` | status `live` |
+| `--enable` | `#3fc9b8` | `#11806f` | unused by status (too close to `--ok`) |
 | `--ok` | `#6fd39b` | `#1d8550` | status `hardware` |
 | `--problem` | `#ff8089` | `#c63543` | form/404 error text |
 | `--caution` | `#f2c14e` | `#8f6c00` | status `wip` |
 
-Status → color: `live`=`--enable`, `hardware`=`--ok`, `simulation`=`--accent`, `wip`=`--caution`. Theme default follows `prefers-color-scheme`; toggle persists in `localStorage.theme`.
+Status → color: `live`=`--clock`, `hardware`=`--ok`, `simulation`=`--accent`, `wip`=`--caution`. Theme default follows `prefers-color-scheme`; toggle persists in `localStorage.theme`.
 
 ### 3.3 Type
 - **IBM Plex Sans** — body and UI. Body `1.0625rem/1.6`. Prose measure ≤ 40rem.

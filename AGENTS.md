@@ -47,7 +47,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `tags` | yes | `[Verilog, FPGA, Vivado]`: these become filter buttons and keywords |
    | `role` | yes | `Solo`, or e.g. `Team of 4, controller lead` |
    | `runSummary` | no | up to 4 `{ label, value }` rows (label ≤ 16, value ≤ 90 chars) shown as the case study's "run summary"; restate facts from the body only |
-   | `status` | yes | `live` (teal) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
+   | `status` | yes | `live` (pink) · `hardware` (green) · `simulation` (blue) · `wip` (yellow) |
    | `statusLabel` | no | overrides the label, e.g. `runs on FPGA` |
    | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv` if tagged SystemVerilog, else `.v`; e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |

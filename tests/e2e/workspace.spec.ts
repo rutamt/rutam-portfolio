@@ -197,3 +197,20 @@ test('the home window is not cut off on a laptop screen', async ({ page }) => {
   const status = await bottom('.pane .statusbar');
   expect(status.y + status.height).toBeLessThanOrEqual(800);
 });
+
+test('live and hardware dots use different colors in both themes', async ({ page }) => {
+  await page.goto('/');
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    const color = (slug: string) => page.locator(`${tree} a[data-slug="${slug}"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
+    const clock = await page.locator(tree).evaluate((el) => {
+      const probe = el.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--clock)';
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    });
+    expect(await color('rtlmake')).toBe(clock);
+    expect(await color('rtlmake')).not.toBe(await color('simon-game'));
+  }
+});
