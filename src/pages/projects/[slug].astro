@@ -1,7 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
-import Crumb from '../../components/Crumb.astro';
 import ContentLink from '../../components/ContentLink.astro';
 import Figure from '../../components/Figure.astro';
 import Keywords from '../../components/Keywords.astro';
@@ -27,10 +26,9 @@ const sections = headings.filter((h) => h.depth === 2);
 const next = nextProject(await getProjects(), entry.id);
 ---
 
-<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} tab={treeFileName(entry.id, data.fileName, data.tags)} tabStatus={data.status} statusItems={[treeFileName(entry.id, data.fileName, data.tags), statusLabel(data)]} currentSlug={entry.id}>
+<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} file={treeFileName(entry.id, data.fileName, data.tags)} statusItems={[treeFileName(entry.id, data.fileName, data.tags), statusLabel(data)]} currentSlug={entry.id}>
   <div class="page">
     <article class="study">
-      <Crumb path={`projects / ${treeFileName(entry.id, data.fileName, data.tags)}`} />
       <h1 class="title">{data.title}</h1>
       <p class="lede">{data.summary}</p>
       <p class="meta">
@@ -92,6 +90,8 @@ const next = nextProject(await getProjects(), entry.id);
   .prose :global(h2:first-child) { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
   .prose :global(h2)::before { counter-increment: sec; content: counter(sec, decimal-leading-zero) / ''; font: 500 0.75rem var(--font-mono); color: var(--muted); margin-right: 0.75rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
+  /* a framed block sits flush under its file-name header */
+  .prose :global(.code-frame > pre) { margin-top: 0; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }
   .prose :global(li + li) { margin-top: 0.35rem; }
   .prose :global(:not(pre) > code) { background: var(--surface); font: 0.875em var(--font-mono); padding: 0.1em 0.3em; }

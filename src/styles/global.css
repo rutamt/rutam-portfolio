@@ -115,12 +115,12 @@ a {
 .status.simulation::before { background: var(--accent); }
 .status.wip::before { background: var(--caution); }
 
-/* Code blocks (Shiki dual theme) */
+/* Code blocks (Shiki dual theme), laid out like an editor: a number gutter beside the code */
 .astro-code {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 1rem;
+  padding: 0;
   overflow-x: auto;
   font: 0.8125rem/1.55 var(--font-mono);
 }
@@ -135,7 +135,7 @@ a {
   color: var(--shiki-dark);
 }
 
-/* framed blocks: file-name header with a source link */
+/* framed blocks: a file tab on top, with a source link */
 .code-frame {
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -145,12 +145,14 @@ a {
 
 .code-head {
   display: flex;
+  align-items: center;
   gap: 1rem;
-  background: var(--surface);
+  background: var(--canvas);
+  border-top: 2px solid var(--accent);
   border-bottom: 1px solid var(--line);
   padding: 0.4rem 0.75rem;
   font: 0.75rem var(--font-mono);
-  color: var(--muted);
+  color: var(--ink);
 }
 
 .code-head a {
@@ -165,20 +167,69 @@ a {
   background: var(--surface);
 }
 
-/* line numbers */
+/* line numbers: a gutter that stays put when long lines scroll */
 .astro-code code {
   counter-reset: line;
+  display: block;
+  min-width: max-content;
+}
+
+.astro-code .line {
+  display: inline-block;
+  width: 100%;
+  padding-right: 1.25rem;
 }
 
 .astro-code .line::before {
   counter-increment: line;
   content: counter(line);
   display: inline-block;
-  width: 2rem;
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: 3rem;
   margin-right: 1rem;
+  padding-right: 0.75rem;
   text-align: right;
   color: var(--muted);
+  background: var(--canvas);
+  border-right: 1px solid var(--line);
 }
+
+/* a highlighted line reads like a selected one: an accent-tinted band with an accent bar and number in the gutter.
+   The tint would drop the syntax colors below AA, so on these lines they are pulled toward the ink color. */
+.astro-code .line.highlight {
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+}
+
+.astro-code .line.highlight::before {
+  color: var(--accent);
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--canvas));
+}
+
+.astro-code .line.highlight span {
+  color: color-mix(in srgb, var(--shiki-light) 70%, var(--ink));
+}
+
+[data-theme='dark'] .astro-code .line.highlight span {
+  color: color-mix(in srgb, var(--shiki-dark) 70%, var(--ink));
+}
+
+.code-caption {
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* the gutter runs the full height; the code keeps its breathing room */
+.astro-code .line:first-child::before { padding-top: 0.75rem; }
+.astro-code .line:last-child::before { padding-bottom: 0.75rem; }
+.astro-code .line:first-child { padding-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -41,7 +41,7 @@ Teammates wrote the button input, timer, LFSR, sequence memory and display decod
 
 The FSM accepts a press only while it is waiting for one. A wrong button, two buttons at once or a timeout ends the game:
 
-```systemverilog title="simon_fsm.sv" source="https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv"
+```systemverilog title="simon_fsm.sv" source="https://github.com/Angelicpancake/socket-simongame/blob/main/rtl/simon_fsm.sv" highlight="4,6" caption="Highlighted: the two ways out of IN_WAIT to GAME_OVER, a wrong or simultaneous press and a timeout."
 IN_WAIT: begin
     if (press != '0) begin
         if (press == expected) next = IN_OK;

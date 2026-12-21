@@ -80,3 +80,10 @@ test('code blocks show their file, a source link and line numbers', async ({ pag
   const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
   expect(n).not.toBe('none');
 });
+
+test('a code block sits flush under its file-name header', async ({ page }) => {
+  await page.goto('/projects/uart-controller');
+  const head = (await page.locator('.code-head').first().boundingBox())!;
+  const code = (await page.locator('.code-frame > pre').first().boundingBox())!;
+  expect(code.y).toBeCloseTo(head.y + head.height, 0);
+});

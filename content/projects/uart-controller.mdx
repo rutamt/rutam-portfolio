@@ -28,22 +28,22 @@ The transceiver moves 8-bit data and has three parts: a baud generator with a pa
 
 After the line drops, the receiver waits until the middle of the start bit and checks it again. A short glitch sends it back to idle instead of starting a frame:
 
-```verilog title="baud_gen.v" source="https://github.com/rutamt/UART_verilog/blob/main/baud_gen.v"
-      STATE_START: begin
-        if(baud_x16_tick) begin
-          if(tick_count == 4'd7) begin
-            if(rx == 1'd0) begin
-              tick_count <= 4'b0;
-              current_state <= STATE_DATA;
-            end
-            else begin
-              current_state <= STATE_IDLE;
-            end 
-          end
-          else begin
-            tick_count <= tick_count + 4'd1;
-          end
-        end
+```verilog title="baud_gen.v" source="https://github.com/rutamt/UART_verilog/blob/main/baud_gen.v" highlight="3-4,9" caption="Highlighted: at tick 7, the middle of the start bit, rx is checked again. If the line has gone high, the receiver returns to idle."
+STATE_START: begin
+  if(baud_x16_tick) begin
+    if(tick_count == 4'd7) begin
+      if(rx == 1'd0) begin
+        tick_count <= 4'b0;
+        current_state <= STATE_DATA;
+      end
+      else begin
+        current_state <= STATE_IDLE;
+      end
+    end
+    else begin
+      tick_count <= tick_count + 4'd1;
+    end
+  end
 ```
 
 Toolchain: Verilog, Icarus Verilog, EPWave. I debugged the serial timing by reading waveforms in EPWave.

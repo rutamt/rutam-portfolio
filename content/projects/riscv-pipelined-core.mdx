@@ -30,26 +30,26 @@ The core is a 32-bit design in Verilog that implements a subset of RV32I, with f
 
 The forwarding unit gives the most recent value priority, and never forwards register x0:
 
-```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v"
-    always @(*) begin
-        // --- Forwarding for ALU Input A (rs1) ---
-        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
-            forward_a = 2'b10; // EX hazard
-        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
-            forward_a = 2'b01; // MEM hazard
-        end else begin
-            forward_a = 2'b00; // No hazard
-        end
-
-        // --- Forwarding for ALU Input B (rs2) ---
-        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
-            forward_b = 2'b10; // EX hazard
-        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
-            forward_b = 2'b01; // MEM hazard
-        end else begin
-            forward_b = 2'b00; // No hazard
-        end
+```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v" highlight="3,5" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
+always @(*) begin
+    // --- Forwarding for ALU Input A (rs1) ---
+    if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
+        forward_a = 2'b10; // EX hazard
+    end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
+        forward_a = 2'b01; // MEM hazard
+    end else begin
+        forward_a = 2'b00; // No hazard
     end
+
+    // --- Forwarding for ALU Input B (rs2) ---
+    if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
+        forward_b = 2'b10; // EX hazard
+    end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
+        forward_b = 2'b01; // MEM hazard
+    end else begin
+        forward_b = 2'b00; // No hazard
+    end
+end
 ```
 
 <Figure src="/projects/riscv-pipelined-core/waveform.png" alt="Timing chart showing operands forwarded from MEM and WB in cycle 4, and a one-cycle load-use stall in cycle 7 followed by a bubble.">Forwarding and a load-use stall in simulation. </Figure>
