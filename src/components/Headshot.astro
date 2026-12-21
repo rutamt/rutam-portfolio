@@ -7,20 +7,30 @@ const file = findHeadshot();
 
 {file && (
   <figure class="headshot">
-    <img src={`/${file}`} alt={`Photo of ${profile.name}`} width="600" height="750" fetchpriority="high" />
+    <div class="frame">
+      <img src={`/${file}`} alt={`Photo of ${profile.name}`} width="800" height="1000" fetchpriority="high" />
+    </div>
     <figcaption class="mono">{file}</figcaption>
   </figure>
 )}
 
 <style>
   .headshot { margin: 0; }
+  /* a square, cropped to head and shoulders so the face reads at this size */
+  .frame {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px 4px 0 0;
+  }
   img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
-    border: 1px solid var(--line);
-    border-radius: 4px 4px 0 0;
+    object-position: 50% 20%;
+    transform: scale(1.25);
+    transform-origin: 50% 32%;
   }
   figcaption {
     background: var(--surface);
