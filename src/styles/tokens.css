@@ -4,6 +4,7 @@
 :root,
 [data-theme='dark'] {
   --canvas: #1a2030;
+  --console: #121723;
   --surface: #262e43;
   --surface-hover: #323b54;
   --line: #3a445e;
@@ -31,6 +32,7 @@
 
 [data-theme='light'] {
   --canvas: #eceef4;
+  --console: #e1e5ee;
   --surface: #e1e5ee;
   --surface-hover: #d6dbe6;
   --line: #c6ccda;
@@ -59,6 +61,7 @@
   :root,
   [data-theme='dark'] {
     --canvas: #eceef4;
+    --console: #e1e5ee;
     --surface: #e1e5ee;
     --surface-hover: #d6dbe6;
     --line: #c6ccda;

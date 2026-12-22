@@ -3,35 +3,70 @@ import { profile } from '../data/profile';
 import ContactIcons from './ContactIcons.astro';
 
 const year = new Date().getFullYear();
+// Vivado's bottom panel tabs; only the first is "open", the rest are for looks
+const tabs = ['Tcl Console', 'Messages', 'Log', 'Reports', 'Design Runs'];
 ---
 
-<div class="wrap">
-  <footer class="mono">
-    <span>© {year} {profile.name}</span>
-    <span class="links">
+<footer>
+  <div class="panel-tabs mono" aria-hidden="true">
+    <div class="wrap">
+      {tabs.map((t, i) => <span class:list={['tab', { on: i === 0 }]}>{t}</span>)}
+    </div>
+  </div>
+  <div class="wrap body">
+    <p class="cmd mono" aria-hidden="true"><span class="prompt">%</span> get_property AUTHOR [current_project]</p>
+    <div class="out">
+      <span>© {year} {profile.name}</span>
       <ContactIcons />
-    </span>
-  </footer>
-</div>
+    </div>
+  </div>
+</footer>
 
 <style>
+  /* one tone top to bottom: the tab strip is only a line, not a differently colored header */
   footer {
+    background: var(--console);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .panel-tabs {
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .panel-tabs .wrap {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 0.45rem 0.9rem;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .tab:first-child { padding-left: 0; }
+  .tab.on { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .body { padding-block: 0.75rem 1rem; }
+
+  .cmd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .prompt { color: var(--accent); }
+
+  .out {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
-    border-top: 1px solid var(--line);
-    margin-top: 3rem;
-    padding: 1.25rem 0 3rem;
-    color: var(--muted);
-  }
-
-  .links {
-    display: flex;
-    gap: 1.25rem;
-  }
-
-  a {
-    color: var(--muted);
+    gap: 0.25rem 1rem;
+    padding-left: 1.1rem;
   }
 </style>

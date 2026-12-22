@@ -12,6 +12,7 @@ test('answers who, what and contact', async ({ page }) => {
   await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
   await expect(footer.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Rutam Tasgaonkar`);
 });
 
 const rows = (page: Page) => page.locator('#readme .runs tbody tr');
