@@ -14,6 +14,8 @@ test('the resume PDF is served, and the site shows no private details', async ({
 test('unknown paths show the 404 page', async ({ page }) => {
   await page.goto('/does-not-exist');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('File not found');
+  // the failed synthesis log names the missing address as the missing module
+  await expect(page.getByRole('log', { name: 'Synthesis log' })).toContainText("module '/does-not-exist' not found");
   await expect(page.locator('.pane').getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   await expect(page.locator('.pane').getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
 });
