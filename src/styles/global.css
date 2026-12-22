@@ -475,6 +475,226 @@ html.viewer-open { overflow: hidden; }
   .viewer-world { width: 7.5rem; }
 }
 
+/* The video player (src/scripts/video-player.ts): Vivado's simulator controls, with a
+   waveform window for a seek bar. Before the script runs, only the frame applies. */
+.player {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--canvas);
+}
+
+.player video {
+  background: var(--canvas);
+}
+
+.player.ready video { cursor: pointer; }
+
+.player svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player svg.filled path { fill: currentColor; }
+
+/* a run button over the frame while the video is stopped, so it reads as a video */
+.player-start {
+  position: absolute;
+  left: 50%;
+  top: calc((100% - 5.75rem) / 2);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.player-start:hover { background: var(--surface-hover); }
+.player-start svg { color: var(--ok); }
+.player.running .player-start,
+.player.scrubbing .player-start { opacity: 0; pointer-events: none; }
+
+.player-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.2rem 0.4rem;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.player-toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding: 0 0.3rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.player-toolbar button:hover {
+  background: var(--surface-hover);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.player-toolbar button:focus-visible { outline-offset: -2px; }
+
+/* run is green and break is the warning colour, as in the simulator's toolbar */
+.player-toolbar button.player-toggle { color: var(--ok); }
+.player.running button.player-toggle { color: var(--caution); }
+
+.player-toolbar .player-speed {
+  min-width: 2.5rem;
+  font-size: 0.75rem;
+}
+
+.player-sep {
+  width: 1px;
+  height: 1.125rem;
+  margin: 0 0.4rem;
+  background: var(--line);
+}
+
+.player-time {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.player-total { color: var(--muted); }
+
+.player-file {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* the waveform window: a name column, then a ruler row and a clock row */
+.player-wave {
+  --names: 2.75rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--names) minmax(0, 1fr);
+  grid-template-rows: 1.25rem 1.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.player-name {
+  display: flex;
+  align-items: center;
+  padding-left: 0.6rem;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.player-ruler {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  margin-right: 0.75rem;
+}
+
+.player-ruler span {
+  position: absolute;
+  bottom: 0;
+  padding: 0 0 0.1rem 0.25rem;
+  border-left: 1px solid var(--line);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.player-track {
+  position: relative;
+  margin-right: 0.75rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.player-track:focus-visible { outline-offset: -2px; }
+
+.player-trace {
+  position: absolute;
+  inset: 0.3rem 0;
+  width: 100%;
+  height: calc(100% - 0.6rem);
+  color: var(--line);
+}
+
+.player-trace path { vector-effect: non-scaling-stroke; stroke-width: 1.25; }
+.player-trace.played { color: var(--ok); }
+
+/* the time cursor: a yellow line over both rows; its time shows on the ruler while dragging */
+.player-cursor {
+  --p: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--names) + (100% - var(--names) - 0.75rem) * var(--p));
+  width: 0;
+  border-left: 1px solid var(--caution);
+  pointer-events: none;
+}
+
+.player-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 0.3rem;
+  background: var(--canvas);
+  color: var(--ink);
+  line-height: 1.2rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(calc(var(--p) * -100%));
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* the time follows the cursor only while dragging it; the toolbar shows it the rest of the time */
+.player.scrubbing .player-flag { opacity: 1; }
+
+/* full screen: the video takes the room the controls leave */
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+}
+
+.player:fullscreen video {
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+
+@media (max-width: 48rem) {
+  .player-file { visibility: hidden; }
+}
+
 /* Printing: the page's content on paper, without the editor around it */
 @media print {
   .site-header,
