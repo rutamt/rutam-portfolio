@@ -52,9 +52,9 @@ const { file } = Astro.props;
   /* macOS: lights on the left, title centred */
   .lights { display: flex; gap: 0.5rem; padding: 0 0.75rem; width: 5.5rem; box-sizing: border-box; }
   .lights i { width: 0.75rem; height: 0.75rem; border-radius: 50%; display: block; }
-  .l-close { background: var(--problem); }
-  .l-min { background: var(--caution); }
-  .l-max { background: var(--ok); }
+  .l-close { background: var(--light-close); }
+  .l-min { background: var(--light-min); }
+  .l-max { background: var(--light-max); }
   html:not([data-os='win']) .titlebar .title { text-align: center; }
   /* balances the lights, so the centred title is truly centred */
   html:not([data-os='win']) .titlebar::after { content: ''; width: 5.5rem; }

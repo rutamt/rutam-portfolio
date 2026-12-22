@@ -114,7 +114,7 @@ test('the headshot follows the theme: one photo is shown, and it has loaded', as
     const other = theme === 'dark' ? 'light' : 'dark';
     await expect(photo(theme)).toBeVisible();
     await expect(photo(other)).toBeHidden();
-    await expect(page.locator('.headshot .title > span:visible')).toHaveText(theme === 'dark' ? 'headshot.jpg' : 'headshot-light.jpg');
+    await expect(page.locator('.headshot .title')).toHaveText('headshot.jpg');
     await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
   }
 });

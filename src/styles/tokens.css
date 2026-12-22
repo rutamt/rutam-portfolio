@@ -1,4 +1,6 @@
-/* The only file with color values. Dark = RTLMake editor theme; light derived for AA. */
+/* The only file with color values. Dark = RTLMake editor theme; light derived for AA.
+   Light is a soft cool grey, not white; raised parts (sidebar, table heads, code)
+   are one step darker, so the layering reads like the dark theme's. */
 :root,
 [data-theme='dark'] {
   --canvas: #1a2030;
@@ -16,25 +18,39 @@
   --ok: #6fd39b;
   --problem: #ff8089;
   --caution: #f2c14e;
+  /* window traffic lights: decorative, so free of the text-contrast darkening */
+  --light-close: #ff8089;
+  --light-min: #f2c14e;
+  --light-max: #6fd39b;
+  /* the RT logo tile; the dark one matches public/favicon.svg */
+  --logo-tile: #12162a;
+  --logo-edge: #8795ff;
+  --logo-ink: #e4e8f1;
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --canvas: #f5f6fa;
-  --surface: #ffffff;
-  --surface-hover: #eceef6;
-  --line: #d6dbe7;
+  --canvas: #eceef4;
+  --surface: #e1e5ee;
+  --surface-hover: #d6dbe6;
+  --line: #c6ccda;
   --ink: #1c2330;
-  --muted: #566074;
-  --accent: #4a56d8;
-  --accent-soft: #e2e5ff;
+  --muted: #4b5469;
+  --accent: #4450cc;
+  --accent-soft: #dadff8;
   --on-accent: #ffffff;
-  --clock: #c2388a;
-  --reset: #a8650f;
-  --enable: #107a6a;
-  --ok: #1b7c4a;
-  --problem: #c63543;
-  --caution: #8f6c00;
+  --clock: #c42d85;
+  --reset: #a95f08;
+  --enable: #0d7d6d;
+  --ok: #1a8a49;
+  --problem: #cc3342;
+  --caution: #9a6f00;
+  --light-close: #ff5f57;
+  --light-min: #febc2e;
+  --light-max: #28c840;
+  --logo-tile: #dadff8;
+  --logo-edge: #4450cc;
+  --logo-ink: #1c2330;
   color-scheme: light;
 }
 
@@ -42,30 +58,32 @@
 @media print {
   :root,
   [data-theme='dark'] {
-    --canvas: #f5f6fa;
-    --surface: #ffffff;
-    --surface-hover: #eceef6;
-    --line: #d6dbe7;
+    --canvas: #eceef4;
+    --surface: #e1e5ee;
+    --surface-hover: #d6dbe6;
+    --line: #c6ccda;
     --ink: #1c2330;
-    --muted: #566074;
-    --accent: #4a56d8;
-    --accent-soft: #e2e5ff;
+    --muted: #4b5469;
+    --accent: #4450cc;
+    --accent-soft: #dadff8;
     --on-accent: #ffffff;
-    --clock: #c2388a;
-    --reset: #a8650f;
-    --enable: #107a6a;
-    --ok: #1b7c4a;
-    --problem: #c63543;
-    --caution: #8f6c00;
+    --clock: #c42d85;
+    --reset: #a95f08;
+    --enable: #0d7d6d;
+    --ok: #1a8a49;
+    --problem: #cc3342;
+    --caution: #9a6f00;
+    --light-close: #ff5f57;
+    --light-min: #febc2e;
+    --light-max: #28c840;
+    --logo-tile: #dadff8;
+    --logo-edge: #4450cc;
+    --logo-ink: #1c2330;
     color-scheme: light;
   }
 }
 
 :root {
-  /* the logo tile is the same in both themes, like the browser-tab icon */
-  --logo-tile: #12162a;
-  --logo-edge: #8795ff;
-  --logo-ink: #e4e8f1;
   --font-brand: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', sans-serif;

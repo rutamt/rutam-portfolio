@@ -13,10 +13,8 @@ const alt = `Photo of ${profile.name}`;
     <!-- a small copy of the page's own window: same title bar, OS style included -->
     <figcaption class="bar mono">
       <span class="lights os-mac" aria-hidden="true"><i class="l-close"></i><i class="l-min"></i><i class="l-max"></i></span>
-      <span class="title">
-        <span class="dark">{file}</span>
-        {light && <span class="light">{light}</span>}
-      </span>
+      <!-- always the main photo's name, even while the light photo shows -->
+      <span class="title">{file}</span>
       <span class="caps os-win" aria-hidden="true">
         <svg viewBox="0 0 10 10" width="8" height="8"><path d="M0 5.5H10" stroke="currentColor" fill="none" /></svg>
         <svg viewBox="0 0 10 10" width="8" height="8"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" fill="none" /></svg>
@@ -70,9 +68,9 @@ const alt = `Photo of ${profile.name}`;
   /* macOS: dots on the left, title centred */
   .lights { display: flex; gap: 0.3rem; padding: 0 0.6rem; width: 3.1rem; box-sizing: border-box; }
   .lights i { width: 0.5rem; height: 0.5rem; border-radius: 50%; display: block; }
-  .l-close { background: var(--problem); }
-  .l-min { background: var(--caution); }
-  .l-max { background: var(--ok); }
+  .l-close { background: var(--light-close); }
+  .l-min { background: var(--light-min); }
+  .l-max { background: var(--light-max); }
   :global(html:not([data-os='win'])) .title { text-align: center; }
   :global(html:not([data-os='win'])) .bar::after { content: ''; width: 3.1rem; }
   /* Windows: title on the left, caption buttons on the right */
@@ -101,7 +99,6 @@ const alt = `Photo of ${profile.name}`;
   }
   /* the light photo replaces the dark one while the light theme is on */
   .light { display: none; }
-  :global([data-theme='light']) .has-light .light { display: inline; }
   :global([data-theme='light']) .has-light img.light { display: block; }
   :global([data-theme='light']) .has-light .dark { display: none; }
 </style>
