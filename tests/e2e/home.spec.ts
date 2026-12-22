@@ -12,6 +12,7 @@ test('answers who, what and contact', async ({ page }) => {
   await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
   await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
   await expect(footer.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} Rutam Tasgaonkar`);
 });
 
 const rows = (page: Page) => page.locator('#readme .runs tbody tr');
@@ -114,7 +115,7 @@ test('the headshot follows the theme: one photo is shown, and it has loaded', as
     const other = theme === 'dark' ? 'light' : 'dark';
     await expect(photo(theme)).toBeVisible();
     await expect(photo(other)).toBeHidden();
-    await expect(page.locator('.headshot .title > span:visible')).toHaveText(theme === 'dark' ? 'headshot.jpg' : 'headshot-light.jpg');
+    await expect(page.locator('.headshot .title')).toHaveText('headshot.jpg');
     await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
   }
 });

@@ -18,7 +18,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 1. **Never invent facts.** No made-up metrics, dates, project details, or code presented as Rutam's. If information is missing, leave `{/* TODO(rutam): … */}` and ask.
 2. **Never publish:** a phone number, GPA, graduation year, or an "open to work / looking for internships" line. Never publish `docs/source/` (it's private and git-ignored).
 3. **No hardcoded projects in components.** Projects exist only as files in `content/projects/`.
-4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-comment color override in `astro.config.mjs`.
+4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-color overrides in `astro.config.mjs`.
 5. **Keep it accessible:** WCAG AA contrast, visible focus, one `h1` per page, `prefers-reduced-motion` respected.
 6. **Links that leave the site** get `target="_blank" rel="noopener"` (links in case-study text get it from `ContentLink.astro`).
 7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for the title bar, tree, dates, tags, status, and code.
@@ -73,7 +73,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Education | `src/data/profile.ts` → `education` |
 | Skills | `src/data/profile.ts` → `skills` |
 | Resume PDF | replace `public/resume/Rutam_Tasgaonkar_Resume.pdf` (keep the filename) |
-| Resume viewer page | `src/pages/resume.astro` + `src/scripts/resume-viewer.ts` |
+| Resume viewer (the Vivado-style PDF viewer) | `src/pages/resume.astro` + `src/scripts/resume-viewer.ts`; helpers in `src/lib/pdf.ts`; styles under `.pdfv` in `global.css` |
 | Colors (both themes) | `src/styles/tokens.css` |
 | Fonts, base text, links, focus ring, code blocks | `src/styles/global.css` (fonts are imported in `src/layouts/BaseLayout.astro`) |
 | Header and RT logo | `src/components/Header.astro` (the mark is repeated in `public/favicon.svg`); active-link rules in `src/lib/nav.ts` |

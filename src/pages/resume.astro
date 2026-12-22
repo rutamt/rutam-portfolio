@@ -8,7 +8,8 @@ import { profile } from '../data/profile';
     <h1>Resume</h1>
     <a href={profile.resumePath} target="_blank" rel="noopener">Open in a new tab</a>
   </div>
-  <div class="viewer" data-resume={profile.resumePath}></div>
+  <!-- the PDF viewer (src/scripts/resume-viewer.ts) fills this in -->
+  <div class="viewer pdfv" data-src={profile.resumePath} role="region" aria-label="Resume viewer"></div>
 </WorkspaceLayout>
 
 <script>
@@ -31,23 +32,6 @@ import { profile } from '../data/profile';
   }
 
   .viewer {
-    margin-top: 1rem;
-  }
-
-  .viewer iframe,
-  .viewer canvas {
-    display: block;
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-  }
-
-  /* US letter, plus a little for the viewer's own toolbar */
-  .viewer iframe {
-    aspect-ratio: 8.5 / 11.8;
-  }
-
-  .viewer canvas + canvas {
     margin-top: 1rem;
   }
 </style>
