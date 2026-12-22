@@ -118,3 +118,20 @@ test('the headshot follows the theme: one photo is shown, and it has loaded', as
     await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
   }
 });
+
+test('the headshot cannot be dragged, clicked or saved from a menu', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('.headshot img:visible');
+  await expect(img).toHaveAttribute('draggable', 'false');
+  await expect(img).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.headshot')).toHaveCSS('user-select', 'none');
+  expect(await page.locator('.headshot').evaluate((figure) => {
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    figure.dispatchEvent(event);
+    return event.defaultPrevented;
+  })).toBe(true);
+  // a click lands on the frame behind it, not on the image
+  const box = (await img.boundingBox())!;
+  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)!.tagName, [box.x + box.width / 2, box.y + box.height / 2]);
+  expect(hit).not.toBe('IMG');
+});
