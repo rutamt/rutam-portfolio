@@ -161,6 +161,20 @@ test('case-study videos get the waveform player, with keyboard seeking', async (
   await page.keyboard.press('Home');
   await expect(seek).toHaveAttribute('aria-valuenow', '0.0');
 
+  // after pressing Run, Space and the arrows work without focusing the seek bar
+  await player.getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(video).toHaveJSProperty('paused', false);
+  await page.keyboard.press('Space');
+  await expect(video).toHaveJSProperty('paused', true);
+  await video.evaluate((v: HTMLVideoElement) => { v.currentTime = 0; });
+  await page.keyboard.press('ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuenow', '2.0');
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuenow', '7.0');
+  await page.keyboard.press('Shift+ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(seek).toHaveAttribute('aria-valuenow', '0.0');
+
   await player.getByRole('button', { name: 'Playback speed, 1 times' }).click();
   await expect(player.getByRole('button', { name: 'Playback speed, 2 times' })).toBeVisible();
   expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(2);

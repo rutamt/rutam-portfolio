@@ -182,18 +182,23 @@ function enhance(player: HTMLElement) {
   track.addEventListener('pointerup', release);
   track.addEventListener('pointercancel', release);
 
-  track.addEventListener('keydown', (event) => {
+  // keys work anywhere in the player (clicking the video or a button focuses it); the seek bar
+  // keeps its finer 1 s steps, elsewhere the arrows jump 2 s (5 s with Shift); videos here are short
+  player.tabIndex = -1;
+  video.addEventListener('click', () => player.focus({ preventScroll: true }));
+  player.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target as Element;
+    // buttons keep their own Space and Enter
+    if (target.closest('button') && (event.key === ' ' || event.key === 'Enter')) return;
     const d = duration();
-    const moves: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowDown: -1,
-      ArrowRight: 1,
-      ArrowUp: 1,
-      PageDown: -5,
-      PageUp: 5,
-    };
+    const onTrack = target === track;
+    const step = event.shiftKey ? 5 : onTrack ? 1 : 2;
     let next: number | undefined;
-    if (event.key in moves) next = video.currentTime + moves[event.key] * (event.shiftKey ? 5 : 1);
+    if (event.key === 'ArrowLeft') next = video.currentTime - step;
+    else if (event.key === 'ArrowRight') next = video.currentTime + step;
+    else if (onTrack && (event.key === 'ArrowDown' || event.key === 'PageDown')) next = video.currentTime - (event.key === 'PageDown' ? 5 : 1);
+    else if (onTrack && (event.key === 'ArrowUp' || event.key === 'PageUp')) next = video.currentTime + (event.key === 'PageUp' ? 5 : 1);
     else if (event.key === 'Home') next = 0;
     else if (event.key === 'End') next = d;
     else if (event.key === ' ' || event.key === 'k') {
