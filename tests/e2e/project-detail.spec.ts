@@ -142,3 +142,26 @@ test('case-study images open in a zoomable viewer, and videos and the headshot d
   await page.goto('/');
   await expect(page.locator('.headshot [data-zoom]')).toHaveCount(0);
 });
+
+test('case-study videos get the waveform player, with keyboard seeking', async ({ page }) => {
+  await page.goto('/projects/rtlmake');
+  const player = page.getByRole('group', { name: 'Video player' });
+  const video = player.locator('video');
+  await expect(video).not.toHaveAttribute('controls', /.*/);
+  for (const name of ['Restart', 'Run', 'Playback speed, 1 times', 'Full screen']) {
+    await expect(player.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+
+  const seek = player.getByRole('slider', { name: 'Seek' });
+  await expect(seek).toHaveAttribute('aria-valuemax', /^\d+\.\d$/);
+  await seek.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuenow', '1.0');
+  await expect(player.locator('.player-now')).toHaveText('1.00 s');
+  await page.keyboard.press('Home');
+  await expect(seek).toHaveAttribute('aria-valuenow', '0.0');
+
+  await player.getByRole('button', { name: 'Playback speed, 1 times' }).click();
+  await expect(player.getByRole('button', { name: 'Playback speed, 2 times' })).toBeVisible();
+  expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(2);
+});

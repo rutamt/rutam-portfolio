@@ -1,7 +1,8 @@
 ---
 // An image or video in a case study, with its caption. Pass `src` for an image,
 // or nest a <video>. `rtlmake` credits a diagram drawn in RTLMake.
-// Images open in the zoomable viewer (src/scripts/image-viewer.ts); videos keep their own controls.
+// Images open in the zoomable viewer (src/scripts/image-viewer.ts); videos get the waveform
+// player (src/scripts/video-player.ts), which keeps the browser's own controls if it can't run.
 interface Props {
   src?: string;
   alt?: string;
@@ -21,7 +22,11 @@ const { src, alt, rtlmake } = Astro.props;
       </span>
       <span class="visually-hidden">Open in the image viewer</span>
     </button>
-  ) : <slot name="media" />}
+  ) : (
+    <div class="player" data-player>
+      <slot name="media" />
+    </div>
+  )}
   <figcaption>
     <slot />
     {rtlmake && <Fragment>Made in <a href="https://rtlmake.com" target="_blank" rel="noopener">RTLMake</a>.</Fragment>}
@@ -30,6 +35,7 @@ const { src, alt, rtlmake } = Astro.props;
 
 <script>
   import '../scripts/image-viewer';
+  import '../scripts/video-player';
 </script>
 
 <style>
@@ -43,6 +49,12 @@ const { src, alt, rtlmake } = Astro.props;
     width: 100%;
     border: 1px solid var(--line);
     border-radius: 4px;
+  }
+
+  /* the player draws the frame around the video and its controls */
+  .player :global(video) {
+    border: 0;
+    border-radius: 0;
   }
 
   .zoom {

@@ -38,10 +38,10 @@ export const experience: ExperienceItem[] = [
     start: '2026-08',
     end: null,
     points: [
-      'Designed a 16-state Moore FSM game controller in SystemVerilog for a 4-person team building an FPGA Simon game, playable for up to 99 rounds on a Basys 3.',
-      'Wrote the top level integrating 5 teammate modules with a display digit multiplexer, plus the score counter.',
-      'Wrote 3 self-checking testbenches for the controller, score counter and full design, with a 5-round pin-level test.',
-      'Brought the design up on the board with scripted Vivado build and programming flows and pin constraints.',
+      "Built the game controller for a 4-person team's FPGA Simon game: a 16-state Moore FSM in SystemVerilog that plays up to 99 rounds on a Basys 3.",
+      "Wrote the score counter and the top level, which joins 5 teammates' modules with a display digit multiplexer.",
+      'Verified the controller, score counter and full design with 3 self-checking testbenches, including a 5-round test driven at the pins.',
+      'Got the design running on the board with pin constraints and scripted Vivado flows for building and programming.',
     ],
   },
   {
@@ -50,9 +50,9 @@ export const experience: ExperienceItem[] = [
     start: '2026-01',
     end: null,
     points: [
-      'Designed the schematic and selected switching MOSFETs for a team-built anti-spark PCB that cut battery-connection inrush current by 90%.',
-      'Led a 15-engineer electrical subteam across 2 projects: a custom BMS and an inertial reference system.',
-      'Coordinated hardware milestones across both projects, keeping deliverables on schedule for vehicle testing.',
+      'Drew the schematic and chose the switching MOSFETs for an anti-spark PCB the team built, cutting inrush current on battery connection by 90%.',
+      'Led the 15-engineer electrical subteam on 2 projects: a custom battery management system (BMS) and an inertial reference system.',
+      "Kept both projects' hardware milestones on track, so deliverables were ready on schedule for vehicle testing.",
     ],
   },
   {
@@ -61,8 +61,8 @@ export const experience: ExperienceItem[] = [
     start: '2025-08',
     end: null,
     points: [
-      'Built Python retrieval-augmented generation (RAG) pipelines that ground LLM answers in internal team wikis.',
-      'Developed real-time synchronization features for a Firebase and Google Gemini app with a cross-functional team.',
+      "Built retrieval-augmented generation (RAG) pipelines in Python so LLM answers draw on the team's internal wikis.",
+      'With a cross-functional team, built real-time sync features for an app running on Firebase and Google Gemini.',
     ],
   },
 ];
