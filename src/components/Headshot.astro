@@ -10,9 +10,18 @@ const alt = `Photo of ${profile.name}`;
 
 {file && (
   <figure class:list={['headshot', { 'has-light': light }]}>
-    <figcaption class="mono">
-      <span class="dark">{file}</span>
-      {light && <span class="light">{light}</span>}
+    <!-- a small copy of the page's own window: same title bar, OS style included -->
+    <figcaption class="bar mono">
+      <span class="lights os-mac" aria-hidden="true"><i class="l-close"></i><i class="l-min"></i><i class="l-max"></i></span>
+      <span class="title">
+        <span class="dark">{file}</span>
+        {light && <span class="light">{light}</span>}
+      </span>
+      <span class="caps os-win" aria-hidden="true">
+        <svg viewBox="0 0 10 10" width="8" height="8"><path d="M0 5.5H10" stroke="currentColor" fill="none" /></svg>
+        <svg viewBox="0 0 10 10" width="8" height="8"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" fill="none" /></svg>
+        <svg viewBox="0 0 10 10" width="8" height="8"><path d="M0 0L10 10M10 0L0 10" stroke="currentColor" fill="none" /></svg>
+      </span>
     </figcaption>
     <div class="frame">
       <!-- lazy: the browser loads only the one that is displayed, so each visitor downloads one photo -->
@@ -30,28 +39,49 @@ const alt = `Photo of ${profile.name}`;
 </script>
 
 <style>
-  /* an image opened in an editor: a file tab on top, like the code blocks, then the picture */
   .headshot {
     margin: 0;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 6px;
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
   }
-  figcaption {
+
+  /* the title bar, in miniature */
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 1.75rem;
     background: var(--canvas);
-    border-top: 2px solid var(--accent);
     border-bottom: 1px solid var(--line);
-    padding: 0.4rem 0.75rem;
-    font-size: 0.75rem;
-    color: var(--ink);
-    white-space: nowrap;
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
+  /* macOS: dots on the left, title centred */
+  .lights { display: flex; gap: 0.3rem; padding: 0 0.6rem; width: 3.1rem; box-sizing: border-box; }
+  .lights i { width: 0.5rem; height: 0.5rem; border-radius: 50%; display: block; }
+  .l-close { background: var(--problem); }
+  .l-min { background: var(--caution); }
+  .l-max { background: var(--ok); }
+  :global(html:not([data-os='win'])) .title { text-align: center; }
+  :global(html:not([data-os='win'])) .bar::after { content: ''; width: 3.1rem; }
+  /* Windows: title on the left, caption buttons on the right */
+  .caps { display: flex; height: 100%; }
+  .caps svg { box-sizing: content-box; padding: 0 0.7rem; align-self: center; }
+  :global(html[data-os='win']) .title { padding-left: 0.6rem; }
+  :global(html[data-os='win']) .os-mac,
+  :global(html:not([data-os='win'])) .os-win { display: none; }
+
   /* a square, cropped to head and shoulders so the face reads at this size */
   .frame {
     aspect-ratio: 1;
