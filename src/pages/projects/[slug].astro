@@ -1,7 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
-import Crumb from '../../components/Crumb.astro';
 import ContentLink from '../../components/ContentLink.astro';
 import Figure from '../../components/Figure.astro';
 import Keywords from '../../components/Keywords.astro';
@@ -10,7 +9,7 @@ import StatusChip from '../../components/StatusChip.astro';
 import { profile } from '../../data/profile';
 import { getProjects } from '../../lib/content';
 import { formatMonth } from '../../lib/format';
-import { nextProject, statusLabel, treeFileName } from '../../lib/projects';
+import { fileLanguage, nextProject, statusLabel, treeFileName } from '../../lib/projects';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -27,10 +26,9 @@ const sections = headings.filter((h) => h.depth === 2);
 const next = nextProject(await getProjects(), entry.id);
 ---
 
-<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} tab={treeFileName(entry.id, data.fileName, data.tags)} tabStatus={data.status} statusItems={[treeFileName(entry.id, data.fileName, data.tags), statusLabel(data)]} currentSlug={entry.id}>
+<WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} file={treeFileName(entry.id, data.fileName, data.tags)} statusItems={['Ln 1, Col 1', 'UTF-8', fileLanguage(treeFileName(entry.id, data.fileName, data.tags))]} currentSlug={entry.id}>
   <div class="page">
     <article class="study">
-      <Crumb path={`projects / ${treeFileName(entry.id, data.fileName, data.tags)}`} />
       <h1 class="title">{data.title}</h1>
       <p class="lede">{data.summary}</p>
       <p class="meta">
@@ -48,6 +46,12 @@ const next = nextProject(await getProjects(), entry.id);
       {data.runSummary && (
         <div class="run-summary"><FactTable caption="run summary" facts={data.runSummary} /></div>
       )}
+      <details class="outline-m mono">
+        <summary>outline ({sections.length})</summary>
+        <nav aria-label="Sections">
+          {sections.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      </details>
       <div class="prose">
         <Content components={{ a: ContentLink, Figure }} />
       </div>
@@ -77,9 +81,16 @@ const next = nextProject(await getProjects(), entry.id);
   .outline p { color: var(--muted); font-size: 0.75rem; }
   .outline a { color: var(--ink); text-decoration: none; }
   .outline a:hover { color: var(--accent); }
+  .outline-m { display: none; }
   @media (max-width: 75rem) {
     .page { grid-template-columns: minmax(0, 1fr); }
     .outline { display: none; }
+    /* the sticky outline has no room beside the text, so a phone gets a collapsed list above it */
+    .outline-m { display: block; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 4px; font-size: 0.8125rem; }
+    .outline-m summary { cursor: pointer; padding: 0.6rem 0.75rem; color: var(--muted); }
+    .outline-m nav { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .outline-m a { color: var(--ink); text-decoration: none; padding: 0.6rem 0.75rem; }
+    .outline-m a + a { border-top: 1px solid var(--line); }
   }
   .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .next-link { text-align: right; font-weight: 600; }
@@ -92,6 +103,8 @@ const next = nextProject(await getProjects(), entry.id);
   .prose :global(h2:first-child) { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
   .prose :global(h2)::before { counter-increment: sec; content: counter(sec, decimal-leading-zero) / ''; font: 500 0.75rem var(--font-mono); color: var(--muted); margin-right: 0.75rem; }
   .prose :global(:is(p, ul, ol, pre, table)) { margin-top: 0.9rem; }
+  /* a framed block sits flush under its file-name header */
+  .prose :global(.code-frame > pre) { margin-top: 0; }
   .prose :global(:is(ul, ol)) { padding-left: 1.25rem; }
   .prose :global(li + li) { margin-top: 0.35rem; }
   .prose :global(:not(pre) > code) { background: var(--surface); font: 0.875em var(--font-mono); padding: 0.1em 0.3em; }

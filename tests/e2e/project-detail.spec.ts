@@ -80,3 +80,65 @@ test('code blocks show their file, a source link and line numbers', async ({ pag
   const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
   expect(n).not.toBe('none');
 });
+
+test('a code block sits flush under its file-name header', async ({ page }) => {
+  await page.goto('/projects/uart-controller');
+  const head = (await page.locator('.code-head').first().boundingBox())!;
+  const code = (await page.locator('.code-frame > pre').first().boundingBox())!;
+  expect(code.y).toBeCloseTo(head.y + head.height, 0);
+});
+
+test('on a phone the outline is a collapsed list above the text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/projects/riscv-pipelined-core');
+  const details = page.locator('details.outline-m');
+  await expect(details).toBeVisible();
+  await expect(details).not.toHaveAttribute('open');
+  await details.locator('summary').click();
+  await expect(details.getByRole('link')).toHaveText(['Problem', 'Architecture', 'Solution', 'Results']);
+  await details.getByRole('link', { name: 'Results' }).click();
+  await expect(page).toHaveURL(/#results$/);
+  await expect(page.getByRole('navigation', { name: 'Outline' })).toBeHidden();
+});
+
+test('on a wide screen only the side outline shows', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/riscv-pipelined-core');
+  await expect(page.locator('details.outline-m')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Outline' })).toBeVisible();
+});
+
+test('case-study images open in a zoomable viewer, and videos and the headshot do not', async ({ page }) => {
+  await page.goto('/projects/simon-game');
+  await expect(page.locator('figure video')).toHaveCount(1);
+  await expect(page.locator('figure:has(video) [data-zoom]')).toHaveCount(0);
+
+  await page.locator('[data-zoom]').first().click();
+  const viewer = page.getByRole('dialog', { name: 'Image viewer' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('.viewer-file')).toHaveText('architecture.png');
+  await expect(viewer.locator('.viewer-caption')).toContainText('Block diagram of the game.');
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', /Simon game block diagram/);
+
+  const zoom = viewer.locator('.viewer-zoom');
+  const fitted = await zoom.textContent();
+  // zoom steps land on fixed levels, whatever size the image fits at
+  const levels = /^(10|13|25|33|50|67|75|100|125|150|200|300|400|600|800)%$/;
+  await viewer.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(zoom).toHaveText(levels);
+  await viewer.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(zoom).toHaveText(levels);
+  await viewer.getByRole('button', { name: 'Actual size' }).click();
+  await expect(zoom).toHaveText('100%');
+  await viewer.getByRole('button', { name: 'Zoom fit' }).click();
+  await expect(zoom).toHaveText(fitted!);
+  await page.keyboard.press('+');
+  await expect(zoom).not.toHaveText(fitted!);
+
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(page.locator('[data-zoom]').first()).toBeFocused();
+
+  await page.goto('/');
+  await expect(page.locator('.headshot [data-zoom]')).toHaveCount(0);
+});

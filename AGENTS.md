@@ -8,7 +8,8 @@
 The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering student who does RTL design (Verilog/SystemVerilog, FPGA) and builds EDA tools.
 
 - **Audience:** hardware recruiters, who give it about **90 seconds**. Every change should help them see *who, what, proof, contact* faster. Lead with concrete outcomes, never adjectives.
-- **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, About, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page, labelled with its file path. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
+- **Design ("Workspace"):** the site looks like a code editor. A normal header (RT logo, Home, Projects, Resume) sits above a left file tree (`about/readme.md` is home and `about/resume.pdf` opens the viewer, then every project under `projects/`; it scrolls with the page) and a right pane that shows the page. A Mac- or Windows-style title bar (chosen by the visitor's OS) names the open file; there are no file tabs. The header shows the name on every page except home, where the h1 already does. Status words are never colored; only their dot is. The colors are the dark theme of Rutam's tool RTLMake, plus a derived light theme. The fonts are IBM Plex Sans, Plex Sans Condensed (headings), and Plex Mono (technical labels only). The name in the header is Space Grotesk.
+- **Repetition rule:** say each thing once. Contact icons live only in the footer, there is no About page (its Education and personal line are on Home), and case studies state their toolchain once (keywords and run summary, not a `Toolchain:` sentence).
 - **Stack:** Astro (static output), MDX content, plain CSS variables, a few lines of vanilla JS, and Cloudflare Workers hosting (static assets only).
 - **Full design rules:** `docs/superpowers/specs/2026-12-19-portfolio-design.md`. The design mockups live in `design/` on Rutam's machine only (git-ignored).
 
@@ -20,7 +21,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
 4. **Use tokens, not hex values.** Colors live only in `src/styles/tokens.css`. The two exceptions are `public/favicon.svg` and the code-comment color override in `astro.config.mjs`.
 5. **Keep it accessible:** WCAG AA contrast, visible focus, one `h1` per page, `prefers-reduced-motion` respected.
 6. **Links that leave the site** get `target="_blank" rel="noopener"` (links in case-study text get it from `ContentLink.astro`).
-7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for tabs, tree, dates, tags, status, and code.
+7. **Style rules:** sentence case (no ALL-CAPS), no `→` on links, no gradients/shadows/card grids, and monospace only for the title bar, tree, dates, tags, status, and code.
 8. **Run `npm test` before you say you're done.**
 
 ## Commands
@@ -52,6 +53,7 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv` if tagged SystemVerilog, else `.v`; e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
+   | `rank` | no | order among featured projects, `1` first; unranked ones follow, newest first |
    | `draft` | no | `true` hides it from the production build |
 3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines. Open the fence as ```` ```verilog title="file.v" source="https://github.com/…" ````, which adds the file name and Source link above the code.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`. Start the body with `## Problem`, never an image, and put each image or video in `<Figure src="…" alt="…">Caption.</Figure>` (add `rtlmake` to a diagram drawn in RTLMake).
@@ -65,9 +67,9 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
 | Tag filter buttons on /projects | `src/data/profile.ts` → `filterTags` |
-| Home "project summary" facts | `src/data/profile.ts` → `profile.facts` |
-| About page paragraphs | `src/data/profile.ts` → `profile.about` |
-| Experience entries | `src/data/profile.ts` → `experience` (`start`/`end` as `YYYY-MM`, `end: null` = now) |
+| Headshot on Home | photos in `public/`: `headshot.jpg` (dark theme, or both) and optional `headshot-light.jpg` (light theme); `.png` / `.webp` also work. The hero shows it, framed like a file, only when a photo exists (`src/lib/headshot.ts`, `src/components/Headshot.astro`) |
+| The personal line under Education on Home | `src/data/profile.ts` → `profile.outside` |
+| Experience entries | `src/data/profile.ts` → `experience` (`points` are the bullets; `start`/`end` as `YYYY-MM`, `end: null` = now) |
 | Education | `src/data/profile.ts` → `education` |
 | Skills | `src/data/profile.ts` → `skills` |
 | Resume PDF | replace `public/resume/Rutam_Tasgaonkar_Resume.pdf` (keep the filename) |
@@ -83,7 +85,8 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Home page | `src/pages/index.astro` |
 | Projects list + tag filter | `src/pages/projects/index.astro`, `src/components/ProjectRow.astro`, `src/components/TagFilter.astro`, `src/scripts/project-filter.ts` |
 | Case-study page layout | `src/pages/projects/[slug].astro` |
-| About page / 404 page | `src/pages/about.astro` / `src/pages/404.astro` |
+| 404 page | `src/pages/404.astro` |
+| Redirects (the old `/about` goes home) | `public/_redirects` |
 | Allowed frontmatter fields | `src/content.config.ts` (also update `_template.mdx`, this file, and `src/lib/projects.ts`) |
 | Site URL (canonical links, sitemap) | `SITE_URL` build variable on Cloudflare; default in `astro.config.mjs` |
 | Security/cache headers | `public/_headers` |

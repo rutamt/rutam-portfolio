@@ -1,15 +1,15 @@
 ---
 import WorkspaceLayout from '../layouts/WorkspaceLayout.astro';
-import Crumb from '../components/Crumb.astro';
-import ContactIcons from '../components/ContactIcons.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import SkillsList from '../components/SkillsList.astro';
-import FactTable from '../components/FactTable.astro';
+import Headshot from '../components/Headshot.astro';
 import DesignRuns from '../components/DesignRuns.astro';
-import { profile } from '../data/profile';
+import { education, profile } from '../data/profile';
+import { findHeadshot } from '../lib/headshot';
 import { getProjects } from '../lib/content';
 import { featured } from '../lib/projects';
 
+const photo = findHeadshot();
 const all = await getProjects();
 const projects = featured(all);
 const siteUrl = new URL('/', Astro.site).href;
@@ -33,24 +33,18 @@ const jsonLd = [
 ];
 ---
 
-<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} tab="readme.md · project summary" tabShort="readme.md" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
+<WorkspaceLayout title={`${profile.name}, ${profile.role}`} description={profile.seoDescription} file="readme.md" statusItems={['Part: Basys 3 (Artix-7)', `${all.length} projects`, profile.location]} jsonLd={jsonLd}>
   <div id="readme">
-    <Crumb path="about / readme.md" />
-    <div class="hero">
+    <div class:list={['hero', { 'has-photo': photo }]}>
       <div>
         <h1 tabindex="-1">{profile.name}</h1>
         <p class="role">{profile.role}</p>
         <p class="bio">{profile.bio}</p>
-        <div class="actions">
         <p class="cta"><a class="btn" href="/projects">See all projects</a></p>
-        <p class="contact">
-          <ContactIcons />
-        </p>
-        </div>
       </div>
-      <FactTable caption="project summary" facts={profile.facts} />
+      <Headshot />
     </div>
-    <DesignRuns projects={projects} total={all.length} />
+    <DesignRuns projects={projects} />
   </div>
 
   <div class="two" slot="after">
@@ -61,33 +55,45 @@ const jsonLd = [
     <section>
       <h2>Skills</h2>
       <SkillsList />
+      <h2 class="sub">Education</h2>
+      <p><b>{education.school}</b><br />{education.degree}</p>
+      <p class="muted">Coursework: {education.coursework.join(', ')}</p>
+      <h2 class="sub">Outside class</h2>
+      <p class="muted">{profile.outside}</p>
     </section>
   </div>
 </WorkspaceLayout>
 
 <style>
   .role { font-size: 1.25rem; font-weight: 500; margin-top: 0.8rem; }
-  .bio { color: var(--muted); margin-top: 0.75rem; max-width: 34rem; }
-  .contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
-  .contact a { overflow-wrap: anywhere; }
+  .bio { color: var(--muted); margin-top: 0.75rem; max-width: 40rem; }
+  .cta { margin-top: 1.25rem; }
   /* on a laptop the whole first screen fits: hero, then the runs table */
   @media (min-width: 64rem) {
-    #readme :global(.crumb) { margin-bottom: 0.75rem; }
     #readme :global(h1) { font-size: clamp(2.75rem, 5vw, 3.75rem); }
     .role { margin-top: 0.5rem; }
     .bio { margin-top: 0.5rem; }
-    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem; }
-    .actions p { margin: 0; }
+    .cta { margin-top: 1rem; }
   }
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; align-items: end; }
-  .cta { margin-top: 1.25rem; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: end; }
+  .hero.has-photo { grid-template-columns: minmax(0, 1fr) 15rem; gap: 3rem; }
+  /* below the laptop layout, the featured projects come before the photo */
   @media (max-width: 64rem) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    #readme { display: flex; flex-direction: column; }
+    .hero,
+    .hero.has-photo { display: contents; }
+    .hero > div { order: 1; }
+    #readme :global(.runs) { order: 2; }
+    #readme :global(.headshot) { order: 3; margin-top: 2.75rem; width: 11rem; }
   }
 
   .two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
   section { padding: 3rem 0 1rem; }
   section h2 { border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; }
+  section h2.sub { margin-top: 2.5rem; }
+  section p { margin-top: 0.8rem; }
+  section b { font-weight: 600; }
+  .muted { color: var(--muted); }
 
   @media (max-width: 52rem) {
     .two { grid-template-columns: minmax(0, 1fr); gap: 0; }

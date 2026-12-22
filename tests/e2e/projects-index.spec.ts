@@ -65,3 +65,15 @@ test('an old tag link that is no longer a filter shows everything', async ({ pag
   await expect(page.locator('[data-count]')).toHaveText('7 projects');
   await expect(page.locator('[data-filter] button[aria-pressed="true"]')).toHaveText('All (7)');
 });
+
+test('a click anywhere on a row opens the project, but its repository link stays separate', async ({ page }) => {
+  await page.goto('/projects');
+  const row = page.locator(rows).nth(1);
+  const slug = (await row.getByRole('heading').getByRole('link').getAttribute('href'))!;
+  const summary = (await row.locator('p').boundingBox())!;
+  await page.mouse.click(summary.x + summary.width - 4, summary.y + 4);
+  await expect(page).toHaveURL(new RegExp(`${slug}$`));
+  await page.goBack();
+  const repo = page.locator(rows).nth(1).getByRole('link', { name: /^Repository for/ });
+  await expect(repo).toHaveAttribute('target', '_blank');
+});

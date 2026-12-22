@@ -19,6 +19,7 @@ const projects = defineCollection({
       githubUrl: z.url().optional(),
       liveUrl: z.url().optional(),
       featured: z.boolean().default(false),
+      rank: z.number().int().positive().optional(),
       draft: z.boolean().default(false),
     }),
 });

@@ -1,0 +1,107 @@
+---
+import { findHeadshot, findLightHeadshot } from '../lib/headshot';
+import { profile } from '../data/profile';
+
+const file = findHeadshot();
+// a second photo for the light theme; without one, the first is used in both themes
+const light = file ? findLightHeadshot() : undefined;
+const alt = `Photo of ${profile.name}`;
+---
+
+{file && (
+  <figure class:list={['headshot', { 'has-light': light }]}>
+    <!-- a small copy of the page's own window: same title bar, OS style included -->
+    <figcaption class="bar mono">
+      <span class="lights os-mac" aria-hidden="true"><i class="l-close"></i><i class="l-min"></i><i class="l-max"></i></span>
+      <span class="title">
+        <span class="dark">{file}</span>
+        {light && <span class="light">{light}</span>}
+      </span>
+      <span class="caps os-win" aria-hidden="true">
+        <svg viewBox="0 0 10 10" width="8" height="8"><path d="M0 5.5H10" stroke="currentColor" fill="none" /></svg>
+        <svg viewBox="0 0 10 10" width="8" height="8"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" fill="none" /></svg>
+        <svg viewBox="0 0 10 10" width="8" height="8"><path d="M0 0L10 10M10 0L0 10" stroke="currentColor" fill="none" /></svg>
+      </span>
+    </figcaption>
+    <div class="frame">
+      <!-- lazy: the browser loads only the one that is displayed, so each visitor downloads one photo -->
+      <img class="dark" src={`/${file}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />
+      {light && <img class="light" src={`/${light}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />}
+    </div>
+  </figure>
+)}
+
+<script>
+  // no right-click menu on the photo (it also covers "save image" and long-press menus)
+  document.querySelectorAll('.headshot').forEach((figure) => {
+    figure.addEventListener('contextmenu', (event) => event.preventDefault());
+  });
+</script>
+
+<style>
+  .headshot {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* the title bar, in miniature */
+  .bar {
+    display: flex;
+    align-items: center;
+    height: 1.75rem;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+  .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* macOS: dots on the left, title centred */
+  .lights { display: flex; gap: 0.3rem; padding: 0 0.6rem; width: 3.1rem; box-sizing: border-box; }
+  .lights i { width: 0.5rem; height: 0.5rem; border-radius: 50%; display: block; }
+  .l-close { background: var(--problem); }
+  .l-min { background: var(--caution); }
+  .l-max { background: var(--ok); }
+  :global(html:not([data-os='win'])) .title { text-align: center; }
+  :global(html:not([data-os='win'])) .bar::after { content: ''; width: 3.1rem; }
+  /* Windows: title on the left, caption buttons on the right */
+  .caps { display: flex; height: 100%; }
+  .caps svg { box-sizing: content-box; padding: 0 0.7rem; align-self: center; }
+  :global(html[data-os='win']) .title { padding-left: 0.6rem; }
+  :global(html[data-os='win']) .os-mac,
+  :global(html:not([data-os='win'])) .os-win { display: none; }
+
+  /* a square, cropped to head and shoulders so the face reads at this size */
+  .frame {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  img {
+    /* the photo is not a target: it can't be dragged, clicked or opened from the pointer */
+    pointer-events: none;
+    -webkit-user-drag: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transform: scale(1.25);
+    transform-origin: 50% 32%;
+  }
+  /* the light photo replaces the dark one while the light theme is on */
+  .light { display: none; }
+  :global([data-theme='light']) .has-light .light { display: inline; }
+  :global([data-theme='light']) .has-light img.light { display: block; }
+  :global([data-theme='light']) .has-light .dark { display: none; }
+</style>

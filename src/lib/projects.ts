@@ -20,6 +20,8 @@ export interface ProjectData {
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  /** order among featured projects, 1 first; unranked ones follow, newest first */
+  rank?: number;
   draft: boolean;
 }
 
@@ -53,6 +55,22 @@ export function treeFileName(id: string, fileName?: string, tags: string[] = [])
   return `${id.replaceAll('-', '_')}.${ext}`;
 }
 
+const LANGUAGES: Record<string, string> = {
+  v: 'Verilog',
+  sv: 'SystemVerilog',
+  tsx: 'TypeScript React',
+  ts: 'TypeScript',
+  py: 'Python',
+  tcl: 'Tcl',
+  c: 'C',
+  md: 'Markdown',
+};
+
+/** the language name an editor's status bar would show for a file name */
+export function fileLanguage(fileName: string): string {
+  return LANGUAGES[fileName.split('.').pop()?.toLowerCase() ?? ''] ?? 'Plain text';
+}
+
 export function tagSlug(tag: string): string {
   return tag
     .trim()
@@ -73,7 +91,12 @@ export function visible<T extends ProjectLike>(items: T[], isProd: boolean): T[]
 }
 
 export function featured<T extends ProjectLike>(items: T[]): T[] {
-  return sortByDateDesc(items.filter((p) => p.data.featured));
+  const ranked = (p: T) => p.data.rank ?? Infinity;
+  return sortByDateDesc(items.filter((p) => p.data.featured)).sort((a, b) => {
+    const ra = ranked(a);
+    const rb = ranked(b);
+    return ra === rb ? 0 : ra < rb ? -1 : 1;
+  });
 }
 
 export function treeOrder<T extends ProjectLike>(items: T[]): T[] {

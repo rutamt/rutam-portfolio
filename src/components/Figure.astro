@@ -1,6 +1,7 @@
 ---
 // An image or video in a case study, with its caption. Pass `src` for an image,
 // or nest a <video>. `rtlmake` credits a diagram drawn in RTLMake.
+// Images open in the zoomable viewer (src/scripts/image-viewer.ts); videos keep their own controls.
 interface Props {
   src?: string;
   alt?: string;
@@ -11,12 +12,25 @@ const { src, alt, rtlmake } = Astro.props;
 ---
 
 <figure>
-  {src ? <img src={src} alt={alt} loading="lazy" /> : <slot name="media" />}
+  {src ? (
+    <button type="button" class="zoom" data-zoom aria-haspopup="dialog">
+      <img src={src} alt={alt} loading="lazy" />
+      <span class="zoom-hint mono" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="12" height="12"><circle cx="6.5" cy="6.5" r="4.5" /><path d="M10 10l4 4M6.5 4.5v4M4.5 6.5h4" /></svg>
+        zoom
+      </span>
+      <span class="visually-hidden">Open in the image viewer</span>
+    </button>
+  ) : <slot name="media" />}
   <figcaption>
     <slot />
     {rtlmake && <Fragment>Made in <a href="https://rtlmake.com" target="_blank" rel="noopener">RTLMake</a>.</Fragment>}
   </figcaption>
 </figure>
+
+<script>
+  import '../scripts/image-viewer';
+</script>
 
 <style>
   figure {
@@ -29,6 +43,52 @@ const { src, alt, rtlmake } = Astro.props;
     width: 100%;
     border: 1px solid var(--line);
     border-radius: 4px;
+  }
+
+  .zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: zoom-in;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.45rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .zoom-hint svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .zoom:hover .zoom-hint,
+  .zoom:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+
+  /* touch screens have no hover, so the hint stays */
+  @media (hover: none) {
+    .zoom-hint { opacity: 1; }
   }
 
   figcaption {

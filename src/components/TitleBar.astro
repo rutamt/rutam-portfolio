@@ -1,0 +1,69 @@
+---
+interface Props {
+  /** the file open in the window, like an editor's title */
+  file: string;
+}
+
+const { file } = Astro.props;
+// The window's title bar: macOS-style on Apple devices and anything unknown,
+// Windows-style on Windows. Purely decorative, so it is hidden from screen readers.
+---
+
+<!-- inline and before the bar, so the right style is there at first paint -->
+<script is:inline>
+  (() => {
+    // anchored: "Darwin" contains "win"
+    const platform = navigator.userAgentData?.platform || navigator.platform;
+    const windows = platform ? /^win/i.test(platform) : /Windows NT/.test(navigator.userAgent);
+    document.documentElement.dataset.os = windows ? 'win' : 'mac';
+  })();
+</script>
+<div class="titlebar mono" aria-hidden="true">
+  <span class="lights os-mac"><i class="l-close"></i><i class="l-min"></i><i class="l-max"></i></span>
+  <span class="title">{file}</span>
+  <span class="caps os-win">
+    <svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 5.5H10" stroke="currentColor" fill="none" /></svg>
+    <svg viewBox="0 0 10 10" width="10" height="10"><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" fill="none" /></svg>
+    <svg viewBox="0 0 10 10" width="10" height="10"><path d="M0 0L10 10M10 0L0 10" stroke="currentColor" fill="none" /></svg>
+  </span>
+</div>
+
+<style is:global>
+  .titlebar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    height: 2rem;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.75rem;
+    user-select: none;
+  }
+
+  .titlebar .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* macOS: lights on the left, title centred */
+  .lights { display: flex; gap: 0.5rem; padding: 0 0.75rem; width: 5.5rem; box-sizing: border-box; }
+  .lights i { width: 0.75rem; height: 0.75rem; border-radius: 50%; display: block; }
+  .l-close { background: var(--problem); }
+  .l-min { background: var(--caution); }
+  .l-max { background: var(--ok); }
+  html:not([data-os='win']) .titlebar .title { text-align: center; }
+  /* balances the lights, so the centred title is truly centred */
+  html:not([data-os='win']) .titlebar::after { content: ''; width: 5.5rem; }
+
+  /* Windows: title on the left, caption buttons on the right */
+  .caps { display: flex; height: 100%; }
+  .caps svg { box-sizing: content-box; width: 10px; padding: 0 1.1rem; align-self: center; }
+  html[data-os='win'] .titlebar .title { padding-left: 0.75rem; }
+
+  html[data-os='win'] .os-mac,
+  html:not([data-os='win']) .os-win { display: none; }
+</style>

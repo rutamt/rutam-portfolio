@@ -6,10 +6,12 @@ test('answers who, what and contact', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rutam Tasgaonkar');
   await expect(page.getByText('RTL design & EDA tooling').first()).toBeVisible();
-  const readme = page.locator('#readme');
-  await expect(readme.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
-  await expect(readme.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
-  await expect(readme.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
+  // one set of contact icons, in the footer
+  await expect(page.getByRole('link', { name: 'GitHub' })).toHaveCount(1);
+  const footer = page.locator('footer');
+  await expect(footer.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/rutamt');
+  await expect(footer.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /linkedin\.com\/in\/rutam-tasgaonkar/);
+  await expect(footer.getByRole('link', { name: 'tasgaonkar.rutam@gmail.com' })).toHaveAttribute('href', 'mailto:tasgaonkar.rutam@gmail.com');
 });
 
 const rows = (page: Page) => page.locator('#readme .runs tbody tr');
@@ -17,14 +19,14 @@ const rows = (page: Page) => page.locator('#readme .runs tbody tr');
 test('features three projects with proof', async ({ page }) => {
   await page.goto('/');
   await expect(rows(page).locator('td:first-child a')).toHaveText(['RTLMake', '5-Stage Pipelined RISC-V Core', 'FPGA Simon Game']);
-  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', 'Self-checking assembly tests', '16-state FSM, 5-round pin-level test']);
-  await expect(page.locator('#readme .runs').getByRole('link', { name: 'All 7 projects' })).toHaveAttribute('href', '/projects');
+  await expect(rows(page).locator('.proof')).toHaveText(['1,000+ visitors since Oct 2026', '61 unit checks pass, 9 testbenches', '10 testbenches, all passing']);
+  await expect(page.locator('#readme .runs').getByRole('link', { name: /^All \d+ projects$/ })).toHaveCount(0);
 });
 
 test('experience names what was built, not what was planned', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.exp li').first()).toContainText('16-state Moore FSM');
-  await expect(page.locator('.exp li').first()).not.toContainText('Architected');
+  await expect(page.locator('.exp > li').first()).toContainText('16-state Moore FSM');
+  await expect(page.locator('.exp > li').first()).not.toContainText('Architected');
 });
 
 test('the hero leads with projects, not the resume', async ({ page }) => {
@@ -32,9 +34,8 @@ test('the hero leads with projects, not the resume', async ({ page }) => {
   const cta = page.locator('#readme .cta a');
   await expect(cta).toHaveText(['See all projects']);
   await expect(cta).toHaveAttribute('href', '/projects');
-  await expect(page.locator('#readme .facts caption')).toHaveText('project summary');
-  await expect(page.locator('#readme .facts th')).toHaveText(['focus', 'school', 'languages', 'leads']);
-  await expect(page.locator('#readme .facts td').last()).toContainText('15');
+  await expect(page.locator('#readme .facts')).toHaveCount(0);
+  await expect(page.locator('#readme .bio')).toContainText('15-engineer electrical subteam');
 });
 
 test('design runs stack on a phone', async ({ page }) => {
@@ -82,4 +83,55 @@ test('publishes no GPA or graduation year, and lists experience', async ({ page 
   for (const role of ['SoC Design Engineer', 'Electrical Subteam Lead', 'Programmer']) {
     await expect(exp).toContainText(role);
   }
+});
+
+test('on a phone the featured projects are in the first screen, and the file list closes the window', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const first = (await page.locator('#readme .runs tbody tr').first().boundingBox())!;
+  expect(first.y + first.height).toBeLessThanOrEqual(844);
+  const tree = (await page.locator('nav.side-tree').boundingBox())!;
+  const pane = (await page.locator('.pane').boundingBox())!;
+  expect(tree.y).toBeGreaterThan(pane.y);
+  await expect(page.locator('#readme .contact')).toHaveCount(0);
+});
+
+test('experience lists what was done, and Education and Outside class sit by Skills', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.exp > li')).toHaveCount(3);
+  await expect(page.locator('.exp > li').first().locator('.pts li')).toHaveCount(4);
+  const side = page.locator('section', { has: page.getByRole('heading', { name: 'Skills' }) });
+  await expect(side.getByRole('heading')).toHaveText(['Skills', 'Education', 'Outside class']);
+  await expect(side).toContainText('Purdue University');
+  await expect(side).toContainText('Richmond, VA');
+});
+
+test('the headshot follows the theme: one photo is shown, and it has loaded', async ({ page }) => {
+  await page.goto('/');
+  const photo = (theme: 'dark' | 'light') => page.locator(`.headshot img.${theme === 'dark' ? 'dark' : 'light'}`);
+  for (const theme of ['dark', 'light'] as const) {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    const other = theme === 'dark' ? 'light' : 'dark';
+    await expect(photo(theme)).toBeVisible();
+    await expect(photo(other)).toBeHidden();
+    await expect(page.locator('.headshot .title > span:visible')).toHaveText(theme === 'dark' ? 'headshot.jpg' : 'headshot-light.jpg');
+    await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
+  }
+});
+
+test('the headshot cannot be dragged, clicked or saved from a menu', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('.headshot img:visible');
+  await expect(img).toHaveAttribute('draggable', 'false');
+  await expect(img).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('.headshot')).toHaveCSS('user-select', 'none');
+  expect(await page.locator('.headshot').evaluate((figure) => {
+    const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+    figure.dispatchEvent(event);
+    return event.defaultPrevented;
+  })).toBe(true);
+  // a click lands on the frame behind it, not on the image
+  const box = (await img.boundingBox())!;
+  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)!.tagName, [box.x + box.width / 2, box.y + box.height / 2]);
+  expect(hit).not.toBe('IMG');
 });

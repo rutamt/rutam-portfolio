@@ -2,18 +2,19 @@
 title: 5-Stage Pipelined RISC-V Core
 date: 2026-08-13
 summary: Synthesizable RV32I subset core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
-highlight: Self-checking assembly tests
+highlight: 61 unit checks pass, 9 testbenches
 tags: [Verilog, RISC-V, FPGA, Tcl, Vivado, Verification]
 role: Solo
 runSummary:
   - { label: "result", value: "Runs on a Basys 3 (Artix-7)" }
-  - { label: "verification", value: "Directed RISC-V assembly in self-checking, cycle-accurate testbenches" }
+  - { label: "verification", value: "61 unit checks in 9 testbenches, plus directed assembly programs end to end" }
   - { label: "toolchain", value: "Verilog, Vivado, Tcl (scripted synthesis and implementation)" }
 status: hardware
 statusLabel: runs on FPGA
 fileName: riscv_core.v
 githubUrl: https://github.com/rutamt/basic-riscv-processor
 featured: true
+rank: 2
 ---
 
 ## Problem
@@ -30,31 +31,31 @@ The core is a 32-bit design in Verilog that implements a subset of RV32I, with f
 
 The forwarding unit gives the most recent value priority, and never forwards register x0:
 
-```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v"
-    always @(*) begin
-        // --- Forwarding for ALU Input A (rs1) ---
-        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
-            forward_a = 2'b10; // EX hazard
-        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
-            forward_a = 2'b01; // MEM hazard
-        end else begin
-            forward_a = 2'b00; // No hazard
-        end
-
-        // --- Forwarding for ALU Input B (rs2) ---
-        if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
-            forward_b = 2'b10; // EX hazard
-        end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
-            forward_b = 2'b01; // MEM hazard
-        end else begin
-            forward_b = 2'b00; // No hazard
-        end
+```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v" highlight="3,5" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
+always @(*) begin
+    // --- Forwarding for ALU Input A (rs1) ---
+    if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
+        forward_a = 2'b10; // EX hazard
+    end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
+        forward_a = 2'b01; // MEM hazard
+    end else begin
+        forward_a = 2'b00; // No hazard
     end
+
+    // --- Forwarding for ALU Input B (rs2) ---
+    if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
+        forward_b = 2'b10; // EX hazard
+    end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
+        forward_b = 2'b01; // MEM hazard
+    end else begin
+        forward_b = 2'b00; // No hazard
+    end
+end
 ```
 
 <Figure src="/projects/riscv-pipelined-core/waveform.png" alt="Timing chart showing operands forwarded from MEM and WB in cycle 4, and a one-cycle load-use stall in cycle 7 followed by a bubble.">Forwarding and a load-use stall in simulation. </Figure>
 
-Toolchain: Verilog, Vivado, Tcl. Synthesis and implementation are scripted with Tcl, so the build does not depend on clicking through the GUI.
+Synthesis and implementation are scripted with Tcl, so the build does not depend on clicking through the GUI.
 
 ## Results
 
@@ -63,6 +64,7 @@ Toolchain: Verilog, Vivado, Tcl. Synthesis and implementation are scripted with 
   Animation of the core single-stepping on a Basys 3.
 </Figure>
 
+- Nine unit testbenches, one per block (ALU, branch unit, control unit, data memory, forwarding unit, hazard unit, immediate generator, PC and register file), pass 61 checks.
 - Verified with directed RISC-V assembly programs in self-checking, cycle-accurate testbenches.
 - Synthesized and implemented in Vivado.
 - Brought up on a Basys 3 board (Artix-7).

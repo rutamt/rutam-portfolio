@@ -16,7 +16,6 @@ const current = activeTab(Astro.url.pathname);
 <nav class="side-tree" aria-label="Files">
   <details class="tree" open>
     <summary>files ({ordered.length + 2})</summary>
-    <p class="tree-head">sources</p>
     <p class="group">about/</p>
     <ul>
       <li style="--i:0">
@@ -62,24 +61,11 @@ const current = activeTab(Astro.url.pathname);
   }
 
   .tree {
-    padding: 0 0 0.75rem;
+    padding: 0.4rem 0 0.75rem;
   }
 
   summary {
     display: none;
-  }
-
-  .tree-head {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--muted);
-    /* same height as the tab bar, so the two rules line up */
-    height: 2.5rem;
-    display: flex;
-    align-items: center;
-    padding: 0 1rem;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 0.4rem;
   }
 
   .group {
@@ -128,16 +114,15 @@ const current = activeTab(Astro.url.pathname);
   @media (max-width: 48rem) {
     .side-tree {
       border-right: 0;
-      border-bottom: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      /* on a phone the page comes first and the file list closes the window */
+      order: 1;
     }
 
     .tree {
       padding: 0;
     }
 
-    .tree-head {
-      display: none;
-    }
 
     summary {
       display: list-item;

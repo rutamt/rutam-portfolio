@@ -1,128 +1,31 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import FileTree from '../components/FileTree.astro';
+import TitleBar from '../components/TitleBar.astro';
 import { getProjects } from '../lib/content';
 import { activeTab } from '../lib/nav';
 
 interface Props {
   title: string;
   description: string;
-  tab: string;
-  /** shorter label for this page's tab while another page is open */
-  tabShort?: string;
-  /** project status; colors the tab's top edge like the tree dot */
-  tabStatus?: string;
+  /** the file name shown in the window's title bar */
+  file: string;
   statusItems?: string[];
   jsonLd?: Record<string, unknown>[];
   currentSlug?: string;
 }
 
-const { title, description, tab, tabShort, tabStatus, statusItems, jsonLd, currentSlug } = Astro.props;
+const { title, description, file, statusItems, jsonLd, currentSlug } = Astro.props;
 const projects = await getProjects();
 // the one page-load moment, home only
-// clean path, even where the build names files index.html or *.html
-const tabHref = Astro.url.pathname.replace(/(^|\/)index\.html$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1');
 const intro = activeTab(Astro.url.pathname) === 'top';
 ---
 
 <BaseLayout title={title} description={description} jsonLd={jsonLd}>
   <div class:list={['ws', { intro }]}>
+    <TitleBar file={file} />
     <FileTree projects={projects} currentSlug={currentSlug} />
     <div class="pane" id="main" tabindex="-1">
-      <div
-        class="tabs mono"
-        data-href={tabHref}
-        data-label={tab}
-        data-short={tabShort}
-        data-status={tabStatus}
-      >
-        <span class:list={['tab-item', 'current', tabStatus]}><a class="tab" href={tabHref} aria-current="page">{tab}</a></span>
-      </div>
-      <!-- inline and right after the bar, so the tabs are complete before first paint -->
-      <script is:inline>
-        // Open pages stay as tabs in the workspace window (this browser tab's session only).
-        (() => {
-    const KEY = 'ws-tabs';
-    const bar = document.querySelector('.tabs');
-
-    function load() {
-      try {
-        const list = JSON.parse(sessionStorage.getItem(KEY) ?? '[]');
-        return Array.isArray(list) ? list.filter((t) => typeof t?.href === 'string' && typeof t?.label === 'string') : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function save(list) {
-      try {
-        sessionStorage.setItem(KEY, JSON.stringify(list));
-      } catch {
-        /* storage blocked: tabs just last one page */
-      }
-    }
-
-    if (bar) {
-      const here = {
-        href: bar.dataset.href,
-        label: bar.dataset.short || bar.dataset.label,
-        status: bar.dataset.status || undefined,
-      };
-      const fullLabel = bar.dataset.label;
-      const HOME = { href: '/', label: 'readme.md' };
-      const MAX_TABS = 5;
-      // readme.md is always the first tab; the rest keep their order
-      let list = [HOME, ...load().filter((t) => t.href !== '/')];
-      if (!list.some((t) => t.href === here.href)) list.push(here);
-      list = list.map((t) => (t.href === here.href ? here : t));
-      // over the cap: drop the oldest project tab, never readme.md or this page
-      while (list.length > MAX_TABS) {
-        const i = list.findIndex((t) => t.href !== '/' && t.href !== here.href);
-        if (i < 0) break;
-        list.splice(i, 1);
-      }
-      save(list);
-
-      const render = () => {
-        bar.replaceChildren();
-        for (const tab of list) {
-          const current = tab.href === here.href;
-          const item = document.createElement('span');
-          item.className = `tab-item${current ? ' current' : ''}${tab.status ? ` ${tab.status}` : ''}`;
-          const link = document.createElement('a');
-          link.className = 'tab';
-          link.href = tab.href;
-          link.textContent = current ? fullLabel : tab.label;
-          if (current) link.setAttribute('aria-current', 'page');
-          item.append(link);
-          if (list.length > 1 && tab.href !== '/') {
-            const close = document.createElement('button');
-            close.type = 'button';
-            close.className = 'tab-close';
-            close.setAttribute('aria-label', `Close ${tab.label}`);
-            close.textContent = '×';
-            close.addEventListener('click', () => {
-              const i = list.indexOf(tab);
-              list = list.filter((t) => t !== tab);
-              save(list);
-              if (current) location.href = (list[i] ?? list[i - 1] ?? { href: '/' }).href;
-              else render();
-            });
-            item.append(close);
-          }
-          bar.append(item);
-        }
-      };
-      render();
-      // keep the current tab in view without moving the page
-      const cur = bar.querySelector('.tab-item.current');
-      if (cur) {
-        const over = cur.getBoundingClientRect().right - bar.getBoundingClientRect().right;
-        if (over > 0) bar.scrollLeft += over;
-      }
-    }
-        })();
-      </script>
       <div class="pane-body"><slot /></div>
       {statusItems && (
         <div class="statusbar mono" aria-hidden="true">
@@ -139,6 +42,8 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   .ws {
     display: grid;
     grid-template-columns: 15rem minmax(0, 1fr);
+    /* the title bar keeps its height; the tree and pane take the rest */
+    grid-template-rows: auto minmax(0, 1fr);
     margin-top: 1.5rem;
     border: 1px solid var(--line);
     border-radius: 6px;
@@ -166,63 +71,6 @@ const intro = activeTab(Astro.url.pathname) === 'top';
     .pane-body { padding-block: 1.75rem 1.25rem; }
   }
 
-  .tabs {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    font-size: 0.78rem;
-    display: flex;
-    height: 2.5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .tab-item {
-    --tab: var(--accent);
-    display: flex;
-    align-items: center;
-    flex: none;
-    border-right: 1px solid var(--line);
-    color: var(--muted);
-  }
-
-  .tab-item.live { --tab: var(--clock); }
-  .tab-item.hardware { --tab: var(--ok); }
-  .tab-item.simulation { --tab: var(--accent); }
-  .tab-item.wip { --tab: var(--caution); }
-
-  .tab-item.current {
-    background: var(--canvas);
-    box-shadow: inset 0 2px 0 var(--tab);
-    color: var(--ink);
-  }
-
-  .tab {
-    display: block;
-    padding: 0 0.5rem 0 1rem;
-    line-height: 2.5rem;
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .tab-item:not(:has(.tab-close)) .tab { padding-right: 1rem; }
-  .tab:hover { color: var(--ink); }
-
-  .tab-close {
-    all: unset;
-    cursor: pointer;
-    padding: 0 0.75rem 0 0.25rem;
-    min-width: 1.5rem;
-    box-sizing: border-box;
-    text-align: center;
-    line-height: 2.5rem;
-    color: var(--muted);
-    font-size: 1rem;
-  }
-
-  .tab-close:hover { color: var(--ink); }
-  .tab-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-
   .statusbar {
     display: flex;
     flex-wrap: wrap;
@@ -246,8 +94,12 @@ const intro = activeTab(Astro.url.pathname) === 'top';
   }
 
   @media (max-width: 48rem) {
+    /* the status bar is decoration, and a phone has no room for it */
+    .statusbar { display: none; }
+
     .ws {
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
       align-content: start;
       min-height: calc(100svh - 4rem - 1px - 3rem);
     }

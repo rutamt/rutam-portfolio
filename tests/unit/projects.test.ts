@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   collectTags, featured, matchesTag, nextProject, parseTagParam, pickTags, sortByDateDesc, statusLabel,
-  statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
+  fileLanguage, statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
 } from '../../src/lib/projects';
 
 const project = (id: string, data: Partial<ProjectData> = {}): ProjectLike => ({
@@ -68,6 +68,14 @@ describe('featured and tree order', () => {
   ];
   test('featured is newest first', () => expect(ids(featured(items))).toEqual(['C', 'A']));
   test('tree lists featured before the rest', () => expect(ids(treeOrder(items))).toEqual(['C', 'A', 'B']));
+  test('rank puts featured projects in a chosen order, unranked after', () => {
+    const ranked = [
+      project('A', { featured: true, date: new Date('2026-09-01') }),
+      project('B', { featured: true, rank: 2, date: new Date('2026-01-01') }),
+      project('C', { featured: true, rank: 1, date: new Date('2026-02-01') }),
+    ];
+    expect(ids(featured(ranked))).toEqual(['C', 'B', 'A']);
+  });
 });
 
 test('statusesPresent follows the fixed order, deduped', () => {
@@ -114,4 +122,11 @@ describe('nextProject', () => {
     expect(nextProject(items, 'zzz')).toBeNull();
     expect(nextProject([project('only')], 'only')).toBeNull();
   });
+});
+
+test('fileLanguage names the language an editor would show for a file', () => {
+  expect(fileLanguage('riscv_core.v')).toBe('Verilog');
+  expect(fileLanguage('simon_game.sv')).toBe('SystemVerilog');
+  expect(fileLanguage('rtlmake.tsx')).toBe('TypeScript React');
+  expect(fileLanguage('notes')).toBe('Plain text');
 });

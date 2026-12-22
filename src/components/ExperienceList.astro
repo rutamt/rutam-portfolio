@@ -10,17 +10,21 @@ import { formatRange } from '../lib/format';
         <span><b>{item.role}</b> <span class="org">{item.org}</span></span>
         <span class="date mono">{formatRange(item.start, item.end)}</span>
       </div>
-      <p>{item.summary}</p>
+      <ul class="pts">
+        {item.points.map((point) => <li>{point}</li>)}
+      </ul>
     </li>
   ))}
 </ul>
 
 <style>
   .exp { list-style: none; padding: 0; }
-  li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .exp > li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.25rem 1rem; }
   b { font-weight: 600; }
   .org, .date { color: var(--muted); }
-  p { color: var(--muted); font-size: 0.95rem; margin-top: 0.15rem; }
+  .pts { color: var(--muted); font-size: 0.95rem; margin-top: 0.4rem; padding-left: 1.1rem; list-style: disc; }
+  .pts li { padding: 0; border: 0; }
+  .pts li + li { margin-top: 0.3rem; }
   @media (max-width: 40rem) { .top { grid-template-columns: minmax(0, 1fr); } }
 </style>

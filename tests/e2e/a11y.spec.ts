@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paths = ['/', '/resume', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/projects/alu-8bit', '/projects/fpga-calculator', '/about', '/does-not-exist'];
+const paths = ['/', '/resume', '/projects', '/projects/riscv-pipelined-core', '/projects/rtlmake', '/projects/alu-8bit', '/projects/fpga-calculator', '/does-not-exist'];
 const allSlugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
 
 for (const theme of ['dark', 'light'] as const) {
