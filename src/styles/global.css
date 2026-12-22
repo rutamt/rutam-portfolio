@@ -163,7 +163,6 @@ a {
   border: 0;
   border-radius: 0;
   margin: 0;
-  /* the light theme's red tokens only reach AA on --surface, not --canvas */
   background: var(--surface);
 }
 
@@ -274,7 +273,7 @@ html.viewer-open { overflow: hidden; }
   from { opacity: 0; transform: scale(0.98); }
 }
 
-.viewer-dialog button {
+:is(.viewer-dialog, .pdfv) button {
   display: grid;
   place-items: center;
   min-width: 1.875rem;
@@ -288,15 +287,17 @@ html.viewer-open { overflow: hidden; }
   cursor: pointer;
 }
 
-.viewer-dialog button:hover {
+:is(.viewer-dialog, .pdfv) button:hover:not(:disabled) {
   background: var(--surface-hover);
   border-color: var(--line);
   color: var(--ink);
 }
 
-.viewer-dialog button:focus-visible { outline-offset: -2px; }
+:is(.viewer-dialog, .pdfv) button:focus-visible { outline-offset: -2px; }
 
-.viewer-dialog svg path {
+:is(.viewer-dialog, .pdfv) button:disabled { opacity: 0.4; cursor: default; }
+
+:is(.viewer-dialog, .pdfv) svg path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.3;
@@ -474,6 +475,275 @@ html.viewer-open { overflow: hidden; }
   .viewer-cursor { display: none; }
   .viewer-world { width: 7.5rem; }
 }
+
+/* The resume's PDF viewer (src/scripts/resume-viewer.ts): the image viewer's window, inline,
+   with page, zoom, rotate, find, print and download controls, and a sidebar of pages and bookmarks.
+   PDF.js's own stylesheet supplies the text and link layers; these rules restyle the rest. */
+.pdfv {
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pdfv:fullscreen {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+/* until the script runs, an empty window would read as broken */
+.pdfv:empty { display: none; }
+
+.pdfv-toolbar {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pdfv-toolbar button { flex: none; }
+
+.pdfv-fill { flex: 1; }
+
+.pdfv-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pdfv :is(input[type='text'], input[type='search']) {
+  height: 1.625rem;
+  padding: 0 0.4rem;
+  background: var(--canvas);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.pdfv-page {
+  width: 3rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdfv input:focus-visible { outline-offset: 0; }
+
+/* the find bar: Vivado's search strip under the toolbar */
+.pdfv-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.6rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  flex: none;
+}
+
+.pdfv-find[hidden] { display: none; }
+
+.pdfv-query { width: 14rem; max-width: 100%; }
+
+.pdfv-find label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.pdfv-find input[type='checkbox'] { accent-color: var(--accent); margin: 0; }
+
+.pdfv-matches {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.pdfv-find-close { margin-left: auto; }
+
+.pdfv-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* the sidebar: a pages / bookmarks panel, like Vivado's sources window */
+.pdfv-side {
+  display: flex;
+  flex-direction: column;
+  width: 11.5rem;
+  flex: none;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.pdfv-side[hidden] { display: none; }
+
+.pdfv-side-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.6875rem;
+}
+
+.pdfv .pdfv-side-tabs button {
+  flex: 1;
+  height: 1.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+
+.pdfv .pdfv-side-tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.pdfv-thumbs,
+.pdfv-outline {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+.pdfv-thumbs[hidden],
+.pdfv-outline[hidden] { display: none; }
+
+.pdfv .pdfv-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  height: auto;
+  padding: 0.4rem;
+  font-size: 0.6875rem;
+}
+
+.pdfv-thumb canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.pdfv .pdfv-thumb[aria-current='page'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.pdfv-outline {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pdfv-outline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pdfv-outline ul ul { padding-left: 0.75rem; }
+
+.pdfv .pdfv-outline button {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0.3rem 0.4rem;
+  text-align: left;
+  color: var(--ink);
+}
+
+/* the canvas: the dot grid of the image viewer, with the pages scrolling over it */
+.pdfv-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  /* the script sets the height to the pages'; this holds the space while they load */
+  min-height: 16rem;
+}
+
+/* full screen: the window fills the screen and the pages scroll inside it */
+.pdfv:fullscreen .pdfv-body { flex: 1; min-height: 0; }
+
+/* PDF.js needs its scroll container absolutely positioned */
+.pdfv-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  touch-action: pan-x pan-y;
+}
+
+/* on the page the window is as tall as the document, so only a wide zoom scrolls it, sideways */
+.pdfv:not(:fullscreen) .pdfv-scroll { overflow-y: hidden; }
+
+.pdfv-scroll:focus-visible { outline-offset: -2px; }
+
+.pdfv .pdfViewer { padding: 1rem 0; }
+
+.pdfv .pdfViewer .page {
+  margin: 0 auto 1rem;
+  border: 1px solid var(--line);
+  box-sizing: content-box;
+}
+
+/* search hits: yellow, and the current one green. The paper is white in both themes, so these
+   use the bright traffic-light colors rather than the theme's text-safe ones. */
+.pdfv .textLayer .highlight {
+  --highlight-bg-color: color-mix(in srgb, var(--light-min) 45%, transparent);
+  --highlight-selected-bg-color: color-mix(in srgb, var(--light-max) 50%, transparent);
+}
+
+.pdfv-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pdfv-status { gap: 1.5rem; }
+.pdfv-zoomlevel { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* the shared button rule sets display, so hidden buttons need saying twice */
+.pdfv [hidden] { display: none !important; }
+
+/* phones: the tools that matter on a small screen, and pinch for the rest of zoom */
+@media (max-width: 40rem) {
+  .pdfv .pdfv-wide,
+  .pdfv .pdfv-full,
+  .pdfv-toolbar .viewer-sep,
+  .pdfv-size { display: none; }
+  .pdfv .pdfv-toolbar button { min-width: 1.75rem; }
+  .pdfv-side { width: 8.5rem; }
+  .pdfv-find label { font-size: 0.75rem; }
+}
+
+/* the PDF.js stylesheet sets color-scheme on :root; the site's theme decides it */
+html[data-theme='light'] { color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
+
+/* printing from the viewer prints the PDF's pages, not the web page */
+@media print {
+  html.pdfv-printing body > :not(.pdfv-print) { display: none !important; }
+  .pdfv-print img { display: block; width: 100%; break-after: page; }
+}
+html:not(.pdfv-printing) .pdfv-print { display: none; }
 
 /* The video player (src/scripts/video-player.ts): Vivado's simulator controls, with a
    waveform window for a seek bar. Before the script runs, only the frame applies. */
@@ -707,7 +977,8 @@ html.viewer-open { overflow: hidden; }
   .outline-m,
   .next { display: none !important; }
 
-  body { background: var(--surface); }
+  /* white paper: the light theme's --surface is a tint */
+  body { background: none; }
   /* !important: the layout's own .ws and .pane-body rules load after this file */
   .ws { display: block !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; min-height: 0 !important; }
   .pane-body { padding: 0 !important; }
