@@ -67,7 +67,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 |---|---|
 | Name, role line, bio, location, GitHub/LinkedIn/email | `src/data/profile.ts` → `profile` |
 | Tag filter buttons on /projects | `src/data/profile.ts` → `filterTags` |
-| Headshot on Home | drop a photo at `public/headshot.jpg` (or `.png` / `.webp`); the hero shows it, framed like a file, only when it exists (`src/lib/headshot.ts`) |
+| Headshot on Home | photos in `public/`: `headshot.jpg` (dark theme, or both) and optional `headshot-light.jpg` (light theme); `.png` / `.webp` also work. The hero shows it, framed like a file, only when a photo exists (`src/lib/headshot.ts`, `src/components/Headshot.astro`) |
 | The personal line under Education on Home | `src/data/profile.ts` → `profile.outside` |
 | Experience entries | `src/data/profile.ts` → `experience` (`points` are the bullets; `start`/`end` as `YYYY-MM`, `end: null` = now) |
 | Education | `src/data/profile.ts` → `education` |

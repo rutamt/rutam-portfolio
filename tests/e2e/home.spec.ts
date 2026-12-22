@@ -105,3 +105,16 @@ test('experience lists what was done, and Education and Outside class sit by Ski
   await expect(side).toContainText('Purdue University');
   await expect(side).toContainText('Richmond, VA');
 });
+
+test('the headshot follows the theme: one photo is shown, and it has loaded', async ({ page }) => {
+  await page.goto('/');
+  const photo = (theme: 'dark' | 'light') => page.locator(`.headshot img.${theme === 'dark' ? 'dark' : 'light'}`);
+  for (const theme of ['dark', 'light'] as const) {
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+    const other = theme === 'dark' ? 'light' : 'dark';
+    await expect(photo(theme)).toBeVisible();
+    await expect(photo(other)).toBeHidden();
+    await expect(page.locator('.headshot figcaption span:visible')).toHaveText(theme === 'dark' ? 'headshot.jpg' : 'headshot-light.jpg');
+    await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
+  }
+});
