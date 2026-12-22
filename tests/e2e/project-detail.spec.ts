@@ -107,3 +107,38 @@ test('on a wide screen only the side outline shows', async ({ page }) => {
   await expect(page.locator('details.outline-m')).toBeHidden();
   await expect(page.getByRole('navigation', { name: 'Outline' })).toBeVisible();
 });
+
+test('case-study images open in a zoomable viewer, and videos and the headshot do not', async ({ page }) => {
+  await page.goto('/projects/simon-game');
+  await expect(page.locator('figure video')).toHaveCount(1);
+  await expect(page.locator('figure:has(video) [data-zoom]')).toHaveCount(0);
+
+  await page.locator('[data-zoom]').first().click();
+  const viewer = page.getByRole('dialog', { name: 'Image viewer' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator('.viewer-file')).toHaveText('architecture.png');
+  await expect(viewer.locator('.viewer-caption')).toContainText('Block diagram of the game.');
+  await expect(viewer.getByRole('img')).toHaveAttribute('alt', /Simon game block diagram/);
+
+  const zoom = viewer.locator('.viewer-zoom');
+  const fitted = await zoom.textContent();
+  // zoom steps land on fixed levels, whatever size the image fits at
+  const levels = /^(10|13|25|33|50|67|75|100|125|150|200|300|400|600|800)%$/;
+  await viewer.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(zoom).toHaveText(levels);
+  await viewer.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(zoom).toHaveText(levels);
+  await viewer.getByRole('button', { name: 'Actual size' }).click();
+  await expect(zoom).toHaveText('100%');
+  await viewer.getByRole('button', { name: 'Zoom fit' }).click();
+  await expect(zoom).toHaveText(fitted!);
+  await page.keyboard.press('+');
+  await expect(zoom).not.toHaveText(fitted!);
+
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(page.locator('[data-zoom]').first()).toBeFocused();
+
+  await page.goto('/');
+  await expect(page.locator('.headshot [data-zoom]')).toHaveCount(0);
+});
