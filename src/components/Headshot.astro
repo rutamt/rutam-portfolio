@@ -10,15 +10,15 @@ const alt = `Photo of ${profile.name}`;
 
 {file && (
   <figure class:list={['headshot', { 'has-light': light }]}>
+    <figcaption class="mono">
+      <span class="dark">{file}</span>
+      {light && <span class="light">{light}</span>}
+    </figcaption>
     <div class="frame">
       <!-- lazy: the browser loads only the one that is displayed, so each visitor downloads one photo -->
       <img class="dark" src={`/${file}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />
       {light && <img class="light" src={`/${light}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />}
     </div>
-    <figcaption class="mono">
-      <span class="dark">{file}</span>
-      {light && <span class="light">{light}</span>}
-    </figcaption>
   </figure>
 )}
 
@@ -30,18 +30,32 @@ const alt = `Photo of ${profile.name}`;
 </script>
 
 <style>
+  /* an image opened in an editor: a file tab on top, like the code blocks, then the picture */
   .headshot {
     margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+  figcaption {
+    background: var(--canvas);
+    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--line);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   /* a square, cropped to head and shoulders so the face reads at this size */
   .frame {
     aspect-ratio: 1;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 4px 4px 0 0;
   }
   img {
     /* the photo is not a target: it can't be dragged, clicked or opened from the pointer */
@@ -57,15 +71,7 @@ const alt = `Photo of ${profile.name}`;
   }
   /* the light photo replaces the dark one while the light theme is on */
   .light { display: none; }
-  :global([data-theme='light']) .has-light .light { display: block; }
+  :global([data-theme='light']) .has-light .light { display: inline; }
+  :global([data-theme='light']) .has-light img.light { display: block; }
   :global([data-theme='light']) .has-light .dark { display: none; }
-  figcaption {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-top: 0;
-    border-radius: 0 0 4px 4px;
-    padding: 0.35rem 0.75rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
 </style>
