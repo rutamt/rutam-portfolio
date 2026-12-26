@@ -48,7 +48,7 @@ test('code colors follow the theme', async ({ page }) => {
 test('case study opens with its outcome: lede and run summary', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const pane = page.locator('.pane');
-  await expect(pane.locator('.lede')).toHaveText(/^Synthesizable RV32I subset core/);
+  await expect(pane.locator('.lede')).toHaveText(/^RV32I subset processor/);
   await expect(pane.locator('.facts caption')).toHaveText('run summary');
   await expect(pane.locator('.facts th')).toHaveText(['result', 'verification', 'toolchain']);
 });
@@ -74,9 +74,9 @@ test('section headings are numbered without changing their names', async ({ page
 test('code blocks show their file, a source link and line numbers', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const frame = page.locator('.code-frame').first();
-  await expect(frame.locator('.code-head span')).toHaveText('forwarding_unit.v');
+  await expect(frame.locator('.code-head span')).toHaveText('control_unit.v');
   await expect(frame.getByRole('link', { name: 'Source' }))
-    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v');
+    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/control_unit.v');
   const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
   expect(n).not.toBe('none');
 });
@@ -159,6 +159,20 @@ test('case-study videos get the waveform player, with keyboard seeking', async (
   await expect(seek).toHaveAttribute('aria-valuenow', '1.0');
   await expect(player.locator('.player-now')).toHaveText('1.00 s');
   await page.keyboard.press('Home');
+  await expect(seek).toHaveAttribute('aria-valuenow', '0.0');
+
+  // after pressing Run, Space and the arrows work without focusing the seek bar
+  await player.getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(video).toHaveJSProperty('paused', false);
+  await page.keyboard.press('Space');
+  await expect(video).toHaveJSProperty('paused', true);
+  await video.evaluate((v: HTMLVideoElement) => { v.currentTime = 0; });
+  await page.keyboard.press('ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuenow', '2.0');
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuenow', '7.0');
+  await page.keyboard.press('Shift+ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
   await expect(seek).toHaveAttribute('aria-valuenow', '0.0');
 
   await player.getByRole('button', { name: 'Playback speed, 1 times' }).click();

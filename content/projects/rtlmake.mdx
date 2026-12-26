@@ -1,14 +1,14 @@
 ---
 title: RTLMake
 date: 2026-09-01
-summary: Free browser RTL diagram designer with four diagram types, cycle-by-cycle simulation and SystemVerilog export.
+summary: A free browser tool for drawing RTL, block, state machine and waveform diagrams, with automatic wire routing and standard shapes. Simulation lets you check a circuit before you build it.
 highlight: 1,000+ visitors since Oct 2026
 tags: [TypeScript, React, EDA, Simulation]
 role: Solo
 runSummary:
   - { label: "result", value: "1,000+ visitors since October 2026" }
-  - { label: "features", value: "Four diagram types, cycle-by-cycle simulation, SystemVerilog export" }
-  - { label: "toolchain", value: "TypeScript, React, GitHub Actions" }
+  - { label: "diagrams", value: "RTL, block, state machine and waveform, with automatic wire routing" }
+  - { label: "toolchain", value: "TypeScript, React, Playwright" }
 status: live
 fileName: rtlmake.tsx
 liveUrl: https://rtlmake.com
@@ -18,29 +18,44 @@ rank: 1
 
 ## Problem
 
-A digital design usually gets drawn several ways: an RTL schematic, a block diagram, a state machine and a waveform. RTLMake is one free tool in the browser that handles all four, and it can simulate a design instead of leaving it as a picture.
+Creating diagrams for digital design is a tedious process. In Draw.io, I found it annoying to manually draw every wire, line up text boxes, and create shapes that look like standard RTL diagram shapes. I wanted to create a tool that takes care of the annoying parts of diagram creation so users can focus on just creating a good looking RTL diagram. Along the way, I added FSM and Waveform diagram support, along with RTL simulation so users can visually verify their circuits before building them. 
 
 ## Architecture
 
-RTLMake is built around a diagram editor with a library of more than 30 components and four diagram types: RTL, block, state machine and waveform. On top of the editor are three engines:
+RTLMake is built around one diagram editor with a library of more than 30 components, shared by four diagram types:
+
+- **RTL schematics** are drawn from standard gate, mux, adder and register shapes, joined by wires that route themselves.
+- **Block diagrams** show a design at the module level, with the same editor and wiring.
+- **State machine diagrams** are typed in, then laid out as states and transitions.
+- **Waveform diagrams** draw timing charts for reports and documentation.
+
+{/* TODO(rutam): confirm the one-line descriptions of the block, state machine and waveform types above; they are my reading of the app, not your words. */}
+
+Three engines sit behind the editor, so you don't do the tedious parts by hand:
 
 - **Wire routing** uses A* search to lay out orthogonal wires between pins.
 - **Loop detection** uses Tarjan's algorithm to find combinational loops in the netlist.
 - **Simulation** steps the design cycle by cycle and keeps a 10,000-cycle waveform history.
 
-<Figure src="/projects/rtlmake/cover.png" alt="A counter, adder and register wired into a running-sum circuit in RTLMake, simulating with a count of 10 and a total of 45.">A running-sum circuit simulating in RTLMake. </Figure>
+<FigureGrid>
 
-<Figure src="/projects/rtlmake/loop-detection.png" alt="An AND gate and a NOT gate wired into a loop, highlighted in red with the warning &quot;Loop with no flip-flop&quot;.">A combinational loop flagged in RTLMake. </Figure>
+<Figure src="/projects/rtlmake/rtl-diagram.png" alt="RTL schematic of an 8-bit accumulator: an adder sums total and step, and a 2:1 mux selected by load passes either that sum or a registered din to an output register driving total, which feeds back to the adder. An AND gate of valid and ready drives that register's enable, and clk clocks both registers.">RTL diagram: an accumulator datapath, made in RTLMake.</Figure>
+
+<Figure src="/projects/rtlmake/block-diagram.png" alt="Block diagram in which rx enters UART RX, then 8-bit byte goes to RX FIFO, cmd to Controller and reply to UART TX, which drives tx. Controller also sends an 8-bit write bus to Registers and receives an 8-bit read bus back.">Block diagram: a UART system, made in RTLMake.</Figure>
+
+<Figure src="/projects/rtlmake/fsm-diagram.png" alt="State machine detecting the sequence 101, starting at IDLE on reset: IDLE loops on !din and goes to S1 on din; S1 loops on din and goes to S10 on !din; S10 goes to S101 on din or IDLE on !din. S101 outputs found, then goes to S1 on din or S10 on !din.">State machine diagram: a 101 sequence detector, made in RTLMake.</Figure>
+
+<Figure src="/projects/rtlmake/waveform-diagram.png" alt="Timing diagram of clk, valid, ready and data[7:0] over eight cycles, where valid goes high at cycle 1 and stays high while data holds A5, then 3C, then 7E. Each value is held until ready is high, with ready high during cycles 3, 4 and 7.">Waveform diagram: a valid/ready handshake, made in RTLMake.</Figure>
+
+</FigureGrid>
 
 ## Solution
 
-A schematic can be exported as SystemVerilog, and diagrams export to five formats, including PDF and LaTeX.
+The goal is to take the busywork out of diagramming. Parts can be placed by hand or with quick place, and are wired automatically between user-set input and output points. Wires route themselves around other parts, and shapes follow standard RTL symbols, so there are no hand-drawn wires and no text boxes to line up. 
 
-Every pull request runs a GitHub Actions pipeline with lint, build and about 180 test files: 110 unit tests and 70 browser tests.
+Diagrams export to five formats, including PDF and LaTeX, so they can go straight into a report. There is also an experimental SystemVerilog export from schematics.
 
-The source is closed, so there is no code excerpt here. The tool itself is live.
-
-<Figure src="/projects/rtlmake/export.png" alt="An RTLMake schematic of the running-sum circuit beside the SystemVerilog module the app exports from it.">A schematic and its SystemVerilog export in RTLMake. </Figure>
+The code has about 180 test files, 110 unit tests and 70 browser tests, which are run each time a major commit is made, with minor, targeted tests, run for each change made. The tool itself is live at [rtlmake.com](https://rtlmake.com).
 
 ## Results
 
@@ -50,5 +65,6 @@ The source is closed, so there is no code excerpt here. The tool itself is live.
 </Figure>
 
 - More than 1,000 visitors since October 2026.
-- One editor for four diagram types, with basic cycle-by-cycle simulation.
-- SystemVerilog export straight from schematics.
+- One free editor for RTL, block, state machine and waveform diagrams.
+- Wires route automatically, and parts are placed by typing.
+- Optional cycle-by-cycle simulation to check a circuit before building it.

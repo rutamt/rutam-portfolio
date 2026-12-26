@@ -1,8 +1,8 @@
 ---
 title: 5-Stage Pipelined RISC-V Core
 date: 2026-08-13
-summary: Synthesizable RV32I subset core with data forwarding and hazard stalling, verified in self-checking testbenches and running on a Basys 3 FPGA.
-highlight: 61 unit checks pass, 9 testbenches
+summary: RV32I subset processor I built to learn RISC-V and processor design, then pipelined to five stages with forwarding and stalls. Runs on a Basys 3 FPGA.
+highlight: 9 testbenches pass; works on real FPGA
 tags: [Verilog, RISC-V, FPGA, Tcl, Vivado, Verification]
 role: Solo
 runSummary:
@@ -19,21 +19,47 @@ rank: 2
 
 ## Problem
 
-Pipelining a processor raises throughput, but instructions that are in flight at the same time depend on each other. The core has to notice when a result is needed before it has reached the register file, and either forward it or stall.
+I wanted to learn the RISC-V ISA, and the best way to learn an ISA is to build a processor that runs it. Building one forces every instruction to become something concrete: how it is decoded, which datapath it uses, and what it writes back. Once the basic processor worked, I pipelined it to raise throughput. That created a new problem: instructions in flight at the same time can depend on each other, so the core has to notice when a result is needed before it reaches the register file, and either forward it or stall.
+
+I learned the ISA from [EcrioniX's RISC-V course](https://ecrionix.org/riscv-from-scratch/) and [All About VLSI's RISC-V ISA playlist](https://youtube.com/playlist?list=PLqPfWwayuBvN1JkJFR9G1nQGXsNdi5aZ-), then wrote the design.
 
 ## Architecture
 
-The core is a 32-bit design in Verilog that implements a subset of RV32I, with five stages: instruction fetch, decode, execute, memory and writeback (IF, ID, EX, MEM, WB). Pipeline registers separate the stages. A forwarding unit sends newer results back to the ALU inputs, and a hazard unit stalls the pipeline when forwarding alone is not enough.
+The core is a 32-bit design in Verilog that implements a subset of RV32I: loads, stores, register and immediate ALU operations, and conditional branches. Every instruction is a 32-bit word, and the same fields appear in the same places. The opcode picks the instruction type, `funct3` and one bit of `funct7` pick the exact operation, and `rs1`, `rs2` and `rd` name the registers. That regularity is why the hardware is small: a control unit decodes the word, an immediate generator rebuilds the constant for each format, and the ALU, register file and data memory do the work.
+
+I started by building the single core, without pipelining. Once everything was complete and verified, I pipelined the core.
+
+The pipelined version splits the datapath into five stages: instruction fetch, decode, execute, memory and writeback (IF, ID, EX, MEM, WB). Pipeline registers separate the stages. A forwarding unit sends newer results back to the ALU inputs, and a hazard unit stalls the pipeline when forwarding alone is not enough.
 
 <Figure src="/projects/riscv-pipelined-core/cover.png" alt="Block diagram of a five-stage RISC-V pipeline showing the four pipeline registers, forwarding paths, hazard unit stall and flush signals, and the branch redirect." rtlmake>Pipeline with forwarding and hazard paths. </Figure>
 
 ## Solution
 
-The forwarding unit gives the most recent value priority, and never forwards register x0:
+The control unit is where the ISA turns into hardware. It first sorts each opcode into a class (load, store, register ALU, immediate ALU, branch). It then decodes the exact ALU operation from `funct3`, and from bit 5 of `funct7` where that bit separates a pair, such as ADD from SUB or SRL from SRA:
 
-```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v" highlight="3,5" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
+```verilog title="control_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/control_unit.v" highlight="6,11" caption="Highlighted: the same funct3 value means ADD or SUB, and SRL or SRA, depending on bit 5 of funct7. Loads and stores always add (address plus offset), and branches subtract to compare."
+case (aluOp)
+    2'b00: aluControl = 4'b0000; // load/store: add base and offset
+    2'b01: aluControl = 4'b0001; // branch: subtract to compare
+    2'b10: begin
+        case (funct3)
+            3'b000: aluControl = (funct7_5 && (opcode == R)) ? 4'b0001 : 4'b0000; // SUB or ADD
+            3'b111: aluControl = 4'b0010; // AND
+            3'b110: aluControl = 4'b0011; // OR
+            3'b100: aluControl = 4'b0100; // XOR
+            3'b001: aluControl = 4'b0101; // SLL
+            3'b101: aluControl = funct7_5 ? 4'b0111 : 4'b0110; // SRA or SRL
+            3'b010: aluControl = 4'b1000; // SLT
+            3'b011: aluControl = 4'b1001; // SLTU
+        endcase
+    end
+endcase
+```
+
+Pipelining is the last layer. With five instructions in flight, a result can be needed before it reaches the register file. The forwarding unit gives the most recent value priority, and never forwards register x0:
+
+```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v" highlight="2,4" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
 always @(*) begin
-    // --- Forwarding for ALU Input A (rs1) ---
     if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
         forward_a = 2'b10; // EX hazard
     end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs1_ex)) begin
@@ -41,17 +67,11 @@ always @(*) begin
     end else begin
         forward_a = 2'b00; // No hazard
     end
-
-    // --- Forwarding for ALU Input B (rs2) ---
-    if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs2_ex)) begin
-        forward_b = 2'b10; // EX hazard
-    end else if (reg_write_wb && (rd_wb != 5'd0) && (rd_wb == rs2_ex)) begin
-        forward_b = 2'b01; // MEM hazard
-    end else begin
-        forward_b = 2'b00; // No hazard
-    end
+    // forward_b repeats these checks for rs2
 end
 ```
+
+A load followed immediately by an instruction that uses its result cannot be forwarded in time, because the data is not read until MEM. The hazard unit stalls for one cycle and inserts a bubble:
 
 <Figure src="/projects/riscv-pipelined-core/waveform.png" alt="Timing chart showing operands forwarded from MEM and WB in cycle 4, and a one-cycle load-use stall in cycle 7 followed by a bubble.">Forwarding and a load-use stall in simulation. </Figure>
 

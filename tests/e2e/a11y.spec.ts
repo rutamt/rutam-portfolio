@@ -48,3 +48,19 @@ test('experience dates share one right edge on desktop', async ({ page }) => {
   const edges = await page.locator('.exp .date').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().right)));
   expect(new Set(edges).size).toBe(1);
 });
+
+test('phones get a footer that does not scroll, no photo, and whole tables', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.headshot')).toBeHidden();
+  await expect(page.locator('footer .cmd')).toBeHidden();
+  const tabs = page.locator('footer .panel-tabs .wrap');
+  expect(await tabs.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  // the tabs that don't fit wrap below the one visible row
+  await expect(tabs.getByText('Design Runs')).not.toBeInViewport();
+
+  await page.goto('/projects/fpga-calculator');
+  for (const table of await page.locator('.prose table').all()) {
+    expect(await table.evaluate((el) => el.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
+  }
+});

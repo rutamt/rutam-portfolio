@@ -14,11 +14,11 @@ githubUrl: https://github.com/rutamt/ALU8Bit
 
 ## Problem
 
-An ALU is the part of a processor that does the math and logic. It has to offer many operations behind one set of inputs and one output, chosen by a select code.
+The most fundamental operation of a computer is mathematics. CPUs are composed of different modules, each with their own job they perform best at. The ALU, or Arithmetic Logic Unit, is the part of the CPU that does the math and logic. It has to allow for many operations to be performed on one set of inputs and one output, chosen by a select code.
 
 ## Architecture
 
-The design is purely combinational. Two 8-bit operands and an operation select go in, and an 8-bit result comes out. The 16 operations cover clear and preset, add, subtract, multiply (low 8 bits), increment, decrement, shifts and bitwise logic.
+The design is purely combinational. I chose to make an 8-bit ALU, meaning it takes two 8-bit operands and produces an 8-bit result. The ALU also takes an operation select, a 4 bit input that tells the ALU which of the 16 available operations it should do on the inputs. Example operations include clear and preset, add, subtract, multiply (low 8 bits), increment, decrement, shifts and bitwise logic.
 
 <Figure src="/projects/alu-8bit/block-diagram.png" alt="Block diagram: arithmetic, shift, logic and constant results feed a case statement selected by sel." rtlmake>Block diagram of the datapath. </Figure>
 
@@ -45,9 +45,9 @@ The truth table for the select code:
 
 ## Solution
 
-The operation select is four bits wide. A single case statement picks the result, and because the block has no clock, the output follows the inputs directly:
+I created the ALU using a single Verilog case statement that picks the result, and because the block has no clock, the output follows the inputs directly:
 
-```verilog title="ALU.v" source="https://github.com/rutamt/ALU8Bit/blob/main/ALU.v" highlight="1-2" caption="Highlighted: always @(*) makes the block combinational, and case(sel) picks one of the 16 operations."
+```verilog title="ALU.v" source="https://github.com/rutamt/ALU8Bit/blob/main/ALU.v" highlight="19" caption="Highlighted: A case default is included, following industry standards, to prevent unintentional latches. "
 always @(*) begin
   case(sel)
     4'b0000: result =  8'b00000000; //Clear
@@ -73,6 +73,8 @@ end
 
 ## Results
 
-- The testbench applies one case to each of the 16 operations, plus an unknown select code, and prints the outputs.
+- The testbench sets operands A and B to a number (I chose 15 and 5 respectively).
+- The ALU select is changed to cycle through each of the 16 operations.
+- The output is printed every time and compared to the expected result to verify proper functionality.
 
 <Figure src="/projects/alu-8bit/cover.png" alt="Simulation results for all 16 ALU operations with A = 15 and B = 5, showing each select code and result.">Simulation results for all 16 operations. </Figure>

@@ -1,0 +1,42 @@
+---
+// Several <Figure>s side by side at the full width of the pane, with no frame of its own.
+// Two columns when the pane is wide enough, otherwise one (a container query, so the
+// file tree's width is accounted for).
+---
+
+<div class="figure-grid">
+  <div class="inner">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .figure-grid {
+    container-type: inline-size;
+    margin-top: 1.5rem;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .inner :global(figure) {
+    margin-top: 0;
+    max-width: none;
+  }
+
+  /* the case-study page leaves a 3rem gap before its outline; use two thirds of it */
+  @media (min-width: 75.01rem) {
+    .figure-grid {
+      margin-right: -2rem;
+    }
+  }
+
+  @container (min-width: 36rem) {
+    .inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

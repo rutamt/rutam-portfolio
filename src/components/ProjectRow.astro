@@ -18,7 +18,7 @@ const { id, data } = Astro.props.project;
       <h2><a href={`/projects/${id}`}>{data.title}</a></h2>
       <StatusChip status={data.status} label={statusLabel(data)} />
     </div>
-    <p><b>{data.highlight}.</b>{' '}{data.summary}</p>
+    <p><b>{data.highlight}{/[.!?]$/.test(data.highlight) ? '' : '.'}</b>{' '}{data.summary}</p>
     <Keywords tags={data.tags} />
   </div>
   <div class="side mono">

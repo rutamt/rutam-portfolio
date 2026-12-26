@@ -55,6 +55,9 @@ const warnings = lines.filter((l) => l.kind === 'warn').length;
     max-width: 52rem;
   }
 
+  /* very narrow: the counts drop to their own line rather than breaking mid-phrase */
+  .console-bar { flex-wrap: wrap; row-gap: 0.15rem; }
+  .console-bar span { white-space: nowrap; }
   .counts { display: inline-flex; align-items: center; gap: 0.4rem; }
   .counts .dot:last-of-type { margin-left: 0.5rem; }
 

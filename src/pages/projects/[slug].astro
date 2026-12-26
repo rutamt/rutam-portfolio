@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import WorkspaceLayout from '../../layouts/WorkspaceLayout.astro';
 import ContentLink from '../../components/ContentLink.astro';
 import Figure from '../../components/Figure.astro';
+import FigureGrid from '../../components/FigureGrid.astro';
 import Keywords from '../../components/Keywords.astro';
 import FactTable from '../../components/FactTable.astro';
 import StatusChip from '../../components/StatusChip.astro';
@@ -53,7 +54,7 @@ const next = nextProject(await getProjects(), entry.id);
         </nav>
       </details>
       <div class="prose">
-        <Content components={{ a: ContentLink, Figure }} />
+        <Content components={{ a: ContentLink, Figure, FigureGrid }} />
       </div>
       <div class="next">
         <a href="/projects">All projects</a>
@@ -110,4 +111,9 @@ const next = nextProject(await getProjects(), entry.id);
   .prose :global(:not(pre) > code) { background: var(--surface); font: 0.875em var(--font-mono); padding: 0.1em 0.3em; }
   .prose :global(table) { border-collapse: collapse; width: 100%; }
   .prose :global(:is(th, td)) { border: 1px solid var(--line); padding: 0.4rem 0.6rem; text-align: left; }
+  /* phones: a table too wide for the screen scrolls on its own, so no column is cut off */
+  @media (max-width: 40rem) {
+    .prose :global(table) { display: block; overflow-x: auto; }
+    .prose :global(:is(th, td)) { padding-inline: 0.4rem; }
+  }
 </style>
