@@ -48,7 +48,7 @@ test('code colors follow the theme', async ({ page }) => {
 test('case study opens with its outcome: lede and run summary', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const pane = page.locator('.pane');
-  await expect(pane.locator('.lede')).toHaveText(/^Synthesizable RV32I subset core/);
+  await expect(pane.locator('.lede')).toHaveText(/^RV32I subset processor/);
   await expect(pane.locator('.facts caption')).toHaveText('run summary');
   await expect(pane.locator('.facts th')).toHaveText(['result', 'verification', 'toolchain']);
 });
@@ -74,9 +74,9 @@ test('section headings are numbered without changing their names', async ({ page
 test('code blocks show their file, a source link and line numbers', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const frame = page.locator('.code-frame').first();
-  await expect(frame.locator('.code-head span')).toHaveText('forwarding_unit.v');
+  await expect(frame.locator('.code-head span')).toHaveText('control_unit.v');
   await expect(frame.getByRole('link', { name: 'Source' }))
-    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v');
+    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/control_unit.v');
   const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
   expect(n).not.toBe('none');
 });

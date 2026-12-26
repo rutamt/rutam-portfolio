@@ -736,6 +736,8 @@ html.viewer-open { overflow: hidden; }
   .pdfv-toolbar .viewer-sep,
   .pdfv-size { display: none; }
   .pdfv .pdfv-toolbar button { min-width: 1.75rem; }
+  .pdfv .pdfv-toolbar { padding-inline: 0.2rem; gap: 0; }
+  .pdfv .pdfv-pages { margin-left: 0; gap: 0.25rem; }
   .pdfv-side { width: 8.5rem; }
   .pdfv-find label { font-size: 0.75rem; }
 }

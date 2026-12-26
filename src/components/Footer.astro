@@ -36,13 +36,17 @@ const tabs = ['Tcl Console', 'Messages', 'Log', 'Reports', 'Design Runs'];
     font-size: 0.75rem;
   }
 
+  /* one row tall: a tab that doesn't fit wraps out of sight, so the rightmost ones drop off */
   .panel-tabs .wrap {
     display: flex;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    height: calc(1.5em + 0.9rem + 1px);
+    overflow: hidden;
   }
 
   .tab {
     padding: 0.45rem 0.9rem;
+    line-height: 1.5;
     white-space: nowrap;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
@@ -68,5 +72,11 @@ const tabs = ['Tcl Console', 'Messages', 'Log', 'Reports', 'Design Runs'];
     flex-wrap: wrap;
     gap: 0.25rem 1rem;
     padding-left: 1.1rem;
+  }
+
+  /* phones: no command line, so the name no longer indents under its prompt */
+  @media (max-width: 48rem) {
+    .cmd { display: none; }
+    .out { padding-left: 0; }
   }
 </style>
