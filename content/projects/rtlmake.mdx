@@ -51,11 +51,11 @@ Three engines sit behind the editor, so you don't do the tedious parts by hand:
 
 ## Solution
 
-The goal is to take the busywork out of diagramming. Parts are placed and wired by typing, wires route themselves around other parts, and shapes follow standard RTL symbols, so there are no hand-drawn wires and no text boxes to line up. Simulation is optional: when you want to check a circuit, you step its clock and watch the values change on the diagram.
+The goal is to take the busywork out of diagramming. Parts can be placed by hand or with quick place, and are wired automatically between user-set input and output points. Wires route themselves around other parts, and shapes follow standard RTL symbols, so there are no hand-drawn wires and no text boxes to line up. 
 
 Diagrams export to five formats, including PDF and LaTeX, so they can go straight into a report. There is also an experimental SystemVerilog export from schematics.
 
-The code has about 180 test files, 110 unit tests and 70 browser tests. The source is closed, so there is no code excerpt here. The tool itself is live.
+The code has about 180 test files, 110 unit tests and 70 browser tests, which are run each time a major commit is made, with minor, targeted tests, run for each change made. The tool itself is live at [rtlmake.com](https://rtlmake.com).
 
 ## Results
 
