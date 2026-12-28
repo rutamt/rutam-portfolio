@@ -4,8 +4,8 @@ test('case study shows meta, links and sections', async ({ page }) => {
   await page.goto('/projects/riscv-pipelined-core');
   const pane = page.locator('.pane');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('5-Stage Pipelined RISC-V Core');
-  for (const text of ['runs on FPGA', '2026.08', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
-  await expect(pane.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor');
+  for (const text of ['runs on FPGA', '2026.07', 'Solo']) await expect(pane.locator('.meta')).toContainText(text);
+  await expect(pane.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', 'https://github.com/rutamt/riscv-pipelined-core');
   for (const name of ['Problem', 'Architecture', 'Solution', 'Results']) {
     await expect(pane.getByRole('heading', { level: 2, name })).toBeVisible();
   }
@@ -76,7 +76,7 @@ test('code blocks show their file, a source link and line numbers', async ({ pag
   const frame = page.locator('.code-frame').first();
   await expect(frame.locator('.code-head span')).toHaveText('control_unit.v');
   await expect(frame.getByRole('link', { name: 'Source' }))
-    .toHaveAttribute('href', 'https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/control_unit.v');
+    .toHaveAttribute('href', 'https://github.com/rutamt/riscv-pipelined-core/blob/main/rtl/control_unit.v');
   const n = await frame.locator('.line').first().evaluate((l) => getComputedStyle(l, '::before').content);
   expect(n).not.toBe('none');
 });

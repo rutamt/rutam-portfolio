@@ -1,6 +1,6 @@
 ---
 title: 5-Stage Pipelined RISC-V Core
-date: 2026-08-13
+date: 2026-07-01
 summary: RV32I subset processor I built to learn RISC-V and processor design, then pipelined to five stages with forwarding and stalls. Runs on a Basys 3 FPGA.
 highlight: 9 testbenches pass; works on real FPGA
 tags: [Verilog, RISC-V, FPGA, Tcl, Vivado, Verification]
@@ -12,7 +12,7 @@ runSummary:
 status: hardware
 statusLabel: runs on FPGA
 fileName: riscv_core.v
-githubUrl: https://github.com/rutamt/basic-riscv-processor
+githubUrl: https://github.com/rutamt/riscv-pipelined-core
 featured: true
 rank: 2
 ---
@@ -37,7 +37,7 @@ The pipelined version splits the datapath into five stages: instruction fetch, d
 
 The control unit is where the ISA turns into hardware. It first sorts each opcode into a class (load, store, register ALU, immediate ALU, branch). It then decodes the exact ALU operation from `funct3`, and from bit 5 of `funct7` where that bit separates a pair, such as ADD from SUB or SRL from SRA:
 
-```verilog title="control_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/control_unit.v" highlight="6,11" caption="Highlighted: the same funct3 value means ADD or SUB, and SRL or SRA, depending on bit 5 of funct7. Loads and stores always add (address plus offset), and branches subtract to compare."
+```verilog title="control_unit.v" source="https://github.com/rutamt/riscv-pipelined-core/blob/main/rtl/control_unit.v" highlight="6,11" caption="Highlighted: the same funct3 value means ADD or SUB, and SRL or SRA, depending on bit 5 of funct7. Loads and stores always add (address plus offset), and branches subtract to compare."
 case (aluOp)
     2'b00: aluControl = 4'b0000; // load/store: add base and offset
     2'b01: aluControl = 4'b0001; // branch: subtract to compare
@@ -58,7 +58,7 @@ endcase
 
 Pipelining is the last layer. With five instructions in flight, a result can be needed before it reaches the register file. The forwarding unit gives the most recent value priority, and never forwards register x0:
 
-```verilog title="forwarding_unit.v" source="https://github.com/rutamt/basic-riscv-processor/blob/main/rtl/forwarding_unit.v" highlight="2,4" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
+```verilog title="forwarding_unit.v" source="https://github.com/rutamt/riscv-pipelined-core/blob/main/rtl/forwarding_unit.v" highlight="2,4" caption="Highlighted: the two checks for ALU input A. The MEM-stage result is tested first, so it wins over WB, and rd != 0 keeps register x0 from being forwarded. Input B repeats them for rs2."
 always @(*) begin
     if (reg_write_mem && (rd_mem != 5'd0) && (rd_mem == rs1_ex)) begin
         forward_a = 2'b10; // EX hazard
