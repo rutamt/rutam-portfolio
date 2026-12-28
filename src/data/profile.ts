@@ -14,7 +14,7 @@ export const profile = {
   },
   resumePath: '/resume/Rutam_Tasgaonkar_Resume.pdf',
   /** one personal line, shown under Education on Home */
-  outside: 'I’m from Richmond, VA. I like high-speed hardware, EVs, F1, the NBA, the NFL, Purdue sports, reading, and food.',
+  outside: 'I’m from Richmond, VA. I enjoy spending time with friends both at home and at Purdue. I follow the NBA (mainly for Luka Doncic) and like watching football games as well. I love working on new things and putting time into learning technologies, which is why I began working on RTLMake.',
 };
 
 export interface ExperienceItem {
