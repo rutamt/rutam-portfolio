@@ -5,7 +5,7 @@ const tree = 'nav.side-tree';
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'uart.v', 'binary_to_bcd.v', 'fpga_calculator.v', 'alu_8bit.v',
+    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'binary_to_bcd.v', 'fpga_calculator.v', 'uart.v', 'alu_8bit.v',
   ]);
   await expect(page.locator(`${tree} a`)).toHaveCount(9);
 });
