@@ -22,9 +22,9 @@ const alt = `Photo of ${profile.name}`;
       </span>
     </figcaption>
     <div class="frame">
-      <!-- lazy: the browser loads only the one that is displayed, so each visitor downloads one photo -->
-      <img class="dark" src={`/${file}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />
-      {light && <img class="light" src={`/${light}`} alt={alt} width="800" height="1000" loading="lazy" draggable="false" />}
+      <!-- a CSS background, not an <img>: link previews (Messages) pick up any <img> on the page -->
+      <div class="photo dark" role="img" aria-label={alt} style={`background-image: url(/${file})`}></div>
+      {light && <div class="photo light" role="img" aria-label={alt} style={`background-image: url(/${light})`}></div>}
     </div>
   </figure>
 )}
@@ -85,20 +85,16 @@ const alt = `Photo of ${profile.name}`;
     aspect-ratio: 1;
     overflow: hidden;
   }
-  img {
-    /* the photo is not a target: it can't be dragged, clicked or opened from the pointer */
-    pointer-events: none;
-    -webkit-user-drag: none;
-    display: block;
+  .photo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 50% 20%;
+    background-size: cover;
+    background-position: 50% 20%;
     transform: scale(1.25);
     transform-origin: 50% 32%;
   }
   /* the light photo replaces the dark one while the light theme is on */
   .light { display: none; }
-  :global([data-theme='light']) .has-light img.light { display: block; }
+  :global([data-theme='light']) .has-light .light { display: block; }
   :global([data-theme='light']) .has-light .dark { display: none; }
 </style>
