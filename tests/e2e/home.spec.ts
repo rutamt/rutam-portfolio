@@ -109,30 +109,30 @@ test('experience lists what was done, and Education and Outside class sit by Ski
 
 test('the headshot follows the theme: one photo is shown, and it has loaded', async ({ page }) => {
   await page.goto('/');
-  const photo = (theme: 'dark' | 'light') => page.locator(`.headshot img.${theme === 'dark' ? 'dark' : 'light'}`);
+  const photo = (theme: 'dark' | 'light') => page.locator(`.headshot .photo.${theme === 'dark' ? 'dark' : 'light'}`);
   for (const theme of ['dark', 'light'] as const) {
     await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
     const other = theme === 'dark' ? 'light' : 'dark';
     await expect(photo(theme)).toBeVisible();
     await expect(photo(other)).toBeHidden();
     await expect(page.locator('.headshot .title')).toHaveText('headshot.jpg');
-    await expect.poll(() => photo(theme).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800);
+    // the background file really loads
+    await expect.poll(() => photo(theme).evaluate(async (el) => {
+      const image = new Image();
+      image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+      await image.decode();
+      return image.naturalWidth;
+    })).toBe(800);
   }
 });
 
-test('the headshot cannot be dragged, clicked or saved from a menu', async ({ page }) => {
+test('the headshot is not an image on the page, so link previews and save menus miss it', async ({ page }) => {
   await page.goto('/');
-  const img = page.locator('.headshot img:visible');
-  await expect(img).toHaveAttribute('draggable', 'false');
-  await expect(img).toHaveCSS('pointer-events', 'none');
+  await expect(page.locator('img')).toHaveCount(0);
   await expect(page.locator('.headshot')).toHaveCSS('user-select', 'none');
   expect(await page.locator('.headshot').evaluate((figure) => {
     const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
     figure.dispatchEvent(event);
     return event.defaultPrevented;
   })).toBe(true);
-  // a click lands on the frame behind it, not on the image
-  const box = (await img.boundingBox())!;
-  const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)!.tagName, [box.x + box.width / 2, box.y + box.height / 2]);
-  expect(hit).not.toBe('IMG');
 });
