@@ -1,0 +1,39 @@
+---
+title: RTLMake admin panel
+date: 2026-12-31
+summary: "A private dashboard for running RTLMake: it handles reported share links, shows how the site is doing, and sends a daily summary email."
+highlight: Works on a phone
+tags: [TypeScript, Cloudflare Workers, D1]
+role: Solo
+runSummary:
+  - { label: "access", value: "Private, behind Cloudflare Access" }
+  - { label: "privacy", value: "Shared designs are encrypted and it can’t browse them" }
+  - { label: "toolchain", value: "TypeScript, Cloudflare Workers, D1" }
+status: live
+fileName: admin_panel.tsx
+rank: 4
+---
+
+## Problem
+
+Running a public site needs a way to handle reported share links without doing it by hand.
+
+## Architecture
+
+The panel is its own Cloudflare Worker with a D1 database, so it can’t take the main site down. It sits behind Cloudflare Access, and the Worker also verifies the sign-in itself.
+
+## Solution
+
+It previews, takes down and restores reported share links, stops misuse of sharing, shows how the site and connector are doing, and sends a daily summary email.
+
+## Results
+
+Shared designs are encrypted and the panel can’t browse them, mistakes can be undone, and it works on a phone.
+
+<FigureGrid>
+
+<Figure src="/projects/rtlmake/admin/admin-phone.png" alt="The admin panel on a phone, looking up a reported link: its status and dates, and a preview of the shared design.">Checking a reported link on a phone (made-up data).</Figure>
+
+<Figure src="/projects/rtlmake/admin/admin-visitors.png" alt="The admin panel’s visitor section: four totals and two daily bar charts.">Visitor charts (made-up data).</Figure>
+
+</FigureGrid>

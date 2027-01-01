@@ -1,0 +1,58 @@
+---
+title: RTLMake MCP connector
+date: 2026-12-29
+summary: "Describe a piece of hardware to an AI assistant, and it draws it with RTLMake right in the chat, where you can ask for changes."
+highlight: In Claude’s connector directory
+tags: [TypeScript, MCP, Cloudflare Workers]
+role: Solo
+runSummary:
+  - { label: "result", value: "Live in Claude’s connector directory" }
+  - { label: "draws", value: "Block, RTL, state machine and timing diagrams, in the chat" }
+  - { label: "toolchain", value: "TypeScript, MCP Apps, Cloudflare Workers" }
+status: live
+fileName: mcp_connector.tsx
+liveUrl: https://claude.ai/directory/connectors/rtlmake
+liveLabel: Directory listing
+rank: 1
+---
+
+## Problem
+
+Even with a good editor, a diagram starts as a blank sheet. An engineer can usually describe a module in a sentence, so the connector lets an AI assistant turn that description into a drawing. It is built for engineers describing a module first, and students second.
+
+## Architecture
+
+The connector is its own Cloudflare Worker, so it can’t take the main site down.
+
+- **Server:** an MCP server at `https://mcp.rtlmake.com/mcp`. The assistant writes a short script for each sheet, and the connector lays out and routes the drawing with the editor’s own code.
+- **Tools:** `draw_design` draws one or more sheets, and `script_guide` returns the script syntax for one kind of sheet. Both are read-only.
+- **Widget:** one self-contained page (MCP Apps) that loads nothing from the network, with tabs for sheets, pan, zoom, full screen, and light and dark themes.
+
+## Solution
+
+The drawing appears in the chat, and the assistant also gets a text description of it, including anything left unconnected, so it can check its own work.
+
+RTL circuits can be stepped one clock at a time, forward and back, with switches, an inside view of a FIFO, and an Explain button that asks the assistant about the current cycle. **Open in RTLMake** opens the design in the full editor for editing and export. The design travels in the part of the link after the `#`, which is never sent to the server.
+
+- No sign-in and no database. Designs are not stored or logged; only anonymous usage counts are kept.
+- Requests are rate limited.
+- The same script always gives the same drawing.
+- Apps that can’t show widgets still get the text and a link.
+
+Setup is in the [RTLMake docs](https://rtlmake.com/docs#assistants).
+
+## Results
+
+The connector is [live in Claude’s connector directory](https://claude.ai/directory/connectors/rtlmake).
+
+<Figure src="/projects/rtlmake/connector/chat-fifo.png" alt="A Claude chat asking how a FIFO fills up, with an RTLMake widget below: a counter feeding a 4-entry FIFO, paused at cycle 3 with three of four slots filled and the changed wires highlighted.">A FIFO in Claude, stepped to its third clock.</Figure>
+
+<FigureGrid>
+
+<Figure src="/projects/rtlmake/connector/chat-system.png" alt="A Claude chat asking for a small system, with an RTLMake block diagram below connecting a CPU, DMA engine, crossbar, UART and memory.">A small system from one sentence.</Figure>
+
+<Figure src="/projects/rtlmake/connector/chat-fsm.png" alt="A Claude chat asking to add a parity bit check, with an RTLMake state machine below: IDLE, START, DATA, PARITY, STOP and BREAK states of a UART receiver.">A follow-up change to a UART receiver’s state machine.</Figure>
+
+<Figure src="/projects/rtlmake/connector/chat-timing.png" alt="A Claude chat asking for the timing of a DMA handshake, with an RTLMake waveform below showing request, grant and acknowledge signals and a four-word burst.">A DMA handshake as a timing diagram.</Figure>
+
+</FigureGrid>

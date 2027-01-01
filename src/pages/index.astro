@@ -7,10 +7,10 @@ import DesignRuns from '../components/DesignRuns.astro';
 import { education, profile } from '../data/profile';
 import { findHeadshot } from '../lib/headshot';
 import { getProjects } from '../lib/content';
-import { featured } from '../lib/projects';
+import { featured, topLevel } from '../lib/projects';
 
 const photo = findHeadshot();
-const all = await getProjects();
+const all = topLevel(await getProjects());
 const projects = featured(all);
 const siteUrl = new URL('/', Astro.site).href;
 const person = {

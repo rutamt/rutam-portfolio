@@ -18,6 +18,7 @@ const projects = defineCollection({
       fileName: z.string().optional(),
       githubUrl: z.url().optional(),
       liveUrl: z.url().optional(),
+      liveLabel: z.string().optional(),
       featured: z.boolean().default(false),
       rank: z.number().int().positive().optional(),
       draft: z.boolean().default(false),

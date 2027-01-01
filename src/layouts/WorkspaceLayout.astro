@@ -105,7 +105,7 @@ const intro = activeTab(Astro.url.pathname) === 'top';
     }
   }
 
-  .ws.intro .side-tree a {
+  .ws.intro .side-tree :is(a, .add-ons summary) {
     animation: fade-in 0.15s both;
     animation-delay: calc(var(--i, 0) * 30ms);
   }

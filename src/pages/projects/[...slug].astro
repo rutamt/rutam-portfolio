@@ -10,7 +10,7 @@ import StatusChip from '../../components/StatusChip.astro';
 import { profile } from '../../data/profile';
 import { getProjects } from '../../lib/content';
 import { formatMonth } from '../../lib/format';
-import { fileLanguage, nextProject, statusLabel, treeFileName } from '../../lib/projects';
+import { childrenOf, fileLanguage, nextProject, parentId, statusLabel, treeFileName } from '../../lib/projects';
 
 export async function getStaticPaths() {
   return (await getProjects()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
@@ -24,7 +24,12 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content, headings } = await render(entry);
 const sections = headings.filter((h) => h.depth === 2);
-const next = nextProject(await getProjects(), entry.id);
+const all = await getProjects();
+const next = nextProject(all, entry.id);
+const parent = all.find((p) => p.id === parentId(entry.id));
+const addOns = childrenOf(all, entry.id);
+// an add-on's title starts with its parent's name; the parent's own page drops that
+const shortTitle = (title: string) => title.replace(`${data.title} `, '').replace(/^./, (c) => c.toUpperCase());
 ---
 
 <WorkspaceLayout title={`${data.title}, ${profile.name}`} description={data.summary} file={treeFileName(entry.id, data.fileName, data.tags)} statusItems={['Ln 1, Col 1', 'UTF-8', fileLanguage(treeFileName(entry.id, data.fileName, data.tags))]} currentSlug={entry.id}>
@@ -37,10 +42,17 @@ const next = nextProject(await getProjects(), entry.id);
         <span class="mono">{formatMonth(data.date)}</span>
         <span class="mono">{data.role}</span>
       </p>
-      {(data.githubUrl || data.liveUrl) && (
+      {(data.githubUrl || data.liveUrl || parent) && (
         <p class="links">
           {data.githubUrl && <a href={data.githubUrl} target="_blank" rel="noopener">Repository</a>}
-          {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noopener">Live site</a>}
+          {data.liveUrl && <a href={data.liveUrl} target="_blank" rel="noopener">{data.liveLabel ?? 'Live site'}</a>}
+          {parent && <a href={`/projects/${parent.id}`}>Part of {parent.data.title}</a>}
+        </p>
+      )}
+      {addOns.length > 0 && (
+        <p class="links add-ons">
+          <span class="mono">add-ons</span>
+          {addOns.map((child) => <a href={`/projects/${child.id}`}>{shortTitle(child.data.title)}</a>)}
         </p>
       )}
       <Keywords tags={data.tags} />
@@ -73,7 +85,9 @@ const next = nextProject(await getProjects(), entry.id);
 <style>
   :global(.pane) h1.title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; }
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.75rem; color: var(--muted); }
-  .links { display: flex; gap: 1.25rem; margin-top: 0.75rem; }
+  .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; margin-top: 0.75rem; }
+  .add-ons span { color: var(--muted); font-size: 0.75rem; }
+  .add-ons { margin-bottom: 0.75rem; }
   .page { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 3rem; align-items: start; }
   .study { min-width: 0; }
   .lede { font-size: 1.125rem; max-width: var(--measure); margin-top: 0.9rem; }

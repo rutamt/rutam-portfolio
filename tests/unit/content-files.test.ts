@@ -23,7 +23,18 @@ test('features three of them', () => {
   ]);
 });
 
-test.each(projects)('$slug is complete and publishable', ({ data, body, source }) => {
+const addOns = ['rtlmake/admin', 'rtlmake/connector', 'rtlmake/github-backup', 'rtlmake/share-links'].map((slug) => {
+  const source = readFileSync(new URL(`${slug}.mdx`, dir), 'utf8');
+  const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
+  return { slug, data: parse(frontmatter), body, source };
+});
+
+// public pages must not give away the private panel
+test.each(addOns)('$slug never names the admin panel address', ({ source }) => {
+  expect(source).not.toMatch(/admin\.rtlmake|reports@/);
+});
+
+test.each([...projects, ...addOns])('$slug is complete and publishable', ({ data, body, source }) => {
   expect(data.highlight.length).toBeLessThanOrEqual(40);
   expect(data.summary.length).toBeLessThanOrEqual(200);
   for (const heading of ['## Problem', '## Architecture', '## Solution', '## Results']) {
@@ -40,7 +51,7 @@ test('case studies make no unbacked authorship or reuse claims', () => {
   expect(body('alu-8bit')).not.toMatch(/calculator/);
 });
 
-test.each(projects)('$slug has a short run summary', ({ data }) => {
+test.each([...projects, ...addOns])('$slug has a short run summary', ({ data }) => {
   expect(Array.isArray(data.runSummary)).toBe(true);
   expect(data.runSummary.length).toBeGreaterThanOrEqual(1);
   expect(data.runSummary.length).toBeLessThanOrEqual(4);

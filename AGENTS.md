@@ -53,11 +53,14 @@ The engineering portfolio of **Rutam Tasgaonkar**, a Purdue computer-engineering
    | `fileName` | no | the name shown in the file tree; default `<slug_with_underscores>.sv` if tagged SystemVerilog, else `.v`; e.g. `rtlmake.tsx` |
    | `githubUrl` / `liveUrl` | no | full URLs; the links only appear if set |
    | `featured` | no | `true` = shown on the home page and listed first in the tree (keep it to about 3) |
-   | `rank` | no | order among featured projects, `1` first; unranked ones follow, newest first |
+   | `rank` | no | order among featured projects or a project's add-ons, `1` first; unranked ones follow, newest first |
+   | `liveLabel` | no | link text for `liveUrl`; default `Live site` |
    | `draft` | no | `true` hides it from the production build |
 3. **Write the body** under the four headings `## Problem`, `## Architecture`, `## Solution`, `## Results`. Use fenced code blocks with a language (```` ```verilog ````) and keep snippets ≤ 25 lines. Open the fence as ```` ```verilog title="file.v" source="https://github.com/…" ````, which adds the file name and Source link above the code.
 4. **Add images**, if any, to `public/projects/<slug>/` and reference them as `/projects/<slug>/<file>`. Start the body with `## Problem`, never an image, and put each image or video in `<Figure src="…" alt="…">Caption.</Figure>` (add `rtlmake` to a diagram drawn in RTLMake).
 5. **Run** `npm run dev` to preview, then `npm test`, then commit and push. Cloudflare redeploys `main` automatically.
+
+**Add-ons.** A file at `content/projects/<parent>/<name>.mdx` is a child of `<parent>.mdx`: it nests under it in the file tree (an `add-ons` list that starts open only on the parent's page and its add-ons' pages, until the visitor opens or closes it; that choice is then kept), lives at `/projects/<parent>/<name>`, and is linked from the parent's page. Start its `title` with the parent's name (`RTLMake share links`); the parent's page drops that prefix from its links. It is left out of the project list, Home, tag filters, counts and "next" links. Its images go in `public/projects/<parent>/<name>/`.
 
 To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` folder. To hide one temporarily, set `draft: true`.
 
@@ -84,7 +87,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | `<head>`, meta tags, skip link, footer | `src/layouts/BaseLayout.astro`, `src/components/Footer.astro` |
 | Home page | `src/pages/index.astro` |
 | Projects list + tag filter | `src/pages/projects/index.astro`, `src/components/ProjectRow.astro`, `src/components/TagFilter.astro`, `src/scripts/project-filter.ts` |
-| Case-study page layout | `src/pages/projects/[slug].astro` |
+| Case-study page layout | `src/pages/projects/[...slug].astro` |
 | 404 page | `src/pages/404.astro` |
 | Redirects (the old `/about` goes home) | `public/_redirects` |
 | Allowed frontmatter fields | `src/content.config.ts` (also update `_template.mdx`, this file, and `src/lib/projects.ts`) |

@@ -25,7 +25,7 @@ test('missing optional fields leave no empty slots', async ({ page }) => {
 test('case studies open on Problem, and diagrams credit RTLMake', async ({ page }) => {
   for (const [slug, credits] of [
     ['alu-8bit', 1], ['binary-to-bcd', 0], ['fpga-calculator', 0], ['riscv-pipelined-core', 1],
-    ['rtlmake', 0], ['simon-game', 2], ['uart-controller', 1],
+    ['rtlmake', 0], ['rtlmake/connector', 0], ['rtlmake/share-links', 0], ['rtlmake/github-backup', 0], ['rtlmake/admin', 0], ['simon-game', 2], ['uart-controller', 1],
   ] as const) {
     await page.goto(`/projects/${slug}`);
     await expect(page.locator('.prose > :first-child')).toHaveText('Problem');
@@ -178,4 +178,14 @@ test('case-study videos get the waveform player, with keyboard seeking', async (
   await player.getByRole('button', { name: 'Playback speed, 1 times' }).click();
   await expect(player.getByRole('button', { name: 'Playback speed, 2 times' })).toBeVisible();
   expect(await video.evaluate((v: HTMLVideoElement) => v.playbackRate)).toBe(2);
+});
+
+test('an add-on and its parent link to each other, and lists leave the add-on out', async ({ page }) => {
+  await page.goto('/projects/rtlmake');
+  await page.locator('.pane').getByRole('link', { name: 'Share links' }).click();
+  await expect(page).toHaveURL(/\/projects\/rtlmake\/share-links$/);
+  await expect(page.locator('h1')).toHaveText('RTLMake share links');
+  await expect(page.locator('.pane').getByRole('link', { name: 'Part of RTLMake' })).toHaveAttribute('href', '/projects/rtlmake');
+  await page.goto('/projects');
+  await expect(page.locator('.proj a[href^="/projects/rtlmake/"]')).toHaveCount(0);
 });
