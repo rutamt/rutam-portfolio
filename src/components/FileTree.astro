@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { activeTab } from '../lib/nav';
-import { treeFileName, treeOrder } from '../lib/projects';
+import { childrenOf, parentId, topLevel, treeFileName, treeOrder } from '../lib/projects';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -9,13 +9,16 @@ interface Props {
 }
 
 const { projects, currentSlug } = Astro.props;
-const ordered = treeOrder(projects);
+// add-ons sit under their parent, so the order is taken from the top level
+const ordered = treeOrder(topLevel(projects)).map((p) => ({ ...p, children: childrenOf(projects, p.id) }));
 const current = activeTab(Astro.url.pathname);
+// an add-on list starts open only on its parent's page and the add-ons' own, so it crowds nothing else
+const openFor = currentSlug && (parentId(currentSlug) ?? currentSlug);
 ---
 
 <nav class="side-tree" aria-label="Files">
   <details class="tree" open>
-    <summary>files ({ordered.length + 2})</summary>
+    <summary>files ({projects.length + 2})</summary>
     <p class="group">about/</p>
     <ul>
       <li style="--i:0">
@@ -27,16 +30,29 @@ const current = activeTab(Astro.url.pathname);
     </ul>
     <p class="group">projects/</p>
     <ul>
-      {ordered.map(({ id, data }, i) => (
+      {ordered.map(({ id, data, children }, i) => (
         <li style={`--i:${i + 2}`}>
           <a
             href={`/projects/${id}`}
             data-slug={id}
             aria-current={currentSlug === id ? 'page' : undefined}
           >
-            <span class:list={['dot', data.status]} aria-hidden="true"></span>
             {treeFileName(id, data.fileName, data.tags)}
           </a>
+          {children.length > 0 && (
+            <details class="add-ons" data-addons={id} open={openFor === id}>
+              <summary>add-ons ({children.length})</summary>
+              <ul>
+              {children.map((child) => (
+                <li style={`--i:${i + 2}`}>
+                  <a href={`/projects/${child.id}`} data-slug={child.id} aria-current={currentSlug === child.id ? 'page' : undefined}>
+                    {treeFileName(child.id, child.data.fileName, child.data.tags)}
+                  </a>
+                </li>
+              ))}
+              </ul>
+            </details>
+          )}
         </li>
       ))}
     </ul>
@@ -49,6 +65,20 @@ const current = activeTab(Astro.url.pathname);
     const sync = () => (tree.open = !narrow.matches);
     narrow.addEventListener('change', sync);
     sync();
+    // an add-on list the visitor opened or closed stays that way on later pages
+    for (const list of document.querySelectorAll('details[data-addons]')) {
+      const key = `addons:${list.dataset.addons}`;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) list.open = saved === 'open';
+      } catch {}
+      // a click (or Enter) on the summary arrives before the list flips
+      list.querySelector('summary').addEventListener('click', () => {
+        try {
+          localStorage.setItem(key, list.open ? 'closed' : 'open');
+        } catch {}
+      });
+    }
   })();
 </script>
 
@@ -64,8 +94,24 @@ const current = activeTab(Astro.url.pathname);
     padding: 0.4rem 0 0.75rem;
   }
 
-  summary {
+  .tree > summary {
     display: none;
+  }
+
+  .add-ons summary {
+    padding: 0.35rem 1rem 0.35rem 2.75rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .add-ons summary:hover {
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+
+  .add-ons summary:focus-visible {
+    outline-offset: -2px;
   }
 
   .group {
@@ -89,11 +135,8 @@ const current = activeTab(Astro.url.pathname);
     transition: background-color 0.15s, color 0.15s;
   }
 
-  a[data-slug] {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-left: 1.5rem;
+  ul ul a {
+    padding-left: 2.75rem;
   }
 
   a:focus-visible {
@@ -124,7 +167,7 @@ const current = activeTab(Astro.url.pathname);
     }
 
 
-    summary {
+    .tree > summary {
       display: list-item;
       padding: 0.75rem 1rem;
       cursor: pointer;

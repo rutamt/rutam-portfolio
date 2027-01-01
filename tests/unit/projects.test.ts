@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
   collectTags, featured, matchesTag, nextProject, parseTagParam, pickTags, sortByDateDesc, statusLabel,
-  fileLanguage, statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike,
-} from '../../src/lib/projects';
+  fileLanguage, statusesPresent, tagSlug, treeFileName, treeOrder, visible, type ProjectData, type ProjectLike, childrenOf, parentId, topLevel } from '../../src/lib/projects';
 
 const project = (id: string, data: Partial<ProjectData> = {}): ProjectLike => ({
   id,
@@ -129,4 +128,13 @@ test('fileLanguage names the language an editor would show for a file', () => {
   expect(fileLanguage('simon_game.sv')).toBe('SystemVerilog');
   expect(fileLanguage('rtlmake.tsx')).toBe('TypeScript React');
   expect(fileLanguage('notes')).toBe('Plain text');
+});
+
+test('add-ons are told apart by their folder', () => {
+  const items = [{ id: 'a' }, { id: 'a/extra' }] as Parameters<typeof topLevel>[0];
+  expect(parentId('a/extra')).toBe('a');
+  expect(parentId('a')).toBeNull();
+  expect(topLevel(items).map((p) => p.id)).toEqual(['a']);
+  expect(childrenOf(items, 'a').map((p) => p.id)).toEqual(['a/extra']);
+  expect(treeFileName('a/extra')).toBe('extra.v');
 });

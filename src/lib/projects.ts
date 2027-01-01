@@ -19,8 +19,9 @@ export interface ProjectData {
   fileName?: string;
   githubUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
   featured: boolean;
-  /** order among featured projects, 1 first; unranked ones follow, newest first */
+  /** order among featured projects or a project's add-ons, 1 first; unranked ones follow, newest first */
   rank?: number;
   draft: boolean;
 }
@@ -51,8 +52,9 @@ export function statusLabel(d: { status: Status; statusLabel?: string }): string
 
 export function treeFileName(id: string, fileName?: string, tags: string[] = []): string {
   if (fileName) return fileName;
+  const name = id.split('/').pop()!;
   const ext = tags.some((t) => tagSlug(t) === 'systemverilog') ? 'sv' : 'v';
-  return `${id.replaceAll('-', '_')}.${ext}`;
+  return `${name.replaceAll('-', '_')}.${ext}`;
 }
 
 const LANGUAGES: Record<string, string> = {
@@ -90,6 +92,21 @@ export function visible<T extends ProjectLike>(items: T[], isProd: boolean): T[]
   return isProd ? items.filter((p) => !p.data.draft) : items;
 }
 
+/** an add-on lives in its parent's folder, so its id is `<parent>/<name>` */
+export function parentId(id: string): string | null {
+  return id.includes('/') ? id.slice(0, id.lastIndexOf('/')) : null;
+}
+
+/** the projects proper: what lists, counts and "next" links show */
+export function topLevel<T extends ProjectLike>(items: T[]): T[] {
+  return items.filter((p) => parentId(p.id) === null);
+}
+
+export function childrenOf<T extends ProjectLike>(items: T[], id: string): T[] {
+  const ranked = (p: T) => p.data?.rank ?? Number.MAX_SAFE_INTEGER;
+  return items.filter((p) => parentId(p.id) === id).sort((a, b) => ranked(a) - ranked(b));
+}
+
 export function featured<T extends ProjectLike>(items: T[]): T[] {
   const ranked = (p: T) => p.data.rank ?? Infinity;
   return sortByDateDesc(items.filter((p) => p.data.featured)).sort((a, b) => {
@@ -105,7 +122,7 @@ export function treeOrder<T extends ProjectLike>(items: T[]): T[] {
 
 /** the project after `id` in tree order, wrapping last to first */
 export function nextProject<T extends ProjectLike>(items: T[], id: string): T | null {
-  const ordered = treeOrder(items);
+  const ordered = treeOrder(topLevel(items));
   const i = ordered.findIndex((p) => p.id === id);
   if (i === -1 || ordered.length < 2) return null;
   return ordered[(i + 1) % ordered.length];

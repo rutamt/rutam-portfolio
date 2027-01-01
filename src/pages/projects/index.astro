@@ -4,9 +4,9 @@ import ProjectRow from '../../components/ProjectRow.astro';
 import TagFilter from '../../components/TagFilter.astro';
 import { filterTags, profile } from '../../data/profile';
 import { getProjects } from '../../lib/content';
-import { collectTags, pickTags } from '../../lib/projects';
+import { collectTags, pickTags, topLevel } from '../../lib/projects';
 
-const projects = await getProjects();
+const projects = topLevel(await getProjects());
 const intro = 'Hardware designs and the tools I build around them.';
 ---
 

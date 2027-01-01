@@ -5,9 +5,9 @@ const tree = 'nav.side-tree';
 test('lists projects as files, in tree order', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(`${tree} a[data-slug]`)).toHaveText([
-    'rtlmake.tsx', 'riscv_core.v', 'simon_game.sv', 'binary_to_bcd.v', 'fpga_calculator.v', 'uart.v', 'alu_8bit.v',
+    'rtlmake.tsx', 'mcp_connector.tsx', 'share_links.tsx', 'github_backup.tsx', 'admin_panel.tsx', 'riscv_core.v', 'simon_game.sv', 'binary_to_bcd.v', 'fpga_calculator.v', 'uart.v', 'alu_8bit.v',
   ]);
-  await expect(page.locator(`${tree} a`)).toHaveCount(9);
+  await expect(page.locator(`${tree} a`)).toHaveCount(13);
 });
 
 test('pages have no breadcrumb line', async ({ page }) => {
@@ -103,10 +103,10 @@ test('uses the width of a laptop screen', async ({ page }) => {
 test('tree is a closed disclosure on phones', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
-  await expect(page.locator(`${tree} details`)).not.toHaveAttribute('open', '');
+  await expect(page.locator(`${tree} details.tree`)).not.toHaveAttribute('open', '');
   const link = page.locator(`${tree} a[data-slug="rtlmake"]`);
   await expect(link).toBeHidden();
-  await page.locator(`${tree} summary`).click();
+  await page.locator(`${tree} .tree > summary`).click();
   await expect(link).toBeVisible();
 });
 
@@ -142,7 +142,7 @@ test('about/ holds the resume, which opens the viewer', async ({ page }) => {
 });
 
 test('links that leave the site open a new tab; links within it do not', async ({ page }) => {
-  const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'simon-game', 'uart-controller'];
+  const slugs = ['alu-8bit', 'binary-to-bcd', 'fpga-calculator', 'riscv-pipelined-core', 'rtlmake', 'rtlmake/connector', 'rtlmake/share-links', 'rtlmake/github-backup', 'rtlmake/admin', 'simon-game', 'uart-controller'];
   for (const path of ['/', '/projects', '/resume', ...slugs.map((s) => `/projects/${s}`)]) {
     await page.goto(path);
     const wrong = await page.locator('a[href]').evaluateAll((links) =>
@@ -169,11 +169,11 @@ test('the title bar names the open file, and home has a status bar', async ({ pa
   await expect(page.locator('.pane .statusbar')).toHaveCount(0);
 });
 
-test('the tree marks each project with its status dot', async ({ page }) => {
+test('the tree lists file names without status dots', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
-  await expect(page.locator(`${tree} a[data-slug="rtlmake"] .dot.live`)).toHaveCount(1);
-  await expect(page.locator(`${tree} a[data-slug] .dot`)).toHaveCount(7);
+  await expect(page.locator(`${tree} a[data-slug]`)).toHaveCount(11);
+  await expect(page.locator(`${tree} .dot`)).toHaveCount(0);
 });
 
 test('the home window is not cut off on a laptop screen', async ({ page }) => {
@@ -187,19 +187,12 @@ test('the home window is not cut off on a laptop screen', async ({ page }) => {
 });
 
 test('live and hardware dots use different colors in both themes', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/projects');
   for (const theme of ['dark', 'light']) {
     await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
-    const color = (slug: string) => page.locator(`${tree} a[data-slug="${slug}"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
-    const clock = await page.locator(tree).evaluate((el) => {
-      const probe = el.appendChild(document.createElement('i'));
-      probe.style.color = 'var(--clock)';
-      const c = getComputedStyle(probe).color;
-      probe.remove();
-      return c;
-    });
-    expect(await color('rtlmake')).toBe(clock);
-    expect(await color('rtlmake')).not.toBe(await color('simon-game'));
+    const color = (status: string) =>
+      page.locator(`.pane .status.${status}`).first().evaluate((e) => getComputedStyle(e, '::before').backgroundColor);
+    expect(await color('live')).not.toBe(await color('hardware'));
   }
 });
 
@@ -234,4 +227,30 @@ test('a phone has no status bar', async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('.statusbar')).toBeHidden();
   }
+});
+
+test('add-on lists start open only on their parent and add-on pages, and toggle everywhere', async ({ page }) => {
+  const child = page.locator(`${tree} a[data-slug="rtlmake/share-links"]`);
+  const toggle = page.locator(`${tree} .add-ons summary`);
+  for (const [path, open] of [['/', false], ['/resume', false], ['/projects', false], ['/projects/simon-game', false], ['/projects/rtlmake', true], ['/projects/rtlmake/admin', true]] as const) {
+    await page.goto(path);
+    // forget the last click, to see the page's own default
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(child, path).toBeVisible({ visible: open });
+    await toggle.click();
+    await expect(child, path).toBeVisible({ visible: !open });
+  }
+});
+
+test('an add-on list stays as the visitor left it on later pages', async ({ page }) => {
+  const child = page.locator(`${tree} a[data-slug="rtlmake/share-links"]`);
+  const toggle = page.locator(`${tree} .add-ons summary`);
+  await page.goto('/');
+  await toggle.click();
+  await page.goto('/projects/simon-game');
+  await expect(child).toBeVisible();
+  await toggle.click();
+  await page.goto('/projects/rtlmake');
+  await expect(child).toBeHidden();
 });

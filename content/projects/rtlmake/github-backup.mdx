@@ -1,0 +1,35 @@
+---
+title: RTLMake GitHub backup
+date: 2026-12-31
+summary: "Saves RTLMake projects to a private repository in the user’s own GitHub account, to open on any computer or restore an earlier save."
+highlight: Restores any of the last 30 saves
+tags: [TypeScript, Cloudflare Workers, GitHub App]
+role: Solo
+runSummary:
+  - { label: "result", value: "Projects saved to the user’s own private GitHub repository" }
+  - { label: "storage", value: "No accounts and no database of tokens or designs" }
+  - { label: "toolchain", value: "TypeScript, GitHub App, Cloudflare Workers" }
+status: live
+fileName: github_backup.tsx
+rank: 3
+---
+
+## Problem
+
+Work saved in one browser stays on that computer. A backup shouldn’t require RTLMake to keep anyone’s designs: it has no accounts of its own, and work stays in the browser unless you choose to publish it or back it up.
+
+## Architecture
+
+- **Sign-in:** handled by a GitHub App.
+- **Worker:** a Cloudflare Worker passes requests to GitHub, and stores and logs nothing.
+- **Tokens:** kept only in an encrypted cookie that the page’s JavaScript can’t read.
+
+## Solution
+
+**File > GitHub backup…** saves projects to a private repository called `rtlmake-projects`, which RTLMake creates itself. Save with a button or automatically, open projects on any computer, and restore any of the last 30 saves. Nothing is overwritten without asking.
+
+## Results
+
+GitHub backup is part of the [RTLMake](https://rtlmake.com) editor.
+
+<Figure src="/projects/rtlmake/github-backup/backup-window.png" alt="RTLMake’s GitHub backup window: everything saved, a switch to save automatically, and the saved project with Open and History buttons.">The backup window, signed in to a stand-in GitHub on a local test server.</Figure>

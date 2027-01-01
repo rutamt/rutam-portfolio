@@ -1,0 +1,41 @@
+---
+title: RTLMake share links
+date: 2026-12-27
+summary: "Publishes an encrypted copy of a whole RTLMake project to a short link that anyone can open without an account."
+highlight: Encrypted before it leaves the browser
+tags: [TypeScript, Cloudflare Workers, D1]
+role: Solo
+runSummary:
+  - { label: "result", value: "A short link anyone can open, with no account" }
+  - { label: "encryption", value: "AES-256-GCM in the browser; the server can’t read designs" }
+  - { label: "toolchain", value: "TypeScript, Cloudflare Workers, D1" }
+status: live
+fileName: share_links.tsx
+rank: 2
+---
+
+## Problem
+
+Showing someone a design shouldn’t need a file attachment or an account, and it shouldn’t mean handing the design to a server that can read it. RTLMake has no accounts of its own: work stays in the browser unless you choose to publish it or back it up.
+
+## Architecture
+
+- **Browser:** compresses the project and encrypts it with AES-256-GCM, then uploads only the scrambled result.
+- **Worker:** a Cloudflare Worker keeps that copy in a D1 database.
+- **Key:** it sits in the part of the link after the `#`, which browsers never send, so the server can’t read anyone’s design.
+
+## Solution
+
+**File > Share…** publishes the whole project to a short link. Anyone with the link can open a copy. The person who published it can:
+
+- republish changes to the same link,
+- set when it expires (never, or 7 to 365 days),
+- stop sharing.
+
+Only the browser that published a link can change it, and opening one never overwrites existing work without asking.
+
+## Results
+
+Share links are part of the [RTLMake](https://rtlmake.com) editor.
+
+<Figure src="/projects/rtlmake/share-links/share-window.png" alt="RTLMake’s Share project window over a datapath schematic, showing the link, its expiry date, and buttons to stop sharing or republish.">The Share window on rtlmake.com, after publishing an example design.</Figure>
