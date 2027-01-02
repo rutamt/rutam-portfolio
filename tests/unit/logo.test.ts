@@ -11,3 +11,9 @@ test('the header logo and the browser-tab icon are the clock-edge mark', () => {
   expect(paths(read('public/favicon.svg'))).toEqual(mark);
   expect(paths(read('src/components/Header.astro'))).toEqual(mark);
 });
+
+// XML forbids "--" inside a comment; strict SVG renderers then reject the whole file
+test('the favicon has no double hyphen inside a comment', () => {
+  const comments = [...read('public/favicon.svg').matchAll(/<!--([\s\S]*?)-->/g)];
+  expect(comments.filter(([, body]) => body.includes('--'))).toEqual([]);
+});
