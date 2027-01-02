@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- follows the visitor's system theme; colors match --logo-* in src/styles/tokens.css -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 32 32">
+  <!-- follows the visitor's system theme; colors match the logo tokens in src/styles/tokens.css -->
   <style>
     .tile { fill: #12162a; }
     .edge { stroke: #8795ff; }

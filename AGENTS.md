@@ -93,7 +93,7 @@ To remove a project, delete its `.mdx` file and its `public/projects/<slug>/` fo
 | Allowed frontmatter fields | `src/content.config.ts` (also update `_template.mdx`, this file, and `src/lib/projects.ts`) |
 | Site URL (canonical links, sitemap) | `SITE_URL` build variable on Cloudflare; default in `astro.config.mjs` |
 | Security/cache headers | `public/_headers` |
-| Favicon | `public/favicon.svg` |
+| Favicon | `public/favicon.svg`; `favicon.ico`, `favicon-96.png` and `apple-touch-icon.png` are rendered from it (`rsvg-convert`), so regenerate them when the mark changes |
 | robots.txt | `src/pages/robots.txt.ts` (generated, so the sitemap line follows `SITE_URL`) |
 | Code-block colors | `markdown.shikiConfig` in `astro.config.mjs`; if a change there doesn't show up, delete `node_modules/.astro` and rebuild; filename header and line numbers: `src/lib/code-frame.ts` + `global.css` |
 
